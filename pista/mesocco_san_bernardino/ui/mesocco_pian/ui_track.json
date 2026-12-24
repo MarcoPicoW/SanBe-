@@ -1,0 +1,20 @@
+{
+  "name": "Mesocco - Pian San Giacomo",
+  "description": "Prima metà, in salita: strada cantonale da Mesocco a Pian San Giacomo, da 778 a 1169 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
+  "tags": [
+    "hillclimb",
+    "road",
+    "switzerland",
+    "a2b"
+  ],
+  "geotags": [
+    "46.4198 N",
+    "9.2271 E"
+  ],
+  "country": "Switzerland",
+  "city": "Mesocco",
+  "length": "5302m",
+  "width": "6m-9m",
+  "pitboxes": "10",
+  "run": "A to B"
+}

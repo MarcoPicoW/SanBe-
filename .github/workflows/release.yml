@@ -1,0 +1,32 @@
+name: Pubblica versione
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Controlla la pista e crea lo zip
+        run: python3 strumenti/crea_zip.py
+
+      - name: Pubblica la Release con lo zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Note di versione: la sezione del CHANGELOG con lo stesso nome del tag
+          awk -v v="$GITHUB_REF_NAME" '/^## /{ok=($2==v); next} ok' CHANGELOG.md > note.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/mesocco_san_bernardino.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/mesocco_san_bernardino.zip \
+              --verify-tag --title "$GITHUB_REF_NAME" --notes-file note.md
+          fi

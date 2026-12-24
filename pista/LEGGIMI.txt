@@ -1,0 +1,35 @@
+MESOCCO - SAN BERNARDINO (strada cantonale via Pian San Giacomo)
+
+Installazione
+1. Trascinare lo zip in Content Manager, oppure copiare la cartella
+   mesocco_san_bernardino in assettocorsa/content/tracks/ sovrascrivendo i file.
+2. Scegliere il percorso nella scheda della pista e avviare in Practice, Hotlap o Race
+   (avviso "circuit": rispondere Yes).
+
+Percorsi
+Mesocco - San Bernardino                salita   14,3 km
+Mesocco - Pian San Giacomo              salita    5,3 km
+Pian San Giacomo - San Bernardino       salita    9,0 km
+San Bernardino - Mesocco                discesa  14,3 km
+San Bernardino - Pian San Giacomo       discesa   9,0 km
+Pian San Giacomo - Mesocco              discesa   5,3 km
+
+File
+mesocco_san_bernardino.kn5   strada, muri, terreno, case, viadotti
+percorso_*.kn5               griglia, partenza e arrivo di ogni percorso
+vegetazione.kn5              alberi, cespugli, erba
+Se il PC fatica, togliere nei file models*.ini l'ultimo blocco [MODEL_2]: sparisce solo la vegetazione.
+
+Frecce di traiettoria
+data/ideal_line.ai (uno per percorso) tiene la linea ideale sotto terra: le frecce non si vedono.
+Per riaverle, cancellare quei file.
+
+Bordi
+Una barriera invisibile corre a circa 6 m dall'asfalto, piu vicina dove c'e il vuoto
+e piu lontana intorno a piazzole e stradine.
+
+Fonti dei dati
+(c) swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE
+Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
+Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
+Registro federale degli edifici (UST)

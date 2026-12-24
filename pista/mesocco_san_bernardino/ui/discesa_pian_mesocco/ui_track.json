@@ -1,0 +1,20 @@
+{
+  "name": "Pian San Giacomo - Mesocco (discesa)",
+  "description": "Seconda metà della discesa: strada cantonale da Pian San Giacomo a Mesocco, da 1169 a 778 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
+  "tags": [
+    "downhill",
+    "road",
+    "switzerland",
+    "a2b"
+  ],
+  "geotags": [
+    "46.4198 N",
+    "9.2271 E"
+  ],
+  "country": "Switzerland",
+  "city": "Mesocco",
+  "length": "5272m",
+  "width": "6m-9m",
+  "pitboxes": "10",
+  "run": "A to B"
+}

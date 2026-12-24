@@ -1,0 +1,20 @@
+{
+  "name": "San Bernardino - Pian San Giacomo (discesa)",
+  "description": "Prima metà della discesa: strada cantonale da San Bernardino a Pian San Giacomo, da 1620 a 1169 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
+  "tags": [
+    "downhill",
+    "road",
+    "switzerland",
+    "a2b"
+  ],
+  "geotags": [
+    "46.4198 N",
+    "9.2271 E"
+  ],
+  "country": "Switzerland",
+  "city": "Mesocco",
+  "length": "9045m",
+  "width": "6m-9m",
+  "pitboxes": "10",
+  "run": "A to B"
+}

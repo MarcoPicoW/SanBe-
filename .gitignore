@@ -1,0 +1,4 @@
+# Gli zip non si versionano: si scaricano dalle Release
+/dist/
+*.zip
+__pycache__/
