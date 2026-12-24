@@ -15,10 +15,14 @@ San Bernardino - Pian San Giacomo       discesa   9,0 km
 Pian San Giacomo - Mesocco              discesa   5,3 km
 
 File
-mesocco_san_bernardino.kn5   strada, muri, terreno, case, viadotti
+mesocco_san_bernardino.kn5   terreno, superfici e collisioni
+strada.kn5                   asfalti, ciottolato, guardrail
+muri.kn5                     muri e copertine
+case.kn5                     case, viadotti, lampioni
 percorso_*.kn5               griglia, partenza e arrivo di ogni percorso
-vegetazione.kn5              alberi, cespugli, erba
-Se il PC fatica, togliere nei file models*.ini l'ultimo blocco [MODEL_2]: sparisce solo la vegetazione.
+vegetazione.kn5              chiome e cespugli
+vegetazione_2.kn5            tronchi, erba, alberi lontani
+Se il PC fatica, togliere nei file models*.ini gli ultimi due blocchi [MODEL_5] e [MODEL_6]: sparisce solo la vegetazione.
 
 Frecce di traiettoria
 data/ideal_line.ai (uno per percorso) tiene la linea ideale sotto terra: le frecce non si vedono.

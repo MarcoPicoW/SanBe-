@@ -36,7 +36,8 @@ Altri dettagli (vegetazione, frecce di traiettoria, bordi) in [LEGGIMI.txt](pist
 pista/                          contenuto esatto dello zip
   LEGGIMI.txt                   istruzioni per chi scarica
   mesocco_san_bernardino/       cartella della pista (struttura richiesta da Assetto Corsa)
-    *.kn5                       modelli 3D: strada, vegetazione, percorsi
+    *.kn5                       modelli 3D: terreno e collisioni, strada con muri e case,
+                                vegetazione, percorsi
     models*.ini                 modelli caricati da ogni percorso
     ai/ data/ map.png           percorso principale
     <percorso>/                 ai, data e mappa degli altri percorsi
@@ -54,8 +55,8 @@ I file `.kn5` e `.ai` sono in [Git LFS](https://git-lfs.com): installarlo prima 
 2. Creare e inviare il tag:
 
    ```
-   git tag v1.0.1
-   git push origin v1.0.1
+   git tag v1.1.0
+   git push origin v1.1.0
    ```
 
 GitHub controlla la pista, crea lo zip e lo allega alla nuova Release.
