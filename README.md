@@ -43,6 +43,7 @@ pista/                          contenuto esatto dello zip
     <percorso>/                 ai, data e mappa degli altri percorsi
     ui/                         nomi, descrizioni e anteprime
     extension/                  configurazione Custom Shaders Patch
+dati/case_schede.csv            scheda di ogni edificio: tipo, piani, colori, fonte
 strumenti/crea_zip.py           controlla la pista e crea lo zip
 .github/workflows/release.yml   pubblica lo zip a ogni nuova versione
 ```
@@ -55,8 +56,8 @@ I file `.kn5` e `.ai` sono in [Git LFS](https://git-lfs.com): installarlo prima 
 2. Creare e inviare il tag:
 
    ```
-   git tag v1.1.0
-   git push origin v1.1.0
+   git tag v1.2.0
+   git push origin v1.2.0
    ```
 
 GitHub controlla la pista, crea lo zip e lo allega alla nuova Release.
@@ -64,7 +65,8 @@ Per provare lo zip in locale: `python strumenti/crea_zip.py` (risultato in `dist
 
 ## Fonti dei dati
 
-- © swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE
+- © swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE, swissBUILDINGS3D
 - Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 - Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 - Registro federale degli edifici (UST)
+- Foto di Wikimedia Commons, guardate solo come riferimento per i colori delle facciate

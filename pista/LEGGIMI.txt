@@ -33,7 +33,7 @@ Una barriera invisibile corre a circa 6 m dall'asfalto, piu vicina dove c'e il v
 e piu lontana intorno a piazzole e stradine.
 
 Fonti dei dati
-(c) swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE
+(c) swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE, swissBUILDINGS3D
 Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 Registro federale degli edifici (UST)
