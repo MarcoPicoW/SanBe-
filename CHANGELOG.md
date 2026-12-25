@@ -1,5 +1,12 @@
 # Versioni
 
+## v0.9.99
+
+- Facciate in rilievo: 82 case entro 4 metri dalla strada hanno finestre incassate con vetri che riflettono, telai, davanzali, imposte aperte o chiuse, inferriate, porte e portoni con soglia, nelle posizioni e nei colori delle fotografie.
+- Facciate con fotografie poco nitide: intonaco rifatto nel colore vero.
+- Tetti: tolte le lingue sporgenti su alcune case di Mesocco.
+- Sassi dei torrenti piu' leggeri.
+
 ## v1.3.0
 
 - Partenza sul piazzale della stazione di Mesocco e arrivo al distributore in fondo a San Bernardino; in discesa il contrario.
