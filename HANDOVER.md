@@ -149,6 +149,10 @@ Un percorso per ogni variante (completo, metà, discesa). Ognuno ha:
 - un piccolo `.kn5` con i punti `AC_START_n`, `AC_PIT_n`, `AC_HOTLAP_START_0`, `AC_TIME_n_L/R`,
   `AC_AB_START_L/R` e `AC_AB_FINISH_L/R`
 
+Il portale di partenza sta circa 9 m dopo la linea, così le prime auto vedono il semaforo. In gara lo
+comanda `data/semaphore.ini` (oggetti `AC_SEMAPHORE_RED_n` e `AC_SEMAPHORE_GREEN_1`). In Practice e Hotlap
+lo comanda `extension/partenza.lua` di Custom Shaders Patch, che nasconde anche la squadra ai box.
+
 La linea AI si calcola con la traiettoria di curvatura minima dentro i bordi, poi le velocità
 con limiti di aderenza, accelerazione e frenata. Vale la pena scrivere `fast_lane.ai`
 completa di griglia di ricerca, copiando la struttura da una pista originale.
@@ -203,4 +207,5 @@ Conviene partire con un tratto di 1-2 km fino al punto 3, poi estendere alla str
 - I dati geografici richiedono la citazione della fonte: vedi il README.
 - Per il resto della pista il repo non contiene una licenza: chiedere all'autore prima di riusarne
   i file.
+- La figura alla partenza deriva dal corpo base di MakeHuman, con licenza CC0.
 - Marchi e loghi vanno tolti dalle facciate.

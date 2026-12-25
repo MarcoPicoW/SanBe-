@@ -25,7 +25,7 @@ muri.kn5                     muri e copertine
 sassi.kn5                    rocce e massi dei torrenti
 case.kn5                     tetti, balconi, viadotti, lampioni
 paesi.kn5                    facciate, chiese, stazione, distributore
-percorso_*.kn5               griglia, partenza e arrivo di ogni percorso
+percorso_*.kn5               griglia, portali di partenza e arrivo di ogni percorso
 alberi_2d.kn5                tronchi e alberi lontani
 erba.kn5                     erba, fiori, felci
 vegetazione.kn5, vegetazione_2.kn5   chiome e cespugli vicini
@@ -36,6 +36,11 @@ Frecce di traiettoria
 data/ideal_line.ai (uno per percorso) tiene la linea ideale sotto terra: le frecce non si vedono.
 Per riaverle, cancellare quei file.
 
+Partenza
+Hotlap e Practice partono 30 m prima della linea. In gara il semaforo e' quello del gioco.
+In Hotlap e Practice si accende da solo quando l'auto e' ferma prima della linea: serve Custom
+Shaders Patch, che nasconde anche l'uomo con il cartello (extension/partenza.lua).
+
 Bordi
 Una barriera invisibile corre a circa 6 m dall'asfalto, piu vicina dove c'e il vuoto
 e piu lontana intorno a piazzali e stradine.
@@ -45,6 +50,7 @@ Fonti dei dati
 Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 Registro federale degli edifici (UST)
+Figura alla partenza: corpo base di MakeHuman (CC0)
 
 Fotografie delle facciate
 Mapillary, CC BY-SA 4.0: gcariboni (2025), alexanderar (2021)

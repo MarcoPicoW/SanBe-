@@ -16,6 +16,7 @@ dela benzina, in fónd al país de San Bernardín.
 | ![El mur de sass prima de Pian San Giacomo](immagini/04_muro.jpg) El mur de sass prima de Pian San Giacomo | ![Una curva in mèzz al bósch](immagini/05_curva.jpg) Una curva in mèzz al bósch |
 | ![El país de San Bernardín](immagini/06_san_bernardino.jpg) El país de San Bernardín | ![L'acqua che la passa in mèzz al país](immagini/07_torrente.jpg) L'acqua che la passa in mèzz al país |
 | ![La géisa rotónda](immagini/08_chiesa.jpg) La géisa rotónda | ![El distributór, indó om riva](immagini/09_distributore.jpg) El distributór, indó om riva |
+| ![Indó om part](immagini/10_partenza.jpg) Indó om part | ![Indó om riva a Mesòcch](immagini/11_arrivo.jpg) Indó om riva a Mesòcch |
 
 Om a facc chésten fotografíen cun el modèll 3D dela strada, miga cun el giégh.
 

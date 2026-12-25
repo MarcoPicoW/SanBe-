@@ -15,6 +15,7 @@ dal piazzale della stazione di Mesocco al distributore in fondo a San Bernardino
 | ![Il muro prima di Pian San Giacomo](immagini/04_muro.jpg) Il muro prima di Pian San Giacomo | ![Una curva nel bosco](immagini/05_curva.jpg) Una curva nel bosco |
 | ![Il paese di San Bernardino](immagini/06_san_bernardino.jpg) Il paese di San Bernardino | ![Il torrente a San Bernardino](immagini/07_torrente.jpg) Il torrente a San Bernardino |
 | ![La chiesa rotonda](immagini/08_chiesa.jpg) La chiesa rotonda | ![Il distributore dove finisce la salita](immagini/09_distributore.jpg) Il distributore dove finisce la salita |
+| ![La partenza con il semaforo](immagini/10_partenza.jpg) La partenza con il semaforo | ![L'arrivo a Mesocco in discesa](immagini/11_arrivo.jpg) L'arrivo a Mesocco in discesa |
 
 Le immagini sono calcolate dal modello 3D della pista, non sono schermate del gioco.
 
@@ -87,6 +88,7 @@ Per provare lo zip in locale: `python strumenti/crea_zip.py` (risultato in `dist
 - Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 - Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 - Registro federale degli edifici (UST)
+- Figura alla partenza: corpo base di MakeHuman (CC0), vestito e messo in posa per questa pista
 
 ## Fotografie usate come riferimento
 

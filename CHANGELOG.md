@@ -1,6 +1,14 @@
 # Versioni
 
-## v0.9.100
+## v0.9.996
+
+- Piazzale della stazione di Mesocco: asfalto rifatto, muri in cemento puliti, cordolo verso il prato, pavimento della pensilina.
+- Hotlap e Practice partono 30 metri prima della linea, su tutti i percorsi.
+- Portale di partenza con semaforo. In gara lo comanda il gioco; in Hotlap e Practice si accende quando l'auto e' ferma prima della linea (serve Custom Shaders Patch).
+- Portale di arrivo con bandiere, festoni, balle di paglia, gomme e podio.
+- L'uomo con il cartello "Pit" e' nascosto (serve Custom Shaders Patch). Al suo posto una ragazza in tuta da corsa anni 90 con la bandiera a scacchi.
+
+## v0.9.995
 
 - Facciate: tutte le skin prese da fotografie sono state ridisegnate da zero (168 pareti, stazione e chiese). Intonaci, pietre, zoccoli, cornici, insegne e crepe sono disegnati con i colori e le misure delle case vere.
 - Finestre, porte, imposte e vetrine in rilievo anche sulle altre case fotografate, non solo su quelle entro 4 metri dalla strada.

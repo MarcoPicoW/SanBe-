@@ -16,6 +16,7 @@ at the far end of San Bernardino.
 | ![The stone wall before Pian San Giacomo](immagini/04_muro.jpg) The stone wall before Pian San Giacomo | ![A bend in the woods](immagini/05_curva.jpg) A bend in the woods |
 | ![The village of San Bernardino](immagini/06_san_bernardino.jpg) The village of San Bernardino | ![The stream in San Bernardino](immagini/07_torrente.jpg) The stream in San Bernardino |
 | ![The round church](immagini/08_chiesa.jpg) The round church | ![The petrol station where the climb ends](immagini/09_distributore.jpg) The petrol station where the climb ends |
+| ![The start with its traffic lights](immagini/10_partenza.jpg) The start with its traffic lights | ![The downhill finish in Mesocco](immagini/11_arrivo.jpg) The downhill finish in Mesocco |
 
 The pictures are rendered from the 3D model of the track. They are not screenshots of the game.
 
@@ -88,6 +89,7 @@ To build the zip on your own computer: `python strumenti/crea_zip.py` (the resul
 - Official cadastral survey, Canton of Graubünden, via geodienste.ch
 - LiDAR vegetation height and forest mixture: NFI/LFI (FOEN, WSL)
 - Federal Register of Buildings and Dwellings (FSO)
+- Figure at the start: MakeHuman base mesh (CC0), dressed and posed for this track
 
 ## Photographs used as reference
 
