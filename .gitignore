@@ -1,4 +1,5 @@
 # Gli zip non si versionano: si scaricano dalle Release
 /dist/
 *.zip
+!strumenti/generatore.zip
 __pycache__/

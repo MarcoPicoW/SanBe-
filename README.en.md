@@ -62,6 +62,8 @@ pista/                          exactly what goes into the zip
 dati/case_schede.csv            one line per building: type, floors, colours, source
 immagini/                       pictures of this page
 strumenti/crea_zip.py           checks the track and builds the zip
+strumenti/generatore.zip        scripts that generate the track
+HANDOVER.md                     how to build other tracks (in Italian)
 .github/workflows/release.yml   publishes the zip for every new version
 ```
 
@@ -87,10 +89,10 @@ To build the zip on your own computer: `python strumenti/crea_zip.py` (the resul
 - LiDAR vegetation height and forest mixture: NFI/LFI (FOEN, WSL)
 - Federal Register of Buildings and Dwellings (FSO)
 
-## Photographs of the façades
+## Photographs used as reference
 
-The textures of the façades, the churches and the station (`paesi.kn5`) are made from freely licensed
-photographs, which were straightened, cleaned and recomposed. These textures are released under
+The textures of the façades, the churches and the station (`paesi.kn5`) are drawn: only measurements, colours and
+layout come from the freely licensed photographs listed here. The textures are released under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 | Author | Photographs | Licence |

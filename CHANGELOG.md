@@ -1,5 +1,12 @@
 # Versioni
 
+## v0.9.100
+
+- Facciate: tutte le skin prese da fotografie sono state ridisegnate da zero (168 pareti, stazione e chiese). Intonaci, pietre, zoccoli, cornici, insegne e crepe sono disegnati con i colori e le misure delle case vere.
+- Finestre, porte, imposte e vetrine in rilievo anche sulle altre case fotografate, non solo su quelle entro 4 metri dalla strada.
+- Aggiunti in 3D: scala della casa comunale, veranda e pensiline, balconi, tende, insegne, cassette di fiori, inferriate, portoni ad arco con rosta.
+- `strumenti/generatore.zip`: script usati per creare la pista. `HANDOVER.md`: metodo per fare altri circuiti.
+
 ## v0.9.99
 
 - Facciate in rilievo: 82 case entro 4 metri dalla strada hanno finestre incassate con vetri che riflettono, telai, davanzali, imposte aperte o chiuse, inferriate, porte e portoni con soglia, nelle posizioni e nei colori delle fotografie.

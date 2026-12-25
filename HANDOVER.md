@@ -15,13 +15,15 @@ Per un'altra strada cambiano i dati e le schede fatte a mano, non il procediment
 
 | Nel repo | Non nel repo |
 |---|---|
-| Pista finita (`pista/`) | Script Python che generano la geometria e i `.kn5` |
-| Scheda di ogni edificio (`dati/case_schede.csv`) | Dati geografici originali (si scaricano dalle fonti qui sotto) |
-| Controllo e zip (`strumenti/crea_zip.py`) | Fotografie originali delle facciate |
-| Pubblicazione automatica (`.github/workflows/release.yml`) | Texture sorgente in PNG |
+| Pista finita (`pista/`) | Dati geografici originali (si scaricano dalle fonti qui sotto) |
+| Script che generano la pista (`strumenti/generatore.zip`) | Programma per scaricare e convertire i dati |
+| Scheda di ogni edificio (`dati/case_schede.csv`) | Fotografie originali delle case |
+| Controllo e zip (`strumenti/crea_zip.py`) | Texture sorgente in PNG |
+| Pubblicazione automatica (`.github/workflows/release.yml`) | |
 
-Con il solo repo si può ripubblicare o correggere questa pista. Per farne una nuova bisogna
-riscrivere gli script seguendo i passi di questo documento.
+Gli script sono quelli usati per questa pista, con coordinate e schede di Mesocco e San Bernardino.
+Per un'altra strada si parte da lì: si preparano i dati nel formato descritto nel `README.md` dentro lo zip
+e si rifanno le schede. Non partono senza i dati.
 
 ## Dati di partenza
 
@@ -49,6 +51,9 @@ di 5 m o più, la strada va lisciata molto e la sensazione di guida peggiora.
 - Blender (modulo `bpy`) per disegnare foglie e rami e per le immagini di controllo
 - Content Manager e Custom Shaders Patch per provare la pista
 - Git LFS per i file `.kn5` e `.ai`
+
+Per una resa migliore nel gioco: Pure o Sol con Weather FX, Grass FX ed Extra FX attivi in Custom Shaders Patch,
+filtro anisotropico 16x e DLAA o MSAA 4x.
 
 ## Procedimento
 
@@ -110,11 +115,13 @@ I nomi delle mesh di collisione iniziano con un numero seguito dalla chiave di `
 1. Forma, falde e altezze dal modello ufficiale.
 2. Colore del tetto dall'ortofoto.
 3. Tipo e piani dal registro degli edifici.
-4. Facciate dalle fotografie: trovare la posizione della macchina fotografica sul modello delle case,
-   raddrizzare la parete, unire più foto per togliere auto e persone.
-5. Lati senza foto: intonaco e finestre della stessa casa.
+4. Facciate: le fotografie servono per misurare, non come texture. Trovare la posizione della macchina
+   fotografica sul modello delle case, raddrizzare la parete e leggere aperture, colori e materiali.
+5. Disegnare la skin da quelle misure: intonaco, pietre, zoccolo, cornici, insegne, crepe e colature.
+   Una foto incollata sul muro resta sfocata da vicino e ha ombre, auto e persone stampate dentro.
+6. Lati senza foto: intonaco e finestre della stessa casa.
 
-Per le case entro 4 m dalla strada le aperture sono in rilievo. Per ogni facciata c'è una scheda
+Le aperture delle case fotografate e di quelle entro 4 m dalla strada sono in rilievo. Per ogni facciata c'è una scheda
 con le aperture in metri (sinistra, destra, basso, alto), il tipo (finestra, imposta chiusa,
 inferriata, porta) e i colori. Lo script taglia i buchi nella parete e aggiunge vetri, telai,
 davanzali, imposte e porte.
@@ -163,6 +170,7 @@ completa di griglia di ricerca, copiando la struttura da una pista originale.
 | Buchi alla base dei muri | Muro appoggiato al terreno | Farlo scendere sotto il terreno |
 | Muri e case tutti uguali | Poche texture piccole | Texture grandi e una scheda per ogni edificio |
 | Ciottolato nei punti sbagliati | Posato a zone indicative | Ricavarlo dalla foto aerea |
+| Facciate sfocate da vicino | Foto usata come texture | Ridisegnare la skin con le misure della foto |
 | Passaggi finti tra asfalti | Sfumatura ovunque | Taglio netto tra vecchio e nuovo, sfumatura solo dove c'è |
 | Nel gioco si vede la versione vecchia | Zip vecchio o cartella precedente rimasta | Cancellare la cartella della pista prima di installare |
 | Release senza note | Titolo del changelog diverso dal tag | Usare lo stesso nome, per esempio `## v0.9.99` |
@@ -190,8 +198,8 @@ Conviene partire con un tratto di 1-2 km fino al punto 3, poi estendere alla str
 
 ## Licenze
 
-- Le texture delle facciate (`paesi.kn5`) sono CC BY-SA 4.0: chi le riusa deve citare gli autori
-  elencati nel [README](README.md) e mantenere la stessa licenza.
+- Le texture delle facciate (`paesi.kn5`) sono CC BY-SA 4.0: chi le riusa deve citare la fonte
+  e gli autori delle foto di riferimento elencati nel [README](README.md), e mantenere la stessa licenza.
 - I dati geografici richiedono la citazione della fonte: vedi il README.
 - Per il resto della pista il repo non contiene una licenza: chiedere all'autore prima di riusarne
   i file.

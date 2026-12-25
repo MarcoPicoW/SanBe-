@@ -61,6 +61,8 @@ pista/                          contenuto esatto dello zip
 dati/case_schede.csv            scheda di ogni edificio: tipo, piani, colori, fonte
 immagini/                       immagini di questa pagina
 strumenti/crea_zip.py           controlla la pista e crea lo zip
+strumenti/generatore.zip        script che generano la pista
+HANDOVER.md                     metodo per creare altri circuiti
 .github/workflows/release.yml   pubblica lo zip a ogni nuova versione
 ```
 
@@ -86,10 +88,10 @@ Per provare lo zip in locale: `python strumenti/crea_zip.py` (risultato in `dist
 - Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 - Registro federale degli edifici (UST)
 
-## Fotografie delle facciate
+## Fotografie usate come riferimento
 
-Le texture delle facciate, delle chiese e della stazione (`paesi.kn5`) sono ricavate da fotografie
-con licenza libera, raddrizzate, ripulite e ricomposte. Queste texture sono distribuite con licenza
+Le texture delle facciate, delle chiese e della stazione (`paesi.kn5`) sono disegnate: dalle fotografie
+con licenza libera elencate qui vengono solo misure, colori e disposizione. Le texture sono distribuite con licenza
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it).
 
 | Autore | Fotografie | Licenza |
