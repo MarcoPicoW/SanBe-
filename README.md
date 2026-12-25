@@ -1,9 +1,22 @@
 # Mesocco – San Bernardino per Assetto Corsa
 
-![Anteprima](pista/mesocco_san_bernardino/ui/preview.png)
+**Italiano** · [English](README.en.md) · [Dialett de Mesòcch](README.mesocco.md)
+
+![La partenza sul piazzale della stazione di Mesocco](immagini/01_stazione_mesocco.jpg)
 
 Strada cantonale da Mesocco a San Bernardino via Pian San Giacomo, da 766 a 1632 m di quota:
 dal piazzale della stazione di Mesocco al distributore in fondo a San Bernardino.
+
+## Immagini
+
+| | |
+|---|---|
+| ![Il ciottolato di Mesocco](immagini/02_mesocco_ciottolato.jpg) Il ciottolato di Mesocco | ![La salita sopra Mesocco](immagini/03_salita.jpg) La salita sopra Mesocco |
+| ![Il muro prima di Pian San Giacomo](immagini/04_muro.jpg) Il muro prima di Pian San Giacomo | ![Una curva nel bosco](immagini/05_curva.jpg) Una curva nel bosco |
+| ![Il paese di San Bernardino](immagini/06_san_bernardino.jpg) Il paese di San Bernardino | ![Il torrente a San Bernardino](immagini/07_torrente.jpg) Il torrente a San Bernardino |
+| ![La chiesa rotonda](immagini/08_chiesa.jpg) La chiesa rotonda | ![Il distributore dove finisce la salita](immagini/09_distributore.jpg) Il distributore dove finisce la salita |
+
+Le immagini sono calcolate dal modello 3D della pista, non sono schermate del gioco.
 
 ## Download
 
@@ -46,6 +59,7 @@ pista/                          contenuto esatto dello zip
     ui/                         nomi, descrizioni e anteprime
     extension/                  configurazione Custom Shaders Patch
 dati/case_schede.csv            scheda di ogni edificio: tipo, piani, colori, fonte
+immagini/                       immagini di questa pagina
 strumenti/crea_zip.py           controlla la pista e crea lo zip
 .github/workflows/release.yml   pubblica lo zip a ogni nuova versione
 ```
