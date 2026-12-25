@@ -46,6 +46,8 @@ Altri dettagli (vegetazione, frecce di traiettoria, bordi) in [LEGGIMI.txt](pist
 | San Bernardino – Pian San Giacomo | discesa | 9,2 km | `discesa_sanbernardino_pian` |
 | Pian San Giacomo – Mesocco | discesa | 5,5 km | `discesa_pian_mesocco` |
 
+Ogni percorso ha tre settori. Con Custom Shaders Patch i tempi compaiono sullo schermo, con la differenza dal proprio migliore.
+
 ## Struttura del repo
 
 ```

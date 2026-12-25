@@ -1,6 +1,10 @@
 # Versioni
 
-## v0.9.996
+## v0.9.999
+
+- Tre settori su ogni percorso. Alla fine di ogni settore e all'arrivo il tempo compare sullo schermo, con la differenza dal proprio migliore. I tempi migliori restano salvati per percorso e per auto (serve Custom Shaders Patch).
+
+## v0.9.998
 
 - Piazzale della stazione di Mesocco: asfalto rifatto, muri in cemento puliti, cordolo verso il prato, pavimento della pensilina.
 - Hotlap e Practice partono 30 metri prima della linea, su tutti i percorsi.

@@ -47,6 +47,8 @@ More details (vegetation, racing line arrows, borders) in [LEGGIMI.txt](pista/LE
 | San Bernardino – Pian San Giacomo | downhill | 9.2 km | `discesa_sanbernardino_pian` |
 | Pian San Giacomo – Mesocco | downhill | 5.5 km | `discesa_pian_mesocco` |
 
+Every route has three sectors. With Custom Shaders Patch the times appear on the screen, with the difference from your best.
+
 ## What is in the repo
 
 ```

@@ -153,6 +153,9 @@ Il portale di partenza sta circa 9 m dopo la linea, così le prime auto vedono i
 comanda `data/semaphore.ini` (oggetti `AC_SEMAPHORE_RED_n` e `AC_SEMAPHORE_GREEN_1`). In Practice e Hotlap
 lo comanda `extension/partenza.lua` di Custom Shaders Patch, che nasconde anche la squadra ai box.
 
+Sulle piste da A a B il gioco non mostra i tempi dei settori, anche con i punti `AC_TIME_n` al loro posto.
+Li misura e li scrive sullo schermo `extension/settori.lua`, con le stesse linee.
+
 La linea AI si calcola con la traiettoria di curvatura minima dentro i bordi, poi le velocità
 con limiti di aderenza, accelerazione e frenata. Vale la pena scrivere `fast_lane.ai`
 completa di griglia di ricerca, copiando la struttura da una pista originale.

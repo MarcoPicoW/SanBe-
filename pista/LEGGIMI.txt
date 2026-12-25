@@ -41,6 +41,11 @@ Hotlap e Practice partono 30 m prima della linea. In gara il semaforo e' quello 
 In Hotlap e Practice si accende da solo quando l'auto e' ferma prima della linea: serve Custom
 Shaders Patch, che nasconde anche l'uomo con il cartello (extension/partenza.lua).
 
+Settori
+Ogni percorso ha tre settori uguali. Alla fine di ogni settore e all'arrivo il tempo compare sullo
+schermo, con la differenza dal proprio migliore con quell'auto. Serve Custom Shaders Patch
+(extension/settori.lua): da solo il gioco non mostra i settori sulle piste da A a B.
+
 Bordi
 Una barriera invisibile corre a circa 6 m dall'asfalto, piu vicina dove c'e il vuoto
 e piu lontana intorno a piazzali e stradine.
