@@ -2,7 +2,8 @@
 
 ![Anteprima](pista/mesocco_san_bernardino/ui/preview.png)
 
-Strada cantonale da Mesocco a San Bernardino via Pian San Giacomo, da 778 a 1620 m di quota.
+Strada cantonale da Mesocco a San Bernardino via Pian San Giacomo, da 766 a 1632 m di quota:
+dal piazzale della stazione di Mesocco al distributore in fondo a San Bernardino.
 
 ## Download
 
@@ -13,9 +14,10 @@ e il pulsante "Code > Download ZIP" non contengono la pista giocabile.
 
 ## Installazione
 
-1. Trascinare lo zip in Content Manager, oppure copiare la cartella `mesocco_san_bernardino`
+1. Cancellare la vecchia cartella `assettocorsa/content/tracks/mesocco_san_bernardino`, se c'è.
+2. Trascinare lo zip in Content Manager, oppure copiare la cartella `mesocco_san_bernardino`
    in `assettocorsa/content/tracks/`.
-2. Scegliere il percorso e avviare in Practice, Hotlap o Race (avviso "circuit": rispondere Yes).
+3. Scegliere il percorso e avviare in Practice, Hotlap o Race (avviso "circuit": rispondere Yes).
 
 Altri dettagli (vegetazione, frecce di traiettoria, bordi) in [LEGGIMI.txt](pista/LEGGIMI.txt).
 
@@ -23,12 +25,12 @@ Altri dettagli (vegetazione, frecce di traiettoria, bordi) in [LEGGIMI.txt](pist
 
 | Percorso | Direzione | Lunghezza | Cartella |
 |---|---|---|---|
-| Mesocco – San Bernardino | salita | 14,3 km | principale |
-| Mesocco – Pian San Giacomo | salita | 5,3 km | `mesocco_pian` |
-| Pian San Giacomo – San Bernardino | salita | 9,0 km | `pian_sanbernardino` |
-| San Bernardino – Mesocco | discesa | 14,3 km | `discesa` |
-| San Bernardino – Pian San Giacomo | discesa | 9,0 km | `discesa_sanbernardino_pian` |
-| Pian San Giacomo – Mesocco | discesa | 5,3 km | `discesa_pian_mesocco` |
+| Mesocco – San Bernardino | salita | 14,8 km | principale |
+| Mesocco – Pian San Giacomo | salita | 5,5 km | `mesocco_pian` |
+| Pian San Giacomo – San Bernardino | salita | 9,2 km | `pian_sanbernardino` |
+| San Bernardino – Mesocco | discesa | 14,8 km | `discesa` |
+| San Bernardino – Pian San Giacomo | discesa | 9,2 km | `discesa_sanbernardino_pian` |
+| Pian San Giacomo – Mesocco | discesa | 5,5 km | `discesa_pian_mesocco` |
 
 ## Struttura del repo
 
@@ -36,8 +38,8 @@ Altri dettagli (vegetazione, frecce di traiettoria, bordi) in [LEGGIMI.txt](pist
 pista/                          contenuto esatto dello zip
   LEGGIMI.txt                   istruzioni per chi scarica
   mesocco_san_bernardino/       cartella della pista (struttura richiesta da Assetto Corsa)
-    *.kn5                       modelli 3D: terreno e collisioni, strada con muri e case,
-                                vegetazione, percorsi
+    *.kn5                       modelli 3D: collisioni, terreno, strada, muri, case, paesi,
+                                alberi, erba, percorsi
     models*.ini                 modelli caricati da ogni percorso
     ai/ data/ map.png           percorso principale
     <percorso>/                 ai, data e mappa degli altri percorsi
@@ -56,8 +58,8 @@ I file `.kn5` e `.ai` sono in [Git LFS](https://git-lfs.com): installarlo prima 
 2. Creare e inviare il tag:
 
    ```
-   git tag v1.2.0
-   git push origin v1.2.0
+   git tag v1.3.0
+   git push origin v1.3.0
    ```
 
 GitHub controlla la pista, crea lo zip e lo allega alla nuova Release.
@@ -69,4 +71,18 @@ Per provare lo zip in locale: `python strumenti/crea_zip.py` (risultato in `dist
 - Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 - Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 - Registro federale degli edifici (UST)
-- Foto di Wikimedia Commons, guardate solo come riferimento per i colori delle facciate
+
+## Fotografie delle facciate
+
+Le texture delle facciate, delle chiese e della stazione (`paesi.kn5`) sono ricavate da fotografie
+con licenza libera, raddrizzate, ripulite e ricomposte. Queste texture sono distribuite con licenza
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.it).
+
+| Autore | Fotografie | Licenza |
+|---|---|---|
+| gcariboni | Mapillary, panorami di San Bernardino, ottobre 2025 | CC BY-SA 4.0 |
+| alexanderar | Mapillary, strada cantonale, aprile 2021 | CC BY-SA 4.0 |
+| Adrian Michael | [Bahnhof Mesocco](https://commons.wikimedia.org/wiki/File:Bahnhof_Mesocco.JPG), [Bernardino Kirche](https://commons.wikimedia.org/wiki/File:Bernardino_Kirche.jpg), [San Bernardino Kirchen](https://commons.wikimedia.org/wiki/File:San_Bernardino_Kirchen.JPG) | CC BY-SA 3.0 |
+| Friedrich Böhringer | [Chiesa di San Bernardino da Siena 1](https://commons.wikimedia.org/wiki/File:Chiesa_di_San_Bernardino_da_Siena_(San_Bernardino)_1.JPG) | CC BY-SA 3.0 AT |
+| Roland Zumbuehl | [B-Mesocco-Kath-Kirche](https://commons.wikimedia.org/wiki/File:B-Mesocco-Kath-Kirche.jpg) | CC BY 3.0 |
+| Yiyi | [San Rocco (Mesocco) 01](https://commons.wikimedia.org/wiki/File:San_Rocco_(Mesocco)_01.jpg) | CC BY-SA 4.0 |

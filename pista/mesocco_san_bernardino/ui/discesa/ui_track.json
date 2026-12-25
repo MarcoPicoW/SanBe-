@@ -1,6 +1,6 @@
 {
   "name": "San Bernardino - Mesocco (discesa)",
-  "description": "Percorso completo in discesa: strada cantonale da San Bernardino a Mesocco, da 1620 a 778 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
+  "description": "Percorso completo in discesa, dal benzinaio di San Bernardino al piazzale della stazione di Mesocco: strada cantonale da San Bernardino a Mesocco, da 1632 a 766 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
   "tags": [
     "downhill",
     "road",
@@ -13,7 +13,7 @@
   ],
   "country": "Switzerland",
   "city": "Mesocco",
-  "length": "14337m",
+  "length": "14782m",
   "width": "6m-9m",
   "pitboxes": "10",
   "run": "A to B"

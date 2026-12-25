@@ -1,5 +1,20 @@
 # Versioni
 
+## v1.3.0
+
+- Partenza sul piazzale della stazione di Mesocco e arrivo al distributore in fondo a San Bernardino; in discesa il contrario.
+- Stazione, deposito, fermata dei bus e distributore ricostruiti uno per uno.
+- Paesi: oltre 130 facciate prese da fotografie vere e messe sulle forme ufficiali delle case. Gli altri lati hanno intonaco e finestre della stessa casa.
+- Tetti letti uno per uno sulle foto aeree a 10 cm: piode, ardesia, eternit, tegole e lamiera dove ci sono davvero.
+- Torrenti con acqua, ciottoli e massi sotto i ponti di Mesocco e di San Bernardino e dove passano vicino alla strada.
+- Recinzioni, siepi, muretti e segnaletica dei due paesi ricopiati da foto aeree e foto di strada; edera sui muri di sasso.
+- Hotel Brocco e Posta con la sua terrazza, hotel Ravizza, albergo giallo con i balconi, posta, supermercati e ringhiere del ponte come nelle foto.
+- Chiese costruite sulle misure prese dalle foto: rotonda e chiesa vecchia a San Bernardino, SS. Pietro e Paolo e San Rocco a Mesocco, piu' tre cappelle.
+- Piante nuove: 17 alberi e 7 cespugli diversi in 3D, 4600 cespugli in piu' sulle scarpate, 215000 ciuffi di erba, fiori e felci.
+- Muri: ogni disegno misura almeno 16 x 4 m. Asfalto con la grana dei sassi visibile da vicino.
+- Marchi e loghi tolti dalle facciate.
+- Modelli: si aggiungono `terreno.kn5`, `sassi.kn5`, `paesi.kn5`, `alberi_2d.kn5` ed `erba.kn5`. Prima di installare cancellare la vecchia cartella della pista.
+
 ## v1.2.0
 
 - Case: 628 edifici su 652 hanno forma, falde e altezze del modello 3D ufficiale swisstopo; le altre restano stimate.

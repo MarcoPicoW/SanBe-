@@ -1,28 +1,36 @@
 MESOCCO - SAN BERNARDINO (strada cantonale via Pian San Giacomo)
 
 Installazione
-1. Trascinare lo zip in Content Manager, oppure copiare la cartella
-   mesocco_san_bernardino in assettocorsa/content/tracks/ sovrascrivendo i file.
-2. Scegliere il percorso nella scheda della pista e avviare in Practice, Hotlap o Race
+1. Cancellare la vecchia cartella assettocorsa/content/tracks/mesocco_san_bernardino, se c'e.
+2. Trascinare lo zip in Content Manager, oppure copiare la cartella
+   mesocco_san_bernardino in assettocorsa/content/tracks/.
+3. Scegliere il percorso nella scheda della pista e avviare in Practice, Hotlap o Race
    (avviso "circuit": rispondere Yes).
 
 Percorsi
-Mesocco - San Bernardino                salita   14,3 km
-Mesocco - Pian San Giacomo              salita    5,3 km
-Pian San Giacomo - San Bernardino       salita    9,0 km
-San Bernardino - Mesocco                discesa  14,3 km
-San Bernardino - Pian San Giacomo       discesa   9,0 km
-Pian San Giacomo - Mesocco              discesa   5,3 km
+Mesocco - San Bernardino                salita   14,8 km
+Mesocco - Pian San Giacomo              salita    5,5 km
+Pian San Giacomo - San Bernardino       salita    9,2 km
+San Bernardino - Mesocco                discesa  14,8 km
+San Bernardino - Pian San Giacomo       discesa   9,2 km
+Pian San Giacomo - Mesocco              discesa   5,5 km
+A Mesocco si parte e si arriva sul piazzale della stazione, a San Bernardino al distributore
+in fondo al paese.
 
 File
-mesocco_san_bernardino.kn5   terreno, superfici e collisioni
+mesocco_san_bernardino.kn5   superfici della strada e collisioni
+terreno.kn5                  prati e montagne
 strada.kn5                   asfalti, ciottolato, guardrail
 muri.kn5                     muri e copertine
-case.kn5                     case, viadotti, lampioni
+sassi.kn5                    rocce e massi dei torrenti
+case.kn5                     tetti, balconi, viadotti, lampioni
+paesi.kn5                    facciate, chiese, stazione, distributore
 percorso_*.kn5               griglia, partenza e arrivo di ogni percorso
-vegetazione.kn5              chiome e cespugli
-vegetazione_2.kn5            tronchi, erba, alberi lontani
-Se il PC fatica, togliere nei file models*.ini gli ultimi due blocchi [MODEL_5] e [MODEL_6]: sparisce solo la vegetazione.
+alberi_2d.kn5                tronchi e alberi lontani
+erba.kn5                     erba, fiori, felci
+vegetazione.kn5, vegetazione_2.kn5   chiome e cespugli vicini
+Se il PC fatica, togliere nei file models*.ini il blocco [MODEL_9] (erba) e, se non basta,
+[MODEL_10] e [MODEL_11] (chiome vicine): sparisce solo la vegetazione.
 
 Frecce di traiettoria
 data/ideal_line.ai (uno per percorso) tiene la linea ideale sotto terra: le frecce non si vedono.
@@ -30,10 +38,18 @@ Per riaverle, cancellare quei file.
 
 Bordi
 Una barriera invisibile corre a circa 6 m dall'asfalto, piu vicina dove c'e il vuoto
-e piu lontana intorno a piazzole e stradine.
+e piu lontana intorno a piazzali e stradine.
 
 Fonti dei dati
 (c) swisstopo: swissTLM3D, swissALTI3D, SWISSIMAGE, swissBUILDINGS3D
 Misurazione ufficiale, Cantone dei Grigioni, via geodienste.ch
 Altezza della vegetazione LiDAR e mescolanza della foresta: IFN/LFI (UFAM, WSL)
 Registro federale degli edifici (UST)
+
+Fotografie delle facciate
+Mapillary, CC BY-SA 4.0: gcariboni (2025), alexanderar (2021)
+Wikimedia Commons: Adrian Michael (Bahnhof Mesocco, Bernardino Kirche, San Bernardino Kirchen;
+CC BY-SA 3.0), Friedrich Boehringer (Chiesa di San Bernardino da Siena 1; CC BY-SA 3.0 AT),
+Roland Zumbuehl (B-Mesocco-Kath-Kirche; CC BY 3.0), Yiyi (San Rocco Mesocco 01; CC BY-SA 4.0)
+Foto raddrizzate, ripulite e ricomposte. Le texture ricavate (paesi.kn5) hanno licenza CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/deed.it
