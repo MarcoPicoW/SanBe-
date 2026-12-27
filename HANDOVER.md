@@ -1,13 +1,25 @@
 # Handover: costruire un altro circuito con lo stesso metodo
 
-Questo documento spiega come è stata fatta la pista Mesocco – San Bernardino, per chi vuole
-rifare un'altra strada vera in Assetto Corsa partendo da dati pubblici.
+Questo documento spiega come è stata fatta la pista Mesocco – San Bernardino, per chi vuole rifare un'altra
+strada vera in Assetto Corsa partendo da dati pubblici. Raccoglie fonti, programmi, metodo, errori già fatti e consigli.
+
+| Parte | Contenuto |
+|---|---|
+| [1. Prima di cominciare](#1-prima-di-cominciare) | L'idea, che cosa c'è nel repo, fonti, programmi |
+| [2. Costruire la pista](#2-costruire-la-pista) | Coordinate, strada, terreno, muri, case, piante, file del gioco |
+| [3. Farla vivere](#3-farla-vivere-custom-shaders-patch) | Custom Shaders Patch: auto parcheggiate, paracarri, lampioni, tempi |
+| [4. Correggere una pista finita](#4-correggere-una-pista-finita) | Moduli che modificano i file del gioco senza rigenerare tutto |
+| [5. Controllare](#5-controllare) | Immagini, misure, prove automatiche nel gioco |
+| [6. Pubblicare](#6-pubblicare) | Circuiti, zip, GitHub, licenze |
+| [7. Consigli ed errori](#7-consigli-ed-errori-da-non-ripetere) | Ordine di lavoro, errori da non ripetere, lavorare con più agenti |
+
+# 1. Prima di cominciare
 
 ## L'idea
 
-La pista non è modellata a mano. È generata da script Python che leggono dati geografici ufficiali
-(asse stradale, terreno, foto aeree, edifici) e scrivono direttamente i file del gioco.
-Il lavoro manuale resta per i luoghi riconoscibili: stazione, chiese, distributore, facciate.
+La pista non è modellata a mano. È generata da script Python che leggono dati geografici ufficiali (asse stradale,
+terreno, foto aeree, edifici) e scrivono direttamente i file del gioco. Il lavoro manuale resta per i luoghi
+riconoscibili: stazione, chiese, distributore, ostello, ponti, facciate.
 
 Per un'altra strada cambiano i dati e le schede fatte a mano, non il procedimento.
 
@@ -17,71 +29,117 @@ Per un'altra strada cambiano i dati e le schede fatte a mano, non il procediment
 |---|---|
 | Pista finita (`pista/`) | Dati geografici originali (si scaricano dalle fonti qui sotto) |
 | Script che generano la pista (`strumenti/generatore.zip`) | Programma per scaricare e convertire i dati |
-| Script che correggono la grafica della pista finita (`strumenti/pulizia.zip`) | |
-| Scheda di ogni edificio (`dati/case_schede.csv`) | Fotografie originali delle case |
-| Controllo e zip (`strumenti/crea_zip.py`) | Texture sorgente in PNG |
+| Script che correggono la pista finita: versione 1.0.0 (`strumenti/pulizia.zip`) e 1.1.0 (`strumenti/fase3.zip`), con gli attrezzi per leggere e scrivere i `.kn5`, fare immagini e misure | Fotografie originali delle case |
+| Scheda di ogni edificio (`dati/case_schede.csv`) | Texture sorgente in PNG |
+| Divisione in circuiti, controllo e zip (`strumenti/crea_zip.py`) | Script del traffico, provato e tolto (in `strumenti/fase3.zip`, vedi parte 3) |
 | Pubblicazione automatica (`.github/workflows/release.yml`) | |
 
-Gli script sono quelli usati per questa pista, con coordinate e schede di Mesocco e San Bernardino.
-Per un'altra strada si parte da lì: si preparano i dati nel formato descritto nel `README.md` dentro lo zip
-e si rifanno le schede. Non partono senza i dati.
+Gli script sono quelli usati per questa pista, con coordinate e schede di Mesocco e San Bernardino. Per un'altra strada
+si parte da lì: si preparano i dati nel formato descritto nel `README.md` dentro lo zip e si rifanno le schede.
+Non partono senza i dati.
 
-## Dati di partenza
+## Fonti
 
-| Serve per | Fonte usata qui | Fuori dalla Svizzera |
+Prima di usare una fonte leggere la sua licenza e segnarsi come va citata: alla fine vanno scritte tutte nel README e nelle
+istruzioni della pista.
+
+### Dati geografici
+
+| Serve per | Fonte usata qui | Dove si prende | Fuori dalla Svizzera |
+|---|---|---|---|
+| Asse della strada, torrenti | swissTLM3D (swisstopo) | [catalogo](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisstlm3d) | Dati stradali nazionali, OpenStreetMap |
+| Quote della strada e del terreno | swissALTI3D, passo 0,5 o 2 m (swisstopo) | [catalogo](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d) | Modello LiDAR nazionale, passo 1 m o meno |
+| Colori del terreno, tetti, asfalti, righe, muri, lampioni, posteggi | SWISSIMAGE, 10 cm (swisstopo) | [catalogo](https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissimage-dop10), oppure a riquadri: `https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/20/{x}/{y}.jpeg` (a zoom 20 un punto vale circa 10 cm) | Ortofoto nazionali o regionali |
+| Forma di case e tetti | swissBUILDINGS3D 2 (swisstopo) | [catalogo](https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissbuildings3d_2) | Modelli LoD2, oppure altezze stimate |
+| Bordi strada, muri, marciapiedi | Misurazione ufficiale | geodienste.ch (l'accesso dipende dal Cantone) | Catasto, dove è aperto |
+| Piani e uso degli edifici | Registro federale degli edifici e delle abitazioni (UST) | sito dell'Ufficio federale di statistica | Registri locali |
+| Alberi: posizione e altezza | Modello LiDAR dell'altezza della vegetazione (IFN/LFI, WSL) | [opendata.swiss](https://opendata.swiss/en/dataset/vegetation-height-model-lidar-nfi) (CC BY 4.0) | Modello di superficie meno modello del terreno |
+| Oggetti piccoli: posteggi, fermate, panchine, idranti, fontane, segnali | OpenStreetMap | Overpass API, per esempio da overpass-turbo.eu (ODbL) | Lo stesso |
+| Cime lontane, oltre il riquadro nazionale | Copernicus DEM GLO-30, passo 30 m (ESA) | [registro AWS](https://registry.opendata.aws/copernicus-dem/) | Lo stesso, copre tutto il mondo |
+
+I dati swisstopo sono liberi anche per uso commerciale: basta citare «© swisstopo»
+([condizioni](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10)). Per OpenStreetMap va scritto «© OpenStreetMap contributors» e
+i dati derivati restano sotto ODbL.
+
+Google Maps, Street View, Apple Maps e simili non vanno usati per ricavare texture o geometria: le condizioni d'uso non lo
+permettono. Qui sono servite solo per guardare se una cosa esiste (un muro, un guardrail, un cartello) quando la foto aerea non bastava.
+Una foto propria, o scattata da un amico, risolve quasi sempre il dubbio.
+
+### Texture, modelli e fotografie
+
+| Serve per | Fonte | Licenza |
 |---|---|---|
-| Asse della strada | swissTLM3D | Dati stradali nazionali, OpenStreetMap |
-| Quote | swissALTI3D | Modello del terreno LiDAR nazionale, passo 1 m o meno |
-| Colori del terreno, tetti, asfalti | SWISSIMAGE (10 cm) | Ortofoto nazionali |
-| Forma di case e tetti | swissBUILDINGS3D | Modelli LoD2, oppure altezze stimate |
-| Bordi strada, muri, marciapiedi | Misurazione ufficiale (geodienste.ch) | Catasto, dove è aperto |
-| Piani e uso degli edifici | Registro federale degli edifici | Registri locali |
-| Alberi | Altezza della vegetazione LiDAR, mescolanza della foresta (LFI/WSL) | Modello di superficie meno terreno |
-| Facciate | Mapillary, Wikimedia Commons | Le stesse, oppure foto proprie |
+| Pietra, cemento, intonaco, asfalto, terra, corteccia, con rilievo | [Poly Haven](https://polyhaven.com) | CC0 |
+| Rocce, arbusti, felci, tronchi, panchine, lampioni in 3D | [Poly Haven](https://polyhaven.com) | CC0 |
+| Facciate: misure, colori, disposizione | Mapillary, Wikimedia Commons | CC BY-SA, da citare autore per autore |
+| Segnali stradali svizzeri | Disegni ufficiali dei segnali, da Wikimedia Commons | Controllare file per file |
+| Edifici particolari (ostello, stazione, chiese) | Foto sui siti ufficiali e turistici, solo da guardare | Non si copiano: servono per misurare e capire |
+| Figura alla partenza | [MakeHuman](https://github.com/makehumancommunity/makehuman) | CC0 |
 
-Prima di iniziare controllare la licenza di ogni fonte. Google Maps e Street View non vanno usati
-per ricavare texture o geometria: le condizioni d'uso non lo permettono.
+### Documentazione su Assetto Corsa
 
-La qualità della pista dipende soprattutto dalle quote. Se il modello del terreno ha un passo
-di 5 m o più, la strada va lisciata molto e la sensazione di guida peggiora.
+- [Wiki di Custom Shaders Patch](https://github.com/ac-custom-shaders-patch/acc-extension-config/wiki): luci, erba 3D, materiali, configurazione delle piste.
+- [Fisica estesa per le piste](https://cup.acstuff.club/docs/csp/tracks/enabling-extended-physics) e
+  [le sue opzioni](https://cup.acstuff.club/docs/csp/tracks/general-extended-physics-options): serve per auto e oggetti che si muovono e urtano.
+- La libreria Lua di Custom Shaders Patch è documentata nei file installati: `assettocorsa/extension/internal/lua-sdk/ac_track_script/lib.lua`
+  (script della pista) e `ac_apps/lib.lua` (applicazioni). È la fonte più affidabile, perché corrisponde alla versione che si usa.
+- Guide generali: [Track modding di hagn99](https://www.sites.google.com/site/hagn99/assettocorsa/modding/tracks),
+  [discussione su AssettoCorsaMods](https://www.assettocorsamods.net/goto/post?id=1353).
+- Le piste originali installate con il gioco sono il miglior esempio: `surfaces.ini`, `models.ini`, `cameras.ini`, valori dei materiali.
+  Si possono leggere, non ridistribuire.
 
-## Programmi
+La qualità della pista dipende soprattutto dalle quote. Se il modello del terreno ha un passo di 5 m o più, la strada va
+lisciata molto e la sensazione di guida peggiora.
 
-- Python con numpy, scipy, shapely, trimesh, OpenCV, Pillow e quicktex (compressione DDS)
-- pycolmap per ricostruire la posizione delle fotografie
-- Blender (modulo `bpy`) per disegnare foglie e rami e per le immagini di controllo
-- Content Manager e Custom Shaders Patch per provare la pista
-- Git LFS per i file `.kn5` e `.ai`
+## Programmi e computer
 
-Per una resa migliore nel gioco: Pure o Sol con Weather FX, Grass FX ed Extra FX attivi in Custom Shaders Patch,
-filtro anisotropico 16x e DLAA o MSAA 4x.
+- Python 3 con numpy, scipy, shapely, trimesh, OpenCV e Pillow. Per il generatore anche quicktex (compressione DDS), per gli attrezzi
+  anche moderngl (immagini), embreex (raggi, per misurare buchi e collisioni) e numba.
+- pycolmap per ricostruire la posizione delle fotografie.
+- Blender (modulo `bpy`) per disegnare foglie e rami.
+- Assetto Corsa, Content Manager e Custom Shaders Patch per provare la pista.
+- Un interprete Lua per provare gli script fuori dal gioco (qui `texlua`, che arriva con MiKTeX).
+- Git LFS per i file `.kn5` e `.ai`.
 
-## Procedimento
+Il generatore ha girato su Linux con 8 GB di memoria. Le correzioni e le prove su un portatile Windows con 16 GB, 8 core e grafica
+integrata: basta, se si lavora a riquadri e non si caricano tutti i modelli insieme.
 
-### 1. Coordinate
 
-- Scegliere un'origine locale vicino al centro della strada e sottrarla a tutto. Qui: LV95
-  2736200 / 1143200, quota 1200 m. Senza origine locale i numeri sono troppo grandi per i float
-  a 32 bit e i modelli tremano.
-- Tenere x = est, y = nord, z = alto negli script. In Assetto Corsa diventa `(x, z, -y)`.
+# 2. Costruire la pista
 
-### 2. Strada
+## Coordinate
+
+- Scegliere un'origine locale vicino al centro della strada e sottrarla a tutto. Qui: LV95 2736200 / 1143200, quota 1200 m.
+  Senza origine locale i numeri sono troppo grandi per i float a 32 bit e i modelli tremano.
+- Tenere x = est, y = nord, z = alto negli script. In Assetto Corsa diventa `(x, z, -y)`: x = est, y = alto, z = sud.
+- Usare una sola misura lungo la strada, in metri dalla partenza, e una laterale (positiva a sinistra salendo). Tutti gli elenchi, i difetti
+  e le richieste si scrivono così: «s 4735, lato destro». Chi guida ragiona in chilometri: scrivere subito la formula per passare da uno all'altro.
+- La foto aerea in WGS84 o Web Mercator va portata nelle coordinate della pista con la trasformazione rigorosa, poi verificata su
+  tombini, righe e angoli di case. Qui lo scarto è 0,3–0,5 m.
+
+## Strada
 
 È la parte che conta di più per la guida: va finita prima di tutto il resto.
 
 1. Lisciare l'asse con una spline penalizzata, senza tagliare le curve, e ricampionarlo ogni 0,5 m.
 2. Leggere le quote su sezioni trasversali e ricavare altezza al centro e pendenza trasversale.
 3. Scartare i punti sbagliati (ponti, alberi, auto) prima di lisciare il profilo.
-4. Prendere le larghezze a sinistra e a destra dal catasto, non un valore fisso.
+4. Prendere le larghezze a sinistra e a destra dal catasto, non un valore fisso, e controllarle sulla foto aerea: negli innesti e
+   dove la strada è stata rifatta il catasto può essere vecchio.
 5. Creare una griglia fitta per le collisioni e una mesh separata per la parte visibile.
+6. Fare le righe con una mesh o una striscia di texture a parte dove il disegno cambia (innesti, isole, zebrature), non con la texture
+   ripetuta dell'asfalto.
 
-Controllo: con una linea di raggi verso il basso lungo tutta la strada non devono esserci buchi,
-gradini o normali rovesciate. Qui i raggi coprono da -1 a +1 m dalla linea di guida.
+Controllo: con una linea di raggi verso il basso lungo tutta la strada non devono esserci buchi, gradini o normali rovesciate.
+Sull'asfalto che le auto percorrono un gradino di 1 cm si sente già.
 
-### 3. Superfici
+**Piazzali, posteggi, stradine.** Sono la prima cosa che si vede fuori strada e quella che viene peggio dal modello del terreno: il LiDAR
+ha rumore di 5–10 cm, e su un piazzale piano si nota subito. Vanno trattati come la strada: contorno dalla foto aerea, superficie lisciata
+con pendenza vera, bordo cucito all'asfalto della cantonale senza gradino.
 
-I nomi delle mesh di collisione iniziano con un numero seguito dalla chiave di `surfaces.ini`:
-`1ROAD_000`, `1WALL_...`. Superfici usate qui:
+## Superfici
+
+I nomi delle mesh di collisione iniziano con un numero seguito dalla chiave di `surfaces.ini`: `1ROAD_000`, `1WALL_...`. Superfici usate qui:
 
 | Chiave | Attrito | Uso |
 |---|---|---|
@@ -90,126 +148,412 @@ I nomi delle mesh di collisione iniziano con un numero seguito dalla chiave di `
 | `BANCHINA` | 0,80 | Bordo della strada |
 | `GRASS` | 0,60 | Prato |
 
-`1WALL` è una chiave del gioco e non va messa in `surfaces.ini`.
+`1WALL` è una chiave del gioco e non va messa in `surfaces.ini`. Una mesh con `renderable=0` è invisibile ma si urta: conviene tenere le
+collisioni separate dalla grafica, più semplici e lisce.
 
-### 4. Terreno
+## Terreno
 
-- Usare il modello del terreno con l'ortofoto come colore e texture ripetute per il dettaglio
-  vicino (shader `ksMultilayer`).
-- Abbassare il terreno sotto la strada e cucirlo ai bordi, altrimenti spunta dall'asfalto.
+- Usare il modello del terreno con l'ortofoto come colore e texture ripetute per il dettaglio vicino (shader `ksMultilayer`).
+- Abbassare il terreno sotto la strada e cucirlo ai bordi, altrimenti spunta dall'asfalto. La cucitura deve usare gli stessi vertici: una
+  fessura di 3 cm fra banchina e prato si vede come una riga scura per tutta la strada.
+- La foto aerea ha le ombre stampate dentro e, vicino alla strada, auto e alberi visti dall'alto. Vanno tolti: con il sole del gioco si
+  vedono due ombre diverse.
+- Anche il bosco della foto è quasi nero, perché chi l'ha scattata aveva il sole basso. Sotto gli alberi del gioco restano macchie scure e i pendii lontani diventano a strisce. Qui i pixel
+  più scuri prendono il colore medio delle cime illuminate, con circa metà del contrasto; prati, strade e case restano uguali.
+- Montagne: servono fino all'orizzonte vero. Con un riquadro di pochi chilometri mancano proprio le cime che rendono riconoscibile il posto.
 
-### 5. Muri e oggetti
+## Muri, ringhiere, ponti
 
-- Dare a ogni muro uno spessore reale e un fondo sotto il terreno: un muro a una sola faccia
-  sparisce da dietro e lascia buchi alla base.
-- Ogni muro visibile vicino alla strada deve avere anche la collisione.
-- Texture grandi (qui almeno 16 x 4 m) e punto di partenza diverso per ogni muro, per evitare
-  ripetizioni.
+- Dare a ogni muro uno spessore reale e un fondo sotto il terreno: un muro a una sola faccia sparisce da dietro e lascia buchi alla base.
+- Ogni muro visibile vicino alla strada deve avere anche la collisione, ricavata dalla stessa linea.
+- Texture grandi (qui almeno 16 × 4 m) e punto di partenza diverso per ogni muro, per evitare ripetizioni. Il rilievo (`txNormal`) fa più
+  effetto di una texture più grande.
+- Ringhiere e guardrail: guardare che tipo c'è davvero. In Svizzera è comune un cordolo basso di calcestruzzo con montanti, nastro a doppia onda e
+  corrimano a tubo; un muretto con sopra una ringhiera sembra simile da lontano ma chiude la vista ed è sbagliato.
+- Ponti: il modello del terreno li riempie e il risultato è un muro pieno. Vanno riconosciuti e costruiti a parte: impalcato, spalle, arco o travi,
+  torrente che passa sotto.
+- **I muri di sostegno non sono verticali.** Quelli di pietra a monte rientrano di circa 20 cm per ogni metro di altezza (5:1), quelli a massi di 25 cm (4:1). Tutti
+  a piombo sembrano finti, anche con la texture giusta. Inclinandoli, terreno, piante e collisioni dietro la cima devono arretrare insieme a loro.
+- Le file di pietre seguono la strada, non il terreno: se la texture si aggancia alla quota del suolo punto per punto, ai capi dei muri si torce.
+- Non mettere un guardrail ovunque ci sia un pendio: su questa strada molti tratti ne sono privi. Dove quelli falsi sono stati tolti resta una barriera invisibile sul ciglio,
+  a 4,5–7,5 m dal centro della strada, per non far cadere l'auto fuori dal modello.
+- Le estremità di guardrail e muri vanno finite (nastro che scende a terra, testata, ansa del corrimano): i tagli netti si notano molto.
 
-### 6. Vegetazione
+## Vegetazione, sassi
 
 - Fino a 20 m dalla strada: modelli 3D. Da 20 a 200 m: piante in 2D. Oltre: solo terreno.
-- Preparare molte varianti e distribuirle con posizione, altezza e tipo presi dai dati.
+- La base delle piante in 2D non deve finire con un taglio dritto: su un pendio, dal lato a valle, si vede un rettangolo sospeso. Basta ritoccare la trasparenza della texture:
+  bordo irregolare che sale verso le punte dei rami, e solo il tronco fino a terra.
+- Le trasparenze si perdono da lontano: in ogni livello ridotto della texture la parte piena deve coprire quanto nel primo, altrimenti gli alberi si svuotano o si riempiono.
+- Preparare molte varianti e distribuirle con posizione, altezza e tipo presi dai dati, non a caso.
+- Appoggiare ogni pianta e ogni sasso al terreno finito, non al modello del terreno: basta un'altra lisciatura per lasciarli sospesi.
+- Un tronco o un masso vicino alla strada ha la sua collisione, e la collisione segue l'oggetto quando lo si sposta o lo si toglie.
 
-### 7. Edifici
+## Edifici
 
 1. Forma, falde e altezze dal modello ufficiale.
 2. Colore del tetto dall'ortofoto.
 3. Tipo e piani dal registro degli edifici.
-4. Facciate: le fotografie servono per misurare, non come texture. Trovare la posizione della macchina
-   fotografica sul modello delle case, raddrizzare la parete e leggere aperture, colori e materiali.
-5. Disegnare la skin da quelle misure: intonaco, pietre, zoccolo, cornici, insegne, crepe e colature.
-   Una foto incollata sul muro resta sfocata da vicino e ha ombre, auto e persone stampate dentro.
+4. Facciate: le fotografie servono per misurare, non come texture. Trovare la posizione della macchina fotografica sul modello delle case,
+   raddrizzare la parete e leggere aperture, colori e materiali.
+5. Disegnare la skin da quelle misure: intonaco, pietre, zoccolo, cornici, insegne, crepe e colature. Una foto incollata sul muro resta sfocata
+   da vicino e ha ombre, auto e persone stampate dentro.
 6. Lati senza foto: intonaco e finestre della stessa casa.
 
-Le aperture delle case fotografate e di quelle entro 4 m dalla strada sono in rilievo. Per ogni facciata c'è una scheda
-con le aperture in metri (sinistra, destra, basso, alto), il tipo (finestra, imposta chiusa,
-inferriata, porta) e i colori. Lo script taglia i buchi nella parete e aggiunge vetri, telai,
-davanzali, imposte e porte.
+Le aperture delle case fotografate e di quelle entro 4 m dalla strada sono in rilievo. Per ogni facciata c'è una scheda con le aperture in metri
+(sinistra, destra, basso, alto), il tipo (finestra, imposta chiusa, inferriata, porta) e i colori. Lo script taglia i buchi nella parete e aggiunge
+vetri, telai, davanzali, imposte e porte. Per leggere le misure conviene stampare ogni facciata con sopra una griglia di 1 m.
 
-Per leggere le misure conviene stampare ogni facciata con sopra una griglia di 1 m.
+**Edifici simbolo.** Pochi edifici fanno riconoscere un paese: chiesa, stazione, ostello, distributore, albergo. Il modello ufficiale dà solo una scatola:
+questi vanno rifatti a mano. Il metodo che ha funzionato: ricavare la camera di 3–4 fotografie dai punti noti, rifare la stessa inquadratura nel gioco,
+metterle una accanto all'altra e correggere finché proporzioni e numero di finestre tornano.
 
-### 8. File del gioco
+## File del gioco
 
-I `.kn5` sono scritti direttamente (versione 5): intestazione `sc6969`, texture DDS, materiali,
-albero dei nodi. Regole che hanno evitato problemi:
+I `.kn5` sono scritti direttamente (versione 5): intestazione `sc6969`, texture DDS, materiali, albero dei nodi. Regole che hanno evitato problemi:
 
 - Al massimo 65535 vertici per mesh, perché gli indici sono a 16 bit.
+- Facce visibili in senso antiorario: il gioco non disegna il retro.
 - Texture DXT1 per i materiali opachi e DXT5 per quelli con trasparenza, con tutte le mipmap.
-- Mesh divise per zona, così il gioco disegna solo quelle vicine.
+- Mesh divise per tratti di 60–120 m e con distanza massima (`lod_out`) per gli oggetti piccoli: il gioco disegna solo quello che serve.
 - Più file `.kn5` divisi per tema, elencati in `models.ini`. Qui ognuno resta sotto 190 MB.
-- Vetri con `ksPerPixelReflection`, foglie con `ksPerPixelAT`.
+- Vetri con `ksPerPixelReflection`, foglie con `ksPerPixelAT`, muri con rilievo `ksPerPixelNM`, terreno e asfalto con `ksMultilayer`.
+- Rilievo: servono mappe in convenzione DirectX e tangenti calcolate dalle UV. Con UV specchiate il rilievo si rovescia.
 
 In alternativa si può esportare un FBX e convertirlo con ksEditor.
 
-### 9. Percorsi
+**Luce dei materiali.** Il gioco regola da solo l'esposizione: conta il rapporto fra un materiale e l'altro, non il valore assoluto. Nelle foto vere
+l'asfalto è molto più scuro del calcestruzzo e dell'intonaco. Qui, dopo una prova con le stesse viste e valori diversi, tutti i materiali sono stati portati a
+`ksAmbient` e `ksDiffuse` di circa 0,3 e l'asfalto a circa 0,23. Conviene fare questa prova presto e nel gioco vero: un programma di resa non basta.
 
-Un percorso per ogni variante (completo, metà, discesa). Ognuno ha:
+## Percorsi e linea AI
+
+Ogni percorso ha:
 
 - `models_<nome>.ini`, cartella `<nome>/` con `ai/`, `data/` e `map.png`, cartella `ui/<nome>/`
-- un piccolo `.kn5` con i punti `AC_START_n`, `AC_PIT_n`, `AC_HOTLAP_START_0`, `AC_TIME_n_L/R`,
-  `AC_AB_START_L/R` e `AC_AB_FINISH_L/R`
+- un piccolo `.kn5` con i punti `AC_START_n`, `AC_PIT_n`, `AC_HOTLAP_START_0`, `AC_TIME_n_L/R`, `AC_AB_START_L/R` e `AC_AB_FINISH_L/R`
 
-Il portale di partenza sta circa 9 m dopo la linea, così le prime auto vedono il semaforo. In gara lo
-comanda `data/semaphore.ini` (oggetti `AC_SEMAPHORE_RED_n` e `AC_SEMAPHORE_GREEN_1`). In Practice e Hotlap
-lo comanda `extension/partenza.lua` di Custom Shaders Patch, che nasconde anche la squadra ai box.
+La linea AI si calcola con la traiettoria di curvatura minima dentro i bordi, poi le velocità con limiti di aderenza, accelerazione e frenata.
+Vale la pena scrivere `fast_lane.ai` completa di griglia di ricerca, copiando la struttura da una pista originale.
 
-Sulle piste da A a B il gioco non mostra i tempi dei settori, anche con i punti `AC_TIME_n` al loro posto.
-Li misura e li scrive sullo schermo `extension/settori.lua`, con le stesse linee.
+Il portale di partenza sta circa 9 m dopo la linea, così le prime auto vedono il semaforo. In gara lo comanda `data/semaphore.ini`
+(oggetti `AC_SEMAPHORE_RED_n` e `AC_SEMAPHORE_GREEN_1`).
 
-La linea AI si calcola con la traiettoria di curvatura minima dentro i bordi, poi le velocità
-con limiti di aderenza, accelerazione e frenata. Vale la pena scrivere `fast_lane.ai`
-completa di griglia di ricerca, copiando la struttura da una pista originale.
 
-### 10. Controlli prima di pubblicare
+# 3. Farla vivere: Custom Shaders Patch
+
+Il gioco originale sa caricare una pista, ma non sa accendere un lampione né mettere un'auto parcheggiata contro cui sbattere. Tutto questo passa da Custom Shaders Patch
+(CSP): la configurazione sta in `extension/ext_config.ini`, gli script Lua accanto.
+
+**Conseguenza da dire a chi scarica:** la pista richiede CSP. Per dare un corpo solido alle auto serve la fisica estesa, che si chiede in `data/surfaces.ini`; il gioco senza CSP
+non capisce quella riga e non carica la pista.
+
+```
+[SURFACE_0]
+WAV_PITCH=extended-0
+
+[_SCRIPTING_PHYSICS]
+ALLOW_TRACK_SCRIPTS=1
+```
+
+## Regole per gli script
+
+- Ogni script è una sezione `[SCRIPT_...]` di `ext_config.ini`. I dati salvati dal giocatore (`ac.storage`) sono legati alla cartella della pista e al **numero** dello
+  script: gli script nuovi vanno sempre in coda, altrimenti si perdono i tempi migliori. Per avere impostazioni comuni a più circuiti: `ac.storageSetPath('nome')`.
+- Niente nomi di cartelle o di percorsi scritti nello script: lo stesso file gira in tutti i circuiti e capisce da solo dove si trova dalla posizione delle auto.
+- Dati e codice separati: `posteggi_dati.lua` è generato da Python, il resto è scritto a mano.
+- Niente oggetti nuovi creati a ogni fotogramma e niente raggi se non servono. Misurare il tempo di ogni script (`os.preciseClock`): qui il limite è circa 1 ms per tutto.
+- Provare gli script fuori dal gioco prima di avviarlo (vedi parte 5).
+
+## Auto parcheggiate
+
+- I posti vengono dalla foto aerea e da OpenStreetMap: ognuno ha posizione, direzione, tipo di mezzo e probabilità di essere occupato. Prima di accettarlo si controlla con
+  i raggi che le ruote tocchino terra, che non ci siano muri in mezzo e che l'auto resti fuori dalla carreggiata.
+- A ogni partenza si sorteggia quali sono occupati: non si sa mai se una piazzola è libera.
+- Zone sempre libere: griglie, box, partenza dell'hotlap, spazio di frenata dopo i traguardi.
+- Modelli propri e leggeri, senza marchi: otto auto, furgone, autocarro e autopostale. Le 36 più vicine si disegnano insieme.
+- Vicino a un'auto vera ognuna ha un corpo solido, spento finché nessuno la tocca: un corpo acceso scivola in discesa anche da fermo.
+
+### Urti contro le auto
+La prima versione lasciava fare tutto ai corpi rigidi di CSP: le auto colpite saltavano, giravano come trottole o affondavano nell'asfalto. Misurato nel gioco (CSP 0.2.11, `urti.lua` nasce da qui):
+
+- CSP si accorge del contatto circa 0,1 s in ritardo, con le carrozzerie già dentro l'una nell'altra per più di un metro. Le separa verso l'alto, con rotazioni fino a 23 rad/s.
+- Un corpo semi-dinamico che ha già seguito una posa non torna libero a comando: 17 sequenze di comandi provate, nessuna affidabile. Un corpo creato libero (`physics.RigidBody(forma, kg, baricentro, false, false)`)
+  si guida con `setTransformation` e `setVelocity`, si ferma e si risveglia con `setEnabled` e si riusa con `setInWorld`. `isEnabled()` risponde con un fotogramma di ritardo.
+- `dispose()` su un corpo in movimento fa chiudere il gioco: meglio spegnerlo, toglierlo dal mondo e tenerlo per la volta dopo.
+- `physics.addForce` su un'auto dura un solo passo di fisica (3 ms): per dare un impulso J serve la forza J / 0,003.
+
+Quindi l'urto si calcola prima che avvenga: due rettangoli in movimento, momento del contatto, impulso con rimbalzo 0,10–0,30 e attrito 0,35. L'auto colpita prende velocità e rotazione, poi quattro ruote finte
+(molla, smorzatore, aderenza 0,85) la fermano; quella del giocatore prende la spinta contraria. Provato fuori dal gioco da 20 a 144 fotogrammi al secondo con lo stesso esito.
+
+Resta un effetto da correggere a parte: dopo il contatto CSP continua a separare le carrozzerie verso l'alto, e un'auto alta può finire in piedi sul paraurti. Limitare la velocità di rotazione non basta, bisogna
+limitare l'angolo: oltre 5° di beccheggio o 9° di rollio rispetto al suolo la rotazione si inverte, e l'auto non può risultare ferma finché non è di nuovo sulle ruote.
+
+Misure nel gioco, KTM X-Bow contro auto in movimento (prove fatte con il traffico; il calcolo per le auto posteggiate è lo stesso):
+
+| Urto | Giocatore, prima e dopo | Altra auto, prima e dopo |
+|---|---|---|
+| Tamponamento | 90 → 76 km/h | 68 → 76 km/h |
+| Tamponamento forte | 110 → 71 km/h | 50 → 72 km/h |
+| Frontale | 45 → 1 km/h | 19 → 7 km/h all'indietro |
+| Frontale forte | 80 → 12 km/h | 25 → 22 km/h all'indietro |
+| Tamponamento di spigolo | 77 → 53 km/h | 43 → 53 km/h |
+
+Per misurare un urto nel gioco: inseguire il bersaglio su un rettilineo, lasciare libera l'auto mezzo metro prima del contatto (chi continua a imporre la velocità spinge un'auto dentro l'altra) e non scattare
+fotografie durante l'urto, perché ogni schermata ferma gli script per qualche decimo mentre la fisica va avanti.
+
+## Traffico: provato e lasciato fuori
+
+La versione 1.1.0 non ha traffico. Uno script completo è stato scritto e funzionava: da 0 a 10 veicoli per chilometro nei due sensi, autobus alle fermate, sorpassi, fari. È stato tolto prima di pubblicare
+perché ogni difetto sistemato ne faceva vedere un altro (urti, luci, modelli, avversari guidati dal gioco) e la pista non era mai finita. Chi vuole riprovarci lo trova in `strumenti/fase3.zip`,
+cartella `lavoro3/traffico`. Consiglio: pubblicare prima la pista, il traffico dopo e a parte. Com'era fatto:
+
+
+- La strada è una fila di punti ogni 4 m con corsie, quota, limite, larghezza e distanza di visibilità. Un veicolo è solo un numero lungo la strada più uno spostamento laterale.
+- Ogni guidatore ha un carattere: quanto rispetta il limite, quanta accelerazione laterale accetta in curva, che distanza tiene, quanto è pronto a farsi da parte.
+  La distanza da chi precede segue un modello noto (IDM, Intelligent Driver Model): basta quello per avere code, frenate e ripartenze credibili.
+- Il calcolo va a passi fissi di 0,1 s con numeri a caso propri, così lo stesso seme dà lo stesso traffico anche in rete.
+- Le auto compaiono e spariscono solo dove la telecamera non può vederle: dietro una curva, non a una distanza fissa.
+- Le auto del traffico sono quelle stradali del gioco, prese dall'installazione di chi gioca. I mezzi che il gioco non ha (autopostale, camion, furgone, trattore) e le auto
+  generiche dei posteggi sono stati costruiti apposta, senza marchi.
+
+### Altri modi per avere traffico
+| Metodo | Che cosa serve | Limiti |
+|---|---|---|
+| Script della pista (quello provato qui) | `traffico_dati.lua` generato dalla strada | Auto semplificate: niente danni visibili, fisica vera solo dopo l'urto |
+| *AI flood*, in CSP > New AI behaviour | Modalità Track Day con avversari, pista di almeno 7 km (il minimo si cambia), `ai/fast_lane.ai` | Auto vere con fisica e danni, ma tutte nel verso della linea AI. Per i due sensi serve una linea ad anello, che sale in una corsia e scende nell'altra. Pesa molto sul processore |
+| Modalità *Traffic* di CSP | Etichetta `traffic-planner-ready` nel percorso, `data/traffic.json` fatto con `csp-traffic-tool`, pacchetto di auto a parte | Sperimentale; stessi corpi rigidi, quindi stessi difetti negli urti |
+| AssettoServer | Server proprio, linee AI per corsia, `EnableAi` | Solo in rete |
+
+Guide: [linee AI per il traffico nei due sensi](https://www.overtake.gg/threads/tutorial-on-making-2-way-traffic-or-other-ai-lines-and-layouts.207221/), [traffico fuori linea](https://www.patreon.com/Proakd/posts/offline-traffic-97622978),
+[incroci in AssettoServer](https://github.com/compujuckel/assettoserver-docs/blob/master/versioned_docs/version-0.0.50/ai-splines/junctions_guide.md).
+
+### Usare le auto del gioco nella pista
+
+Uno script della pista può leggere **solo la propria cartella** `extension/`: `loadKN5` e `io.fileExists` su `content/cars/...` rispondono sempre «File is missing». La
+configurazione invece può. La strada che funziona:
+
+1. un piccolo modello della pista, `mezzi.kn5`, con un nodo vuoto per ogni auto (`AUTO_01`, `AUTO_02`...);
+2. in `ext_config.ini` una sezione per auto, che ci mette dentro il modello originale:
+
+```
+[MODEL_REPLACEMENT_90]
+ACTIVE = 1
+FILE = mezzi.kn5
+INSERT = ../../../cars/abarth500/abarth500.kn5
+INSERT_IN = AUTO_01
+```
+
+3. lo script muove il nodo con `setPosition` e `setOrientation`.
+
+Tre cose imparate provando:
+
+- Il nodo deve avere una matrice ruotata, anche di poco. Con la matrice identità CSP considera ferme le mesh, le raggruppa e le scarta quando il nodo si sposta: l'auto gira senza
+  tetto e senza parafanghi.
+- Se l'auto non è installata, il nodo resta vuoto e il gioco parte lo stesso. Con `models.ini`, che pure accetta quel percorso, un file che manca può fermare il caricamento.
+- Si carica solo il modello principale, con circa 40 MB di texture e 180 mesh, e ogni sezione dà una sola auto. Lo script nasconde abitacolo, vetri rotti e pezzi piccoli. Per averne
+  tante insieme, come nei posteggi, servono modelli propri e leggeri.
+- Alcune auto hanno una livrea da gara nella texture della carrozzeria: per il traffico si sostituisce con una tinta unita, dallo script, senza toccare i file del gioco.
+
+## Oggetti che si rompono
+
+I paracarri sono nodi separati (`PARA_001`...) con dentro il paletto intero e i pezzi già spaccati. Lo script guarda la distanza fra la sagoma dell'auto e il paletto, nasconde
+l'intero e fa volare i pezzi con la velocità dell'urto. L'auto non sente quasi niente: così un errore di mezzo metro non rovina la gara.
+
+## Lampioni
+
+- Prima il rilievo: nella foto aerea a 10 cm un lampione si riconosce dalla testa chiara e dall'ombra lunga del palo, e dalla lunghezza dell'ombra si ricava l'altezza. Qui i
+  lampioni messi a caso erano 50, quelli veri 104, quasi nessuno nello stesso punto.
+- Il vetro di ogni testa è una mesh con un materiale proprio (`lamp_vetro_...`). In `ext_config.ini` una sezione `[LIGHT_SERIES_...]` mette una luce in ogni gruppo di quei vetri e una
+  `[MATERIAL_ADJUSTMENT_...]` accende il vetro: le posizioni non sono scritte da nessuna parte e la luce segue il palo se lo si sposta.
+- L'accensione dipende dall'altezza del sole (`[CONDITION_0]`, `INPUT=SUN`), con dissolvenza.
+- Le ombre dei lampioni restano spente: sono la voce più cara. Contano quante luci sono accese **insieme** (qui al massimo 15), non quante sono in tutto.
+
+## Erba 3D
+
+`[GRASS_FX]` fa crescere l'erba sui materiali indicati (`GRASS_MATERIALS`) e la ferma su quelli elencati in `OCCLUDING_MATERIALS`. Ogni materiale nuovo di strada, piazzale o muro va
+aggiunto alla seconda lista, altrimenti l'erba cresce dall'asfalto.
+
+## Semaforo e settori
+
+- In gara il semaforo è quello del gioco. In Hotlap e Practice lo accende `partenza.lua` quando l'auto è ferma prima della linea.
+- Il gioco non mostra i tempi intermedi sulle piste da A a B: `settori.lua` li calcola dalle porte `AC_TIME_n` e li confronta con il migliore di quell'auto.
+
+
+# 4. Correggere una pista finita
+
+Rigenerare tutta la pista per ogni correzione è lento e rimette in discussione quello che già va bene. Dalla versione 1.0.0 le correzioni si fanno
+sui `.kn5` finiti, con piccoli moduli Python (`strumenti/pulizia.zip` e `strumenti/fase3.zip`):
+
+- `kn5.py` legge e scrive i `.kn5` senza perdite: un file letto e riscritto è identico byte per byte.
+- `pista.py` tiene la pista in memoria. Regola fissa: non si cancellano e non si riordinano i vertici; si cambiano valori, si tolgono triangoli, si aggiunge
+  in coda. Così più moduli possono lavorare sulla stessa mesh senza disturbarsi.
+- Ogni modulo è un file `correzioni.py` con una funzione `correggi(P)`, si occupa di una cosa sola e scrive nel resoconto quanti casi ha trovato.
+- I moduli girano in ordine: prima strada e piazzali, poi terreno, muri, case, texture, oggetti e piante, per ultima la luce. Chi viene dopo misura la
+  geometria com'è in quel momento: mai indici o quote scritti a mano.
+- Gli originali non si toccano: si parte sempre dalla versione pubblicata e si scrive in un'altra cartella. Un modulo sbagliato si butta e si rifà.
+
+Chi sposta un oggetto sposta anche la sua collisione. Dopo ogni modulo un confronto automatico dice quali collisioni sono cambiate e quali no.
+
+# 5. Controllare
+
+## Immagini calcolate
+
+Un piccolo server (`server.py`) carica la pista una volta sulla scheda grafica e poi risponde in un secondo: vista del guidatore a un certo metro,
+vista dall'alto, solo collisioni, solo rilievo, facce rovesciate in magenta, triangolo sotto un punto dell'immagine. Con questo si guarda tutta la strada nei due versi
+in pochi minuti. Tre modi di guardare che trovano quasi tutto:
+
+1. **Accanto alla foto aerea** (`aerea.py`): stessa identica vista, vero a sinistra e gioco a destra. È il modo migliore per trovare quello che manca, che è di troppo o che è spostato.
+2. **Dalla stessa posizione di una fotografia**: si ricava la camera e si confronta.
+3. **Prima e dopo**: ogni correzione si guarda anche in quattro punti a caso dove non doveva cambiare niente.
+
+## Misure
+
+- Raggi verso il basso ogni pochi centimetri: buchi, gradini, oggetti sospesi o sepolti.
+- Raggi dall'occhio del guidatore verso il bordo della strada: fessure da cui si vede il cielo.
+- Oggetti visibili senza collisione e collisioni senza oggetto visibile, entro 6 m dalla strada.
+- Bordi delle carte di foglie: dove la parte piena tocca il bordo, la chioma è tagliata. Le foglie hanno due facce: prima di cercare i bordi liberi vanno tolte le facce doppie.
+- Piante e paracarri contro l'asse vero della strada, non contro la linea AI, che si sposta di qualche metro.
+- Triangoli e mesh nelle 100 viste di riferimento, per sapere quanto pesa ogni aggiunta.
+
+## Prove nel gioco
+
+Le immagini calcolate non bastano: luce, erba 3D, script e fisica si vedono solo nel gioco. Una prova automatica (`prova.py`):
+
+1. copia la pista in `content/tracks` con un nome nuovo, eventualmente con pochi modelli per usare meno memoria;
+2. salva `race.ini` e tutti i file dell'utente, scrive la prova e avvia `acs.exe` direttamente;
+3. una piccola applicazione Lua sposta la telecamera lungo la strada, scatta le foto, segna i fotogrammi al secondo e chiude il gioco;
+4. rimette i file com'erano e toglie la cartella di prova.
+
+Da sapere:
+
+- Il gioco all'uscita riscrive alcuni file (`cfg/video.ini`, `out/race_out.json`, tempi migliori): vanno salvati prima e rimessi dopo.
+- La telecamera libera di Custom Shaders Patch taglia tutto quello che sta entro circa 5 m: l'asfalto davanti alla telecamera sparisce, ma la pista non ha
+  difetti. Si corregge con `ac.overrideCameraClipPlanes(0.1, 20000)`.
+- Le funzioni per la telecamera e per le schermate ci sono nelle applicazioni Lua, non negli script della pista.
+- **Far fare tutta la strada al pilota automatico**, con una telecamera che cambia da sola e una foto ogni 20 secondi: in un quarto d'ora trova urti contro cose invisibili, punti stretti e difetti che
+  le viste scelte a mano non mostrano. La linea AI da corsa taglia le curve: per questa prova se ne usa una copia che resta nella propria corsia.
+- Le prove con gli script vanno ripetute a gioco chiuso prima di aprirlo: un errore nello script di prova fa perdere una sessione intera.
+- Provare con cielo sereno, coperto e di notte: un colore giusto col sole può sembrare slavato con le nuvole.
+- Confrontare con una pista originale di salita (Trento – Bondone) nelle stesse condizioni: dice subito se luce e contrasto sono plausibili.
+
+Gli script Lua si provano anche fuori dal gioco, con un interprete e una finta libreria che carica le dichiarazioni vere di Custom Shaders Patch: una funzione che non
+esiste salta fuori subito, senza avviare niente.
+
+
+# 6. Pubblicare
+
+## Più circuiti con gli stessi modelli
+
+Nel menu del gioco i percorsi di una pista stanno tutti sotto lo stesso nome. Qui sono diventati tre circuiti separati, ognuno con Uphill e Downhill:
+
+| Cartella | Percorsi |
+|---|---|
+| `mesocco_san_bernardino` | Uphill, Downhill e tutti i modelli grandi |
+| `mesocco_pian_san_giacomo` | Uphill, Downhill |
+| `pian_san_giacomo_san_bernardino` | Uphill, Downhill |
+
+I modelli pesano oltre 1 GB e stanno una volta sola: nei `models*.ini` degli altri due circuiti il percorso è relativo, per esempio
+`FILE=../mesocco_san_bernardino/strada.kn5`. Il gioco lo accetta (provato in salita e in discesa). Conseguenza: le tre cartelle vanno installate insieme.
+La divisione è fatta da uno script alla fine del lavoro, così durante le correzioni si ha una pista sola.
+
+Nomi, descrizioni e messaggi nel gioco sono in inglese, perché chi scarica la pista arriva da tutto il mondo. I cartelli stradali restano quelli veri, in italiano.
+
+## Controlli prima di pubblicare
 
 - Strada senza buchi né ostacoli su tutta la lunghezza
 - Punti di partenza circa 1 m sopra la strada, orientati nel verso di marcia
 - Linea AI che non attraversa muri
 - Spazio attorno alle auto in griglia (qui almeno 2,2 m)
-- Viste calcolate dagli stessi punti delle fotografie, messe a fianco della foto
-- Giro completo nel gioco, in salita e in discesa
+- Tutti i modelli elencati nei `models*.ini` presenti, numerati senza salti e nessun modello dimenticato
+- Stesse collisioni di prima, tranne quelle corrette apposta
+- Giro completo nel gioco, in salita e in discesa, di giorno e di notte, con i posteggi pieni e vuoti
+
+## GitHub
+
+1. Copiare `strumenti/`, `.github/`, `.gitattributes` e `.gitignore`.
+2. Cambiare i nomi delle cartelle in `strumenti/crea_zip.py` e in `.github/workflows/release.yml`.
+3. Mettere la pista in `pista/`, con le istruzioni per chi scarica.
+4. Installare Git LFS prima del primo commit. Ogni versione dei `.kn5` occupa di nuovo tutto il suo spazio in LFS: qui circa 1,4 GB a volta. Meglio pochi
+   aggiornamenti completi che tanti piccoli, e controllare la quota dell'account.
+5. Provare con `python strumenti/crea_zip.py`.
+6. Aggiornare `CHANGELOG.md`, fare commit e push, poi creare il tag `v*`: GitHub pubblica lo zip. Un file allegato a una Release deve stare sotto 2 GB.
+
+## Licenze
+
+- Le texture delle facciate (`paesi.kn5`) sono CC BY-SA 4.0: chi le riusa deve citare la fonte e gli autori delle foto di riferimento elencati nel
+  [README](README.md), e mantenere la stessa licenza.
+- I dati geografici richiedono la citazione della fonte: vedi il README.
+- Le texture e i modelli di Poly Haven sono CC0: si possono ridistribuire dentro la pista, citarli è una cortesia.
+- Per il resto della pista il repo non contiene una licenza: chiedere all'autore prima di riusarne i file.
+- La figura alla partenza deriva dal corpo base di MakeHuman, con licenza CC0.
+- Marchi e loghi vanno tolti da facciate, distributori e cartelli.
+- Le auto del gioco e delle mod non si ridistribuiscono: i posteggi usano modelli costruiti apposta.
+
+# 7. Consigli ed errori da non ripetere
+
+## Ordine di lavoro consigliato
+
+1. Strada con collisioni, terreno grezzo e linea AI: provarla nel gioco.
+2. Piazzali, posteggi e stradine, lisci come la strada.
+3. Muri, ringhiere, guardrail e ponti, con la loro collisione.
+4. Superfici, asfalti e righe.
+5. Vegetazione e sassi.
+6. Case con forma e tetti veri, poi facciate e luoghi riconoscibili.
+7. Montagne fino all'orizzonte e luce dei materiali.
+8. Script: tempi, lampioni, auto parcheggiate, oggetti che si rompono.
+
+Conviene partire con un tratto di 1–2 km fino al punto 4, provarlo nel gioco, poi estendere alla strada intera.
+
+## Consigli
+
+- **Andare sul posto.** Un'ora di video dal cruscotto, nei due versi, e qualche foto dei punti particolari valgono più di qualsiasi dato. Chi conosce la strada trova in un
+  minuto errori che nessun controllo automatico vede: un muro che non esiste, un ponte sbagliato, un cartello che manca.
+- **Segnare i difetti con metro e lato**, con una schermata. «Al km 3,9 a destra» si corregge subito, «quel muro strano» no.
+- **Guardare il vero prima di disegnare.** Ogni volta che qualcosa è stato inventato, poi è stato rifatto.
+- **Poche cose fatte bene.** Da guidatore si vedono la strada, i primi 10 m ai lati, l'orizzonte e gli edifici simbolo. Il resto può essere semplice.
+- **Curare i dettagli che si ripetono.** Interno dei tornanti in lastre di pietra, paracarri tondi, pilastrini con la stanga di legno, segni di gomme, tetti di piode, gerani ai
+  balconi: fatti bene una volta tornano in tutta la pista e danno il carattere del posto.
+- **Tenere d'occhio il peso da subito.** Conta quello che si vede insieme, non il totale. Dare a ogni aggiunta un tetto di triangoli e di memoria.
+- **Un difetto trovato una volta diventa un controllo automatico.** Così non torna.
 
 ## Errori da non ripetere
 
 | Problema | Causa | Soluzione |
 |---|---|---|
-| Si passa attraverso i muri | Muro visibile senza collisione | Creare la collisione dalla stessa linea del muro |
+| Si passa attraverso muri e scale | Oggetto visibile senza collisione | Creare la collisione dalla stessa linea dell'oggetto |
+| Ci si ferma contro qualcosa che non si vede | Oggetto tolto o spostato, collisione rimasta | La collisione si muove sempre con l'oggetto |
 | Buchi alla base dei muri | Muro appoggiato al terreno | Farlo scendere sotto il terreno |
-| Muri e case tutti uguali | Poche texture piccole | Texture grandi e una scheda per ogni edificio |
+| Riga scura fra asfalto e prato | Strisce non cucite sugli stessi vertici | Condividere i vertici del bordo e copiarne le normali |
+| Il ponte è un muro pieno | Il modello del terreno riempie i ponti | Riconoscere i ponti e costruirli a parte |
+| Ringhiera con un muretto sotto che non esiste | Tipo di bordo scelto da una regola | Guardare foto e ombre: decidere tratto per tratto |
+| Muri che sembrano di cartone | Tutti verticali | Inclinarli come quelli veri, 5:1 o 4:1 |
+| Verde chiaro e giallastro nel gioco | Foglie ed erba con la stessa luce dell'asfalto | Misurare foto e schermata: nelle foto il verde è chiaro circa metà dell'asfalto. Qui foglie × 0,65 e prati × 0,82 |
+| Pietre bianche accecanti | Texture chiara con la stessa luce delle altre | Mettere un tetto alla chiarezza: texture × (`ksAmbient` + `ksDiffuse`) |
+| Cespugli sulla corsia | Controllato il punto di appoggio, non la larghezza della chioma | Tenere conto del raggio della pianta |
+| Piazzali ondulati | Rumore del modello del terreno | Lisciarli come la strada, con la pendenza vera |
+| Muri e case tutti uguali | Poche texture piccole | Texture grandi, rilievo e una scheda per ogni edificio |
 | Ciottolato nei punti sbagliati | Posato a zone indicative | Ricavarlo dalla foto aerea |
 | Facciate sfocate da vicino | Foto usata come texture | Ridisegnare la skin con le misure della foto |
+| Doppie ombre sul terreno | Ombre stampate nella foto aerea | Togliere le ombre dalla foto prima di usarla |
+| Macchie nere sotto gli alberi e sui pendii | Bosco in ombra nella foto aerea | Portare i pixel più scuri al colore delle cime illuminate |
+| Pini tagliati dritti in basso | Carta piatta con le chiome fino al bordo della texture | Bordo irregolare nella trasparenza, solo il tronco fino a terra |
+| Segni di gomme e toppe sepolti o sospesi | Posati prima dell'ultima lisciatura dell'asfalto | Metterli per ultimi, sulla superficie finita |
 | Passaggi finti tra asfalti | Sfumatura ovunque | Taglio netto tra vecchio e nuovo, sfumatura solo dove c'è |
+| Asfalto chiaro come il cemento | Valori di luce uguali per tutti i materiali | Tarare i materiali nel gioco, con le stesse viste |
+| L'asfalto sparisce nelle foto di prova | Telecamera libera che taglia i primi 5 m | `ac.overrideCameraClipPlanes(0.1, 20000)` |
+| Tempi migliori spariti dopo un aggiornamento | Script aggiunto prima degli altri in `ext_config.ini` | I nuovi script vanno in coda: i dati salvati seguono il numero dello script |
 | Nel gioco si vede la versione vecchia | Zip vecchio o cartella precedente rimasta | Cancellare la cartella della pista prima di installare |
 | Release senza note | Titolo del changelog diverso dal tag | Usare lo stesso nome, per esempio `## v0.9.99` |
 
-## Riusare questo repo come modello
+## Lavorare con più agenti AI
 
-1. Copiare `strumenti/`, `.github/`, `.gitattributes` e `.gitignore`.
-2. Cambiare il nome `mesocco_san_bernardino` in `strumenti/crea_zip.py` e in
-   `.github/workflows/release.yml`.
-3. Mettere la nuova pista in `pista/<nome_pista>/`, con `pista/LEGGIMI.txt`.
-4. Installare Git LFS prima del primo commit.
-5. Provare con `python strumenti/crea_zip.py`.
-6. Aggiornare `CHANGELOG.md`, fare commit e push, poi creare il tag `v*`: GitHub pubblica lo zip.
+Le correzioni sono state fatte da più agenti in parallelo, uno per argomento. Che cosa ha funzionato:
 
-## Ordine di lavoro consigliato
-
-1. Strada con collisioni, terreno grezzo e linea AI: provarla nel gioco.
-2. Muri e guardrail con collisione.
-3. Superfici e asfalti.
-4. Vegetazione.
-5. Case con forma e tetti veri.
-6. Facciate e luoghi riconoscibili.
-
-Conviene partire con un tratto di 1-2 km fino al punto 3, poi estendere alla strada intera.
-
-## Licenze
-
-- Le texture delle facciate (`paesi.kn5`) sono CC BY-SA 4.0: chi le riusa deve citare la fonte
-  e gli autori delle foto di riferimento elencati nel [README](README.md), e mantenere la stessa licenza.
-- I dati geografici richiedono la citazione della fonte: vedi il README.
-- Per il resto della pista il repo non contiene una licenza: chiedere all'autore prima di riusarne
-  i file.
-- La figura alla partenza deriva dal corpo base di MakeHuman, con licenza CC0.
-- Marchi e loghi vanno tolti dalle facciate.
+- Una guida comune (coordinate, regole, attrezzi, come si consegna) e una scheda per ogni compito con le parole esatte di chi ha chiesto il lavoro, le foto, i
+  confini della zona e un tetto di peso.
+- Ogni agente scrive solo nella sua cartella e consegna un modulo che gira da solo. Uno solo unisce i pezzi e controlla l'insieme.
+- Zone con un solo proprietario: dove due agenti toccano lo stesso muro, il secondo rovina il lavoro del primo.
+- Gli attrezzi prima del lavoro: con un server di immagini veloce e misure affidabili ogni agente si corregge da solo.
+- Chiedere sempre il numero di casi prima e dopo, le immagini di prova e l'elenco di quello che **non** è stato fatto.
+- Il computer è il limite: pochi processi pesanti alla volta, ognuno sotto il minuto, con una coda comune.

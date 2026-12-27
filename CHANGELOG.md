@@ -1,5 +1,46 @@
 # Versioni
 
+## v1.1.0
+
+**Da questa versione serve Custom Shaders Patch** (provata con la 0.2.11). I percorsi sono divisi in tre circuiti: cancellare la vecchia cartella prima di installare e copiare tutte e tre le cartelle nuove.
+
+**Circuiti e gioco**
+- Tre circuiti separati: Mesocco – San Bernardino, Mesocco – Pian San Giacomo, Pian San Giacomo – San Bernardino, ognuno con Uphill e Downhill. Nomi, descrizioni e messaggi nel gioco in inglese.
+- Auto parcheggiate in 304 posti veri, letti nella foto aerea e sorteggiati a ogni partenza: non si sa mai se un posteggio è libero. Sono solide: chi le urta le sposta e prende la spinta. Quante sono, e se fermano l'auto, si sceglie nelle impostazioni.
+- 922 paracarri al posto di 333, dove sono davvero: si piegano o si spaccano e volano via senza fermare l'auto.
+- 104 lampioni veri al posto dei 50 messi a caso, accesi di notte come le pensiline e le vetrine.
+- Piazzale dei camion di San Bernardino, dopo l'arrivo, per le sgommate: 4504 m² di asfalto piano, raggiungibile guidando dalla cantonale.
+
+**Strada**
+- Asfalto da gara su tutto il piazzale della stazione di Mesocco fino alla cantonale e, a San Bernardino, dalla cantonale a tutto il distributore, oltre l'arrivo. Le gobbe passano da 21–25 mm a 1 mm.
+- 28.152 m² di piazzali, posteggi e stradine lisciati: lo scarto medio passa da 45 a 7 mm.
+- Fine di Mesocco con l'isola in mezzo alla strada, il passaggio pedonale e il marciapiede tondo; larghezze e righe prima di Pian San Giacomo come nella foto aerea.
+- Ponte nuovo dopo Pian San Giacomo spostato sull'asse vero, con le spalle di cemento, la scogliera e il greto.
+- Segni di gomme in 48 curve, lastre di pietra all'interno di 24 tornanti, tombini e toppe.
+- Ringhiere svizzere (cordolo basso, nastro a doppia onda, corrimano a tubo) al posto dei muretti con ringhiera; pilastrini di pietra con la stanga di legno; tolti i guardrail che nella realtà non ci sono.
+- Cartelli svizzeri: inizio delle località, curva pericolosa, doppia curva prima del ponte, tre frecce solo sulle due curve cieche a 7,0 e 8,6 km da Mesocco, una accanto all'altra sul bordo.
+
+**Muri**
+- Texture fotografiche con rilievo su tutti i 198.200 m² di muri: 20 strisce lunghe 32 m al posto di 17 texture disegnate.
+- I muri di sostegno a monte sono inclinati come quelli veri (26 tratti, 1019 m); prima erano tutti a piombo.
+- Tolto il muro inesistente a 3,9 km da San Bernardino. Quattro accessi chiusi da un muro ora sono aperti.
+
+**Paesi**
+- Rifatti dalle foto: piazza del Coop e fine del paese a Mesocco; ponte ad arco, fermata del bus, bar e fattoria a Pian San Giacomo; casa con il garage nel muro a 2,4 km da San Bernardino; ostello di San Bernardino con la sua strada d'accesso.
+- 171 chalet con zoccolo, doghe, mensole, persiane e gerani sui balconi; tetti di piode.
+- Fiori, tavolini, ombrelloni, orti, biciclette, insegne e altri 850 oggetti nei paesi. Tutte le scritte sono inventate.
+- Scale, muretti, fioriere e altri oggetti ora sono solidi: la superficie di case che un'auto attraversava entro 8 m dalla strada passa da 208 a 11 m².
+
+**Natura**
+- Montagne fino all'orizzonte vero, a 20 km, con la neve dai 1700 m nei versanti in ombra e dai 2000 m al sole.
+- 26.000 pietre e legni in più, scarpate di roccia e di terra con rilievo vero, bordo della strada con ghiaino e muschio.
+- Tolte dal terreno le macchie nere del bosco, che erano ombre rimaste nella foto aerea; i pini lontani non finiscono più con un taglio dritto.
+- Felci, erba alta, noccioli, rovi che pendono dai muri e 385 alberi nuovi; tolte le macchie d'erba piatte ai bordi.
+
+**Altro**
+- Luce dei materiali tarata nel gioco: l'asfalto è più scuro del cemento, le pietre chiare non sono più bianche.
+- `HANDOVER.md` ampliato: fonti, metodo, Custom Shaders Patch, prove automatiche nel gioco, errori e consigli.
+
 ## v1.0.0
 
 Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, partenze, traguardi e settori restano quelli di prima.
@@ -39,7 +80,7 @@ Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, parte
 - Tetti: tolte le lingue sporgenti su alcune case di Mesocco.
 - Sassi dei torrenti piu' leggeri.
 
-## v1.3.0
+## Vecchia v1.3.0
 
 - Partenza sul piazzale della stazione di Mesocco e arrivo al distributore in fondo a San Bernardino; in discesa il contrario.
 - Stazione, deposito, fermata dei bus e distributore ricostruiti uno per uno.
@@ -54,7 +95,7 @@ Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, parte
 - Marchi e loghi tolti dalle facciate.
 - Modelli: si aggiungono `terreno.kn5`, `sassi.kn5`, `paesi.kn5`, `alberi_2d.kn5` ed `erba.kn5`. Prima di installare cancellare la vecchia cartella della pista.
 
-## v1.2.0
+## Vecchia v1.2.0
 
 - Case: 628 edifici su 652 hanno forma, falde e altezze del modello 3D ufficiale swisstopo; le altre restano stimate.
 - Facciate riprese da foto pubbliche per 40 edifici di San Bernardino e Mesocco (colori, imposte, balconi, abbaini); le altre sono stimate.
@@ -62,7 +103,7 @@ Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, parte
 - Finestre e porte seguono i piani veri anche sui pendii.
 - `dati/case_schede.csv`: scheda di ogni edificio, con indicato cosa e' ufficiale, da foto o stimato.
 
-## v1.1.0
+## Vecchia v1.1.0
 
 - Muri: disegno continuo di 62-93 m per ogni tipo di muro, punto di partenza diverso per ogni muro.
 - Abitati: edifici tutti diversi (condomini, palazzi, chalet, case in pietra, stalle, garage), colore dei tetti dalla foto aerea, lampioni.

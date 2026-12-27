@@ -2,40 +2,40 @@
 -- so this script measures them and shows them on the screen, with the difference from your best.
 -- Best times are kept for each route and car by Custom Shaders Patch.
 
--- Lines of every route: start, end of sector 1, end of sector 2, finish.
+-- Lines of every route, by track folder and layout ('' uphill, 'discesa' downhill): start, end of sector 1, end of sector 2, finish.
 -- Each line: x and z of the left end, x and z of the right end, seen in the driving direction.
 local ROUTES = {
-  [''] = {
+  ['mesocco_san_bernardino/'] = {
     { 1876.72, 4027.93, 1861.81, 4023.96 },
     { 1206.71, 1020.26, 1214.28, 1019.46 },
     { -204.99, -1226.14, -205.50, -1218.20 },
     { -1874.98, -4133.42, -1857.53, -4138.45 },
   },
-  ['mesocco_pian'] = {
+  ['mesocco_pian_san_giacomo/'] = {
     { 1876.72, 4027.93, 1861.81, 4023.96 },
     { 1456.47, 2729.06, 1451.88, 2720.28 },
     { 1333.92, 1719.68, 1342.06, 1720.75 },
     { 1122.22, 440.57, 1130.28, 438.07 },
   },
-  ['pian_sanbernardino'] = {
+  ['pian_san_giacomo_san_bernardino/'] = {
     { 1116.27, 421.41, 1124.98, 418.86 },
     { 135.44, -1132.65, 143.69, -1134.40 },
     { -626.61, -1657.91, -618.17, -1659.94 },
     { -1874.98, -4133.42, -1857.53, -4138.45 },
   },
-  ['discesa'] = {
+  ['mesocco_san_bernardino/discesa'] = {
     { -1856.81, -4125.77, -1869.54, -4119.10 },
     { -220.29, -1218.96, -220.14, -1226.78 },
     { 1214.58, 1038.15, 1206.47, 1036.42 },
     { 1864.50, 4006.08, 1880.50, 4008.05 },
   },
-  ['discesa_sanbernardino_pian'] = {
+  ['pian_san_giacomo_san_bernardino/discesa'] = {
     { -1856.81, -4125.77, -1869.54, -4119.10 },
     { -614.18, -1645.00, -622.71, -1642.86 },
     { 147.32, -1116.67, 138.94, -1115.12 },
     { 1130.28, 438.07, 1122.22, 440.57 },
   },
-  ['discesa_pian_mesocco'] = {
+  ['mesocco_pian_san_giacomo/discesa'] = {
     { 1136.20, 457.19, 1128.21, 459.64 },
     { 1342.16, 1739.71, 1334.23, 1740.56 },
     { 1473.71, 2730.71, 1463.32, 2730.35 },
@@ -45,7 +45,7 @@ local ROUTES = {
 local REACH = 6 -- metres added at both ends of a line
 local JUMP = 25 -- a bigger move in one frame means restart or return to the pits
 
-local lines = ROUTES[ac.getTrackLayout() or '']
+local lines = ROUTES[ac.getTrackID() .. '/' .. (ac.getTrackLayout() or '')]
 local saved = {} -- best times of this car on this route: three sectors and total, in seconds
 
 local function best(k)
@@ -131,12 +131,12 @@ function script.update(dt)
   times[sector] = string.format('S%d %s%s', sector, clock(t), diff and ' (' .. diff .. ')' or '')
   time, begun = time + step, now
   if sector < 3 then
-    show(string.format('SETTORE %d   %s', sector, clock(t)),
-      not diff and 'Primo tempo' or t < old and diff .. '   Nuovo migliore' or diff .. '   Migliore ' .. clock(old), 7)
+    show(string.format('SECTOR %d   %s', sector, clock(t)),
+      not diff and 'First time' or t < old and diff .. '   New best' or diff .. '   Best ' .. clock(old), 7)
     sector = sector + 1
   else
     running = false
     diff = score(4, now)
-    show(string.format('ARRIVO   %s%s', clock(now), diff and '   ' .. diff or ''), table.concat(times, '     '), 20)
+    show(string.format('FINISH   %s%s', clock(now), diff and '   ' .. diff or ''), table.concat(times, '     '), 20)
   end
 end

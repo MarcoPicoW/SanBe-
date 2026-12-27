@@ -1,0 +1,20 @@
+{
+  "name": "Pian San Giacomo - San Bernardino - Downhill",
+  "description": "The upper half of the descent, from the petrol station in San Bernardino through the woods to Pian San Giacomo: 9.2 km, from 1632 m down to 1169 m above sea level. Point to point. Requires Custom Shaders Patch. The parked cars change at every start and can be adjusted or switched off in the game settings. Data: swisstopo; official survey of the Canton of Graubuenden (geodienste.ch); OpenStreetMap contributors (ODbL). Vegetation data: NFI/WSL, FOEN. Photo textures: Poly Haven (CC0).",
+  "tags": [
+    "downhill",
+    "road",
+    "switzerland",
+    "a2b"
+  ],
+  "geotags": [
+    "46.4640 N",
+    "9.1871 E"
+  ],
+  "country": "Switzerland",
+  "city": "San Bernardino",
+  "length": "9236m",
+  "width": "6m-9m",
+  "pitboxes": "10",
+  "run": "A to B"
+}

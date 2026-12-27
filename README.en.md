@@ -2,23 +2,36 @@
 
 [Italiano](README.md) · **English** · [Dialett de Mesòcch](README.mesocco.md)
 
-![The start on the station square in Mesocco](immagini/01_stazione_mesocco.jpg)
+![The start in the station yard at Mesocco](immagini/01_partenza.jpg)
 
-The cantonal road from Mesocco to San Bernardino (Graubünden, Switzerland) via Pian San Giacomo,
-climbing from 766 to 1632 m above sea level: from the station square in Mesocco to the petrol station
-at the far end of San Bernardino.
+The cantonal road from Mesocco to San Bernardino via Pian San Giacomo, in Graubünden, Switzerland. It climbs from 766 to 1632 m above sea level: 14.8 km from the station
+square in Mesocco to the petrol station at the far end of San Bernardino. The whole road is rebuilt from official surveys and aerial photographs, with houses, walls and
+street lamps where they really are.
+
+> **[Custom Shaders Patch](https://acstuff.club/patch/) is required.** Without it the track does not load correctly. Tested with version 0.2.11.
+
+## What you get
+
+- **Three tracks**, each driven uphill and downhill, with start lights and three timed sectors.
+- **Parked cars** in 304 real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
+- **Marker posts that break** and fly off without ruining your run, **104 street lamps** lit at night, and a truck yard for burnouts after the finish.
+- Houses, walls, bridges and landmarks rebuilt from photographs: the hostel, the churches, the station, the petrol station, the arch bridge at Pian San Giacomo.
+- Mountains up to the real horizon, with snow on the high slopes.
 
 ## Pictures
 
 | | |
 |---|---|
-| ![The cobbled street in Mesocco](immagini/02_mesocco_ciottolato.jpg) The cobbled street in Mesocco | ![Climbing above Mesocco](immagini/03_salita.jpg) Climbing above Mesocco |
-| ![The stone wall before Pian San Giacomo](immagini/04_muro.jpg) The stone wall before Pian San Giacomo | ![A bend in the woods](immagini/05_curva.jpg) A bend in the woods |
-| ![The village of San Bernardino](immagini/06_san_bernardino.jpg) The village of San Bernardino | ![The stream in San Bernardino](immagini/07_torrente.jpg) The stream in San Bernardino |
-| ![The round church](immagini/08_chiesa.jpg) The round church | ![The petrol station where the climb ends](immagini/09_distributore.jpg) The petrol station where the climb ends |
-| ![The start with its traffic lights](immagini/10_partenza.jpg) The start with its traffic lights | ![The downhill finish in Mesocco](immagini/11_arrivo.jpg) The downhill finish in Mesocco |
+| ![The village of Mesocco](immagini/02_mesocco.jpg) The village of Mesocco | ![A hairpin with its stone apron](immagini/03_tornante.jpg) A hairpin with its stone apron |
+| ![The leaning wall above Mesocco](immagini/04_muro.jpg) The leaning wall above Mesocco | ![The arch bridge before Pian San Giacomo](immagini/05_ponte.jpg) The arch bridge before Pian San Giacomo |
+| ![The valley at Pian San Giacomo](immagini/06_valle.jpg) The valley at Pian San Giacomo | ![The farm at Pian San Giacomo](immagini/07_fattoria.jpg) The farm at Pian San Giacomo |
+| ![The house with the garage in the wall](immagini/10_garage.jpg) The house with the garage in the wall | ![Boulder wall and Swiss railing](immagini/09_massi.jpg) Boulder wall and Swiss railing |
+| ![Pizzo Uccello on the way into San Bernardino](immagini/11_pizzo_uccello.jpg) Pizzo Uccello on the way into San Bernardino | ![The village of San Bernardino](immagini/12_san_bernardino.jpg) The village of San Bernardino |
+| ![The hostel at San Bernardino](immagini/13_ostello.jpg) The hostel at San Bernardino | ![The finish at the petrol station](immagini/14_arrivo.jpg) The finish at the petrol station |
+| ![The truck yard, for burnouts](immagini/15_piazzale.jpg) The truck yard, for burnouts | ![Mesocco at night, with the street lamps on](immagini/16_notte.jpg) Mesocco at night, with the street lamps on |
+| ![Parked cars, different at every start](immagini/17_posteggi.jpg) Parked cars, different at every start | |
 
-The pictures are rendered from the 3D model of the track. They are not screenshots of the game.
+The pictures are screenshots from the game.
 
 ## Download
 
@@ -27,48 +40,67 @@ The pictures are rendered from the 3D model of the track. They are not screensho
 On the Releases page, download `mesocco_san_bernardino.zip`. The "Source code" files that GitHub adds
 and the "Code > Download ZIP" button do not contain the playable track.
 
+## Requirements
+
+| | |
+|---|---|
+| Assetto Corsa (PC) | with [Content Manager](https://acstuff.club/app/), recommended |
+| Custom Shaders Patch | required: parked cars, street lamps, marker posts, 3D grass and sector times depend on it |
+| Disk space | about 2,0 GB |
+| Memory | 16 GB recommended |
+
 ## Installation
 
-1. Delete the old folder `assettocorsa/content/tracks/mesocco_san_bernardino`, if there is one.
-2. Drag the zip into Content Manager, or copy the folder `mesocco_san_bernardino`
-   to `assettocorsa/content/tracks/`.
-3. Choose a route and start a Practice, Hotlap or Race session (answer Yes to the "circuit" warning).
+1. Delete the old folder `assettocorsa/content/tracks/mesocco_san_bernardino`, if there is one: otherwise the old routes stay in the menu.
+2. Drag the zip into Content Manager, or copy **all three** folders to `assettocorsa/content/tracks/`.
+   The two shorter tracks read their models from the folder `mesocco_san_bernardino`: they do not work on their own.
+3. Choose the track, then Uphill or Downhill, and start a Practice, Hotlap or Race session (answer Yes to the "circuit" warning).
 
-More details (vegetation, racing line arrows, borders) in [LEGGIMI.txt](pista/LEGGIMI.txt), in Italian.
+More details in [README.txt](pista/README.txt).
 
-## Routes
+## Tracks
 
-| Route | Direction | Length | Folder |
+| Track | Length | Altitude | Folder |
 |---|---|---|---|
-| Mesocco – San Bernardino | uphill | 14.8 km | main |
-| Mesocco – Pian San Giacomo | uphill | 5.5 km | `mesocco_pian` |
-| Pian San Giacomo – San Bernardino | uphill | 9.2 km | `pian_sanbernardino` |
-| San Bernardino – Mesocco | downhill | 14.8 km | `discesa` |
-| San Bernardino – Pian San Giacomo | downhill | 9.2 km | `discesa_sanbernardino_pian` |
-| Pian San Giacomo – Mesocco | downhill | 5.5 km | `discesa_pian_mesocco` |
+| Mesocco – San Bernardino | 14.8 km | 766 – 1632 m | `mesocco_san_bernardino` |
+| Mesocco – Pian San Giacomo | 5.5 km | 766 – 1169 m | `mesocco_pian_san_giacomo` |
+| Pian San Giacomo – San Bernardino | 9.2 km | 1169 – 1632 m | `pian_san_giacomo_san_bernardino` |
 
-Every route has three sectors. With Custom Shaders Patch the times appear on the screen, with the difference from your best.
+Every track can be driven uphill and downhill. The times of the three sectors appear on the screen, with the difference from your best.
+
+## Settings in the game
+
+They are in the game, among the Custom Shaders Patch settings, and apply to all three tracks.
+
+| Setting | What it does |
+|---|---|
+| Parked cars, Occupied spaces | Cars in the parking spaces and share of spaces taken (default 50%) |
+| Collisions | When off, you drive through the parked cars |
+| Posts break when hit | Marker posts that break |
+
+A hard crash into a parked car may invalidate the lap. If the game stutters, lower Occupied spaces.
 
 ## What is in the repo
 
 ```
-pista/                          exactly what goes into the zip
-  LEGGIMI.txt                   instructions for players (Italian)
-  mesocco_san_bernardino/       track folder (the layout Assetto Corsa expects)
-    *.kn5                       3D models: collisions, terrain, road, walls, houses, villages,
-                                trees, grass, routes
-    models*.ini                 models loaded by each route
-    ai/ data/ map.png           main route
-    <route>/                    ai, data and map of the other routes
-    ui/                         names, descriptions and previews
-    extension/                  Custom Shaders Patch settings
-dati/case_schede.csv            one line per building: type, floors, colours, source
-immagini/                       pictures of this page
-strumenti/crea_zip.py           checks the track and builds the zip
-strumenti/generatore.zip        scripts that generate the track
-strumenti/pulizia.zip           scripts that clean up the graphics of the finished track
-HANDOVER.md                     how to build other tracks (in Italian)
-.github/workflows/release.yml   publishes the zip for every new version
+pista/                              exact content of the zip
+  LEGGIMI.txt, README.txt           instructions for players, in Italian and English
+  mesocco_san_bernardino/           full track and all the 3D models
+    *.kn5                           collisions, terrain, road, walls, houses, villages, plants, mountains
+    models*.ini                     models loaded by each layout
+    ai/ data/ map.png discesa/      AI line, data and map of Uphill and Downhill
+    ui/                             names, descriptions and previews
+    extension/                      Custom Shaders Patch configuration and scripts
+  mesocco_pian_san_giacomo/         short track: uses the models of the main folder
+  pian_san_giacomo_san_bernardino/  short track: uses the models of the main folder
+dati/case_schede.csv                sheet of every building: type, floors, colours, source
+immagini/                           pictures of this page
+strumenti/crea_zip.py               checks the track and builds the zip
+strumenti/generatore.zip            scripts that generate the track
+strumenti/pulizia.zip               scripts of the corrections in version 1.0.0
+strumenti/fase3.zip                 scripts of version 1.1.0 and tools (pictures, measurements, in-game tests)
+HANDOVER.md                         method for building other tracks (in Italian)
+.github/workflows/release.yml       publishes the zip for every new version
 ```
 
 The `.kn5` and `.ai` files are stored with [Git LFS](https://git-lfs.com): install it before cloning.
@@ -79,8 +111,8 @@ The `.kn5` and `.ai` files are stored with [Git LFS](https://git-lfs.com): insta
 2. Create the tag and push it:
 
    ```
-   git tag v1.3.0
-   git push origin v1.3.0
+   git tag v1.2.0
+   git push origin v1.2.0
    ```
 
 GitHub checks the track, builds the zip and attaches it to the new Release.
@@ -92,6 +124,10 @@ To build the zip on your own computer: `python strumenti/crea_zip.py` (the resul
 - Official cadastral survey, Canton of Graubünden, via geodienste.ch
 - LiDAR vegetation height and forest mixture: NFI/LFI (FOEN, WSL)
 - Federal Register of Buildings and Dwellings (FSO)
+- © OpenStreetMap contributors ([ODbL](https://www.openstreetmap.org/copyright)): parking spaces, bus stops, paths, small objects
+- Distant peaks, Copernicus DEM GLO-30: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved
+- Textures and models of stones, wood and plants: [Poly Haven](https://polyhaven.com) (CC0)
+- Road signs: drawn after the Swiss road signs ordinance
 - Figure at the start: MakeHuman base mesh (CC0), dressed and posed for this track
 
 ## Photographs used as reference

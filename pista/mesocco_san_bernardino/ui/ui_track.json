@@ -1,6 +1,6 @@
 {
-  "name": "Mesocco - San Bernardino",
-  "description": "Percorso completo in salita, dal piazzale della stazione di Mesocco al benzinaio di San Bernardino: strada cantonale da Mesocco a San Bernardino, da 766 a 1632 m di quota. Dati: swisstopo, amtliche Vermessung Kanton Graubuenden (geodienste.ch). Vegetazione: LFI/WSL, BAFU.",
+  "name": "Mesocco - San Bernardino - Uphill",
+  "description": "The whole climb, from the station square in Mesocco to the petrol station at the far end of San Bernardino: 14.8 km of cantonal road in the Swiss Alps, from 766 m to 1632 m above sea level. Point to point. Requires Custom Shaders Patch. The parked cars change at every start and can be adjusted or switched off in the game settings. Data: swisstopo; official survey of the Canton of Graubuenden (geodienste.ch); OpenStreetMap contributors (ODbL). Vegetation data: NFI/WSL, FOEN. Photo textures: Poly Haven (CC0).",
   "tags": [
     "hillclimb",
     "road",
@@ -8,8 +8,8 @@
     "a2b"
   ],
   "geotags": [
-    "46.4198 N",
-    "9.2271 E"
+    "46.3901 N",
+    "9.2338 E"
   ],
   "country": "Switzerland",
   "city": "Mesocco",

@@ -3,4 +3,5 @@
 *.zip
 !strumenti/generatore.zip
 !strumenti/pulizia.zip
+!strumenti/fase3.zip
 __pycache__/

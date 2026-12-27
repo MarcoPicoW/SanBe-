@@ -2,7 +2,7 @@
 
 [Italiano](README.md) · [English](README.en.md) · **Dialett de Mesòcch**
 
-![El piazzál dela stazzión de Mesòcch, indó om partiss](immagini/01_stazione_mesocco.jpg)
+![El piazzál dela stazzión de Mesòcch, indó om partiss](immagini/01_partenza.jpg)
 
 La strada cantonál da Mesòcch a San Bernardín, che la passa per Pian San Giacomo e la va sú
 da 766 a 1632 méter. Om partiss dal piazzál dela stazzión de Mesòcch e om riva al distributór
@@ -12,13 +12,16 @@ dela benzina, in fónd al país de San Bernardín.
 
 | | |
 |---|---|
-| ![La strada de sass in mèzz a Mesòcch](immagini/02_mesocco_ciottolato.jpg) La strada de sass in mèzz a Mesòcch | ![La strada che la va sú](immagini/03_salita.jpg) La strada che la va sú |
-| ![El mur de sass prima de Pian San Giacomo](immagini/04_muro.jpg) El mur de sass prima de Pian San Giacomo | ![Una curva in mèzz al bósch](immagini/05_curva.jpg) Una curva in mèzz al bósch |
-| ![El país de San Bernardín](immagini/06_san_bernardino.jpg) El país de San Bernardín | ![L'acqua che la passa in mèzz al país](immagini/07_torrente.jpg) L'acqua che la passa in mèzz al país |
-| ![La géisa rotónda](immagini/08_chiesa.jpg) La géisa rotónda | ![El distributór, indó om riva](immagini/09_distributore.jpg) El distributór, indó om riva |
-| ![Indó om part](immagini/10_partenza.jpg) Indó om part | ![Indó om riva a Mesòcch](immagini/11_arrivo.jpg) Indó om riva a Mesòcch |
+| ![El país de Mesòcch](immagini/02_mesocco.jpg) El país de Mesòcch | ![Una curva in mèzz al bósch](immagini/03_tornante.jpg) Una curva in mèzz al bósch |
+| ![El mur de sass prima de Pian San Giacomo](immagini/04_muro.jpg) El mur de sass prima de Pian San Giacomo | ![El pónt prima de Pian San Giacomo](immagini/05_ponte.jpg) El pónt prima de Pian San Giacomo |
+| ![La strada a Pian San Giacomo](immagini/06_valle.jpg) La strada a Pian San Giacomo | ![La fattoría a Pian San Giacomo](immagini/07_fattoria.jpg) La fattoría a Pian San Giacomo |
+| ![La cá cun el garage in del mur](immagini/10_garage.jpg) La cá cun el garage in del mur | ![El mur de sass gròss](immagini/09_massi.jpg) El mur de sass gròss |
+| ![El Pizz Ucèll, rivand a San Bernardín](immagini/11_pizzo_uccello.jpg) El Pizz Ucèll, rivand a San Bernardín | ![El país de San Bernardín](immagini/12_san_bernardino.jpg) El país de San Bernardín |
+| ![L'ostèll de San Bernardín](immagini/13_ostello.jpg) L'ostèll de San Bernardín | ![El distributór, indó om riva](immagini/14_arrivo.jpg) El distributór, indó om riva |
+| ![El piazzál di camion](immagini/15_piazzale.jpg) El piazzál di camion | ![Mesòcch de nòcc](immagini/16_notte.jpg) Mesòcch de nòcc |
+| ![I màchin in posteg](immagini/17_posteggi.jpg) I màchin in posteg | |
 
-Om a facc chésten fotografíen cun el modèll 3D dela strada, miga cun el giégh.
+Chésten fotografíen i è facc in del giégh.
 
 ## Tirá sgiú la strada
 
@@ -29,23 +32,23 @@ i va miga bègn: la strada l'è miga ilò dént.
 
 ## Métt dént la strada in del giégh
 
+Gh'è bisögn de [Custom Shaders Patch](https://acstuff.club/patch/): senza, la strada la va miga.
+
 1. Búta véa la cartèla vésgia `assettocorsa/content/tracks/mesocco_san_bernardino`, se la gh'è amò.
-2. Tira el zip dént in Content Manager, o cópia la cartèla `mesocco_san_bernardino`
-   in `assettocorsa/content/tracks/`.
+2. Tira el zip dént in Content Manager, o cópia **tucc e tré** i cartèl in `assettocorsa/content/tracks/`.
 3. Cata fòra la strada e fa partí Practice, Hotlap o Race. Se l dis "circuit", rispónd Yes.
 
 El rèst l'è scricc in italián in [LEGGIMI.txt](pista/LEGGIMI.txt).
 
 ## La straden
 
-| Da indó a indó | | Quant l'è lónga |
-|---|---|---|
-| Mesòcch – San Bernardín | in sú | 14,8 km |
-| Mesòcch – Pian San Giacomo | in sú | 5,5 km |
-| Pian San Giacomo – San Bernardín | in sú | 9,2 km |
-| San Bernardín – Mesòcch | in sgiú | 14,8 km |
-| San Bernardín – Pian San Giacomo | in sgiú | 9,2 km |
-| Pian San Giacomo – Mesòcch | in sgiú | 5,5 km |
+| Da indó a indó | Quant l'è lónga |
+|---|---|
+| Mesòcch – San Bernardín | 14,8 km |
+| Mesòcch – Pian San Giacomo | 5,5 km |
+| Pian San Giacomo – San Bernardín | 9,2 km |
+
+Tucc i straden i va in sú (Uphill) e in sgiú (Downhill).
 
 ## Da indó i vegn i dati
 
