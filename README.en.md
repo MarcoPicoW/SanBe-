@@ -66,6 +66,7 @@ dati/case_schede.csv            one line per building: type, floors, colours, so
 immagini/                       pictures of this page
 strumenti/crea_zip.py           checks the track and builds the zip
 strumenti/generatore.zip        scripts that generate the track
+strumenti/pulizia.zip           scripts that clean up the graphics of the finished track
 HANDOVER.md                     how to build other tracks (in Italian)
 .github/workflows/release.yml   publishes the zip for every new version
 ```

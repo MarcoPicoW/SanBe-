@@ -1,5 +1,18 @@
 # Versioni
 
+## Prossima versione
+
+Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, partenze, traguardi e settori restano quelli di prima.
+
+- Strada: chiuse le fessure e il solco scuro fra asfalto e terreno, tolte quasi tutte le punte di asfalto contro i muri e i bordi a denti di sega di marciapiedi e piazzali, sistemate le linee dipinte finite sull'erba o sui marciapiedi.
+- Muri e guardrail: tolte tre barriere doppie, cime dei muri piu' regolari, una parte delle copertine riattaccata, teste dei guardrail che scendono a terra.
+- Case: chiuse le fessure attorno a porte e finestre, 189 scale e rampe davanti a porte che restavano sospese, chiusi i colmi e gran parte dei buchi nei tetti, sistemati i comignoli, tolti quasi tutti gli sfarfallii.
+- Vegetazione: erba, fiori, felci e sassi appoggiati al terreno vero. Tolti rami e foglie staccati, sagome tagliate e piante cresciute dentro case e muri. I fiori neri hanno di nuovo il loro colore.
+- Terreno: tolte quasi tutte le punte, i denti e le pietre stirate, corretta la foto aerea nera accanto alla strada, rive e acqua dei torrenti riattaccate al terreno.
+- Collisioni: seguono gli oggetti corretti. Le pareti invisibili sulle scarpate scendono con il terreno, quelle di tronchi e massi si spostano con loro e spariscono con gli alberi tolti. Le strisce pedonali 780 m dopo la stazione di Mesocco non sono piu' sbarrate dal guardrail.
+- Erba 3D di Custom Shaders Patch anche sui prati lungo la A13 e fra le case.
+- `strumenti/pulizia.zip`: script usati per la pulizia.
+
 ## v0.9.999
 
 - Tre settori su ogni percorso. Alla fine di ogni settore e all'arrivo il tempo compare sullo schermo, con la differenza dal proprio migliore. I tempi migliori restano salvati per percorso e per auto (serve Custom Shaders Patch).

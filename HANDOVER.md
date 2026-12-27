@@ -17,6 +17,7 @@ Per un'altra strada cambiano i dati e le schede fatte a mano, non il procediment
 |---|---|
 | Pista finita (`pista/`) | Dati geografici originali (si scaricano dalle fonti qui sotto) |
 | Script che generano la pista (`strumenti/generatore.zip`) | Programma per scaricare e convertire i dati |
+| Script che correggono la grafica della pista finita (`strumenti/pulizia.zip`) | |
 | Scheda di ogni edificio (`dati/case_schede.csv`) | Fotografie originali delle case |
 | Controllo e zip (`strumenti/crea_zip.py`) | Texture sorgente in PNG |
 | Pubblicazione automatica (`.github/workflows/release.yml`) | |

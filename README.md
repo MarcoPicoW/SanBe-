@@ -65,6 +65,7 @@ dati/case_schede.csv            scheda di ogni edificio: tipo, piani, colori, fo
 immagini/                       immagini di questa pagina
 strumenti/crea_zip.py           controlla la pista e crea lo zip
 strumenti/generatore.zip        script che generano la pista
+strumenti/pulizia.zip           script che correggono la grafica della pista finita
 HANDOVER.md                     metodo per creare altri circuiti
 .github/workflows/release.yml   pubblica lo zip a ogni nuova versione
 ```

@@ -2,4 +2,5 @@
 /dist/
 *.zip
 !strumenti/generatore.zip
+!strumenti/pulizia.zip
 __pycache__/
