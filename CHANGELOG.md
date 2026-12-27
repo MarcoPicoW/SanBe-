@@ -1,6 +1,6 @@
 # Versioni
 
-## Prossima versione
+## v1.0.0
 
 Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, partenze, traguardi e settori restano quelli di prima.
 
@@ -70,6 +70,6 @@ Pulizia degli errori di grafica su tutta la strada. Carreggiata, linee AI, parte
 - Asfalti: taglio netto solo tra pezzi nuovi e vecchi, altrove passaggio graduale; crepe e rattoppi non si ripetono ogni 9 m.
 - Modelli divisi in più file: `strada.kn5`, `muri.kn5`, `case.kn5` e `vegetazione_2.kn5` si aggiungono a quelli esistenti.
 
-## v1.0.0
+## Vecchia v1.0.0 (24 dicembre 2026)
 
 - Prima versione: strada cantonale Mesocco - San Bernardino, 6 percorsi (3 in salita, 3 in discesa).
