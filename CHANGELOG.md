@@ -1,5 +1,33 @@
 # Versioni
 
+## v1.2.0
+
+**Pista nuova: Rossa – Hinterrhein, 66 km.** Si scarica a parte, come `rossa_hinterrhein.zip`. La pista Mesocco – San Bernardino (`mesocco_san_bernardino.zip`) è la stessa della v1.1.0: chi l'ha già non deve riscaricarla. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+**Percorsi**
+- Cinque circuiti, ognuno nei due sensi: Rossa – Hinterrhein (66,1 km), Grono – Rossa (18,0 km), Grono – Passo del San Bernardino (40,2 km), Mesocco – Hinterrhein (29,7 km), San Bernardino – Hinterrhein (15,6 km).
+- 52 km di strada nuova: Val Calanca, Grono, bassa e media Mesolcina, il passo del San Bernardino (2066 m) e i tornanti fino a Hinterrhein, ricostruiti dai rilievi ufficiali con le larghezze vere.
+- Settori lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso con il tempo.
+- Pista per correre da soli contro il tempo, in Hotlap o Practice: la strada in partenza è troppo stretta per una gara con tante auto.
+
+**La gara**
+- "San Bernardino 90", corsa inventata: portale di partenza con il semaforo, griglia numerata, podio, bandiere, cartelli e striscioni. Balle di fieno dove una strada laterale è chiusa.
+- Chicane di balle di fieno in Piazza Nuova a Grono, larga almeno 3,5 m.
+
+**Luoghi**
+- Rifatti a uno a uno: i ponti di Arvigo e Buseno, i viadotti della vecchia ferrovia a Soazza, il castello di Mesocco illuminato di notte, le cave e il lago sul passo, l'ospizio, i camini di ventilazione della galleria, il ponte di pietra di Hinterrhein.
+- Alcune differenze sono volute: la scuola di Grono è un autosilo, a Lostallo l'edicola ospita una Venere, a Buseno c'è una diligenza postale, sotto il castello l'autostrada non si vede.
+
+**Strada e grafica**
+- Asfalti diversi lungo il percorso, senza ripetizioni per almeno 500 m.
+- Il dettaglio segue quello che si vede dalla strada: più fitto vicino, più leggero lontano.
+- Auto posteggiate anche nei paesi nuovi.
+
+**Da sapere**
+- Con un PC medio gli fps scendono sotto i 30 fra Mesocco e San Bernardino: abbassare Occupied spaces aiuta.
+- A Rossa, subito dopo la linea di partenza, l'asfalto ha un buco sul lato sinistro e una gobba: saranno corretti nella prossima versione.
+- Le scritte dei settori del gioco si fermano al terzo: fanno fede i tabelloni e i tempi sullo schermo della pista.
+
 ## v1.1.0
 
 **Da questa versione serve Custom Shaders Patch** (provata con la 0.2.11). I percorsi sono divisi in tre circuiti: cancellare la vecchia cartella prima di installare e copiare tutte e tre le cartelle nuove.

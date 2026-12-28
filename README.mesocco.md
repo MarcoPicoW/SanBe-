@@ -8,7 +8,32 @@ La strada cantonál da Mesòcch a San Bernardín, che la passa per Pian San Giac
 da 766 a 1632 méter. Om partiss dal piazzál dela stazzión de Mesòcch e om riva al distributór
 dela benzina, in fónd al país de San Bernardín.
 
-## La fotografíen
+## Rossa – Hinterrhein, 66 km
+
+Una strada nòva: da Rossa, in Calanca, sgiú a Gron, pò sú per la Mesolcina, Mesòcch, San Bernardín, el pass (2066 m) e sgiú a Hinterrhein.
+
+**[Tira sgiú Rossa – Hinterrhein](https://github.com/MarcoPicoW/SanBe-/releases/latest/download/rossa_hinterrhein.zip)**
+
+| Da indó a indó | Quant l'è lónga |
+|---|---|
+| Rossa – Hinterrhein | 66,1 km |
+| Gron – Rossa | 18,0 km |
+| Gron – Pass de San Bernardín | 40,2 km |
+| Mesòcch – Hinterrhein | 29,7 km |
+| San Bernardín – Hinterrhein | 15,6 km |
+
+Cópia **tucc e cinch** i cartèl in `assettocorsa/content/tracks/`.
+
+| | |
+|---|---|
+| ![La partenza a Rossa](immagini/rossa/01_partenza.jpg) La partenza a Rossa | ![Arvigh](immagini/rossa/02_arvigo.jpg) Arvigh |
+| ![Busén](immagini/rossa/03_buseno.jpg) Busén | ![La chicane a Gron](immagini/rossa/04_chicane.jpg) La chicane a Gron |
+| ![El témp sul pass](immagini/rossa/05_settore.jpg) El témp sul pass | ![Lostall](immagini/rossa/06_lostallo.jpg) Lostall |
+| ![El pónt dela ferovía vésgia, prima de Soazza](immagini/rossa/07_viadotto.jpg) El pónt dela ferovía vésgia, prima de Soazza | ![El castèll de Mesòcch](immagini/rossa/08_castello.jpg) El castèll de Mesòcch |
+| ![El castèll de nòcc](immagini/rossa/09_castello_notte.jpg) El castèll de nòcc | ![El lagh sul pass](immagini/rossa/10_lago.jpg) El lagh sul pass |
+| ![La partenza sul pass](immagini/rossa/11_passo.jpg) La partenza sul pass | ![Hinterrhein, el piazzál di camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, el piazzál di camion |
+
+## Mesòcch – San Bernardín: la fotografíen
 
 | | |
 |---|---|

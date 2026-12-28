@@ -9,7 +9,38 @@ distributore in fondo a San Bernardino. Tutta la strada è ricostruita da riliev
 
 > **Serve [Custom Shaders Patch](https://acstuff.club/patch/).** Senza, la pista non si carica correttamente. Provata con la versione 0.2.11.
 
-## Che cosa c'è
+## Rossa – Hinterrhein, 66 km
+
+Pista nuova e separata: dal piazzale in cima a Rossa, in Val Calanca, giù fino a Grono, poi tutta la Mesolcina, Mesocco, San Bernardino, il passo (2066 m) e giù
+fino al piazzale dei camion di Hinterrhein. Tutto su strada cantonale, ricostruita con gli stessi rilievi ufficiali.
+
+**[Scarica Rossa – Hinterrhein](https://github.com/MarcoPicoW/SanBe-/releases/latest/download/rossa_hinterrhein.zip)**
+
+| Circuito | Lunghezza | Quota | Cartella |
+|---|---|---|---|
+| Rossa – Hinterrhein | 66,1 km | 320 – 2066 m | `rossa_hinterrhein` |
+| Grono – Rossa | 18,0 km | 336 – 1075 m | `grono_rossa` |
+| Grono – Passo del San Bernardino | 40,2 km | 320 – 2066 m | `grono_passo_san_bernardino` |
+| Mesocco – Hinterrhein | 29,7 km | 766 – 2066 m | `mesocco_hinterrhein` |
+| San Bernardino – Hinterrhein | 15,6 km | 1608 – 2066 m | `san_bernardino_hinterrhein` |
+
+Ogni circuito si guida nei due sensi. I settori sono lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso con il tempo.
+Lungo la strada ci sono i cartelli di una gara inventata, la "San Bernardino 90", e balle di fieno dove una laterale è chiusa.
+È una pista per correre da soli contro il tempo, in Hotlap o Practice: la strada in partenza è troppo stretta per una gara con tante auto.
+
+Si installa come l'altra, copiando **tutte e cinque** le cartelle in `assettocorsa/content/tracks/`: i circuiti corti leggono i modelli da `rossa_hinterrhein`.
+Non serve la pista Mesocco – San Bernardino e le due non si disturbano. Occupa circa 2,5 GB; 16 GB di memoria consigliati.
+
+| | |
+|---|---|
+| ![La partenza a Rossa](immagini/rossa/01_partenza.jpg) La partenza a Rossa | ![Arvigo](immagini/rossa/02_arvigo.jpg) Arvigo |
+| ![Buseno](immagini/rossa/03_buseno.jpg) Buseno | ![La chicane di balle di fieno a Grono](immagini/rossa/04_chicane.jpg) La chicane di balle di fieno a Grono |
+| ![Un settore cronometrato sul passo, visto dall'abitacolo](immagini/rossa/05_settore.jpg) Un settore cronometrato sul passo, visto dall'abitacolo | ![Lostallo, con l'edicola della Venere](immagini/rossa/06_lostallo.jpg) Lostallo, con l'edicola della Venere |
+| ![Il viadotto della vecchia ferrovia prima di Soazza](immagini/rossa/07_viadotto.jpg) Il viadotto della vecchia ferrovia prima di Soazza | ![Il castello di Mesocco](immagini/rossa/08_castello.jpg) Il castello di Mesocco |
+| ![Il castello di notte](immagini/rossa/09_castello_notte.jpg) Il castello di notte | ![Il lago sul passo](immagini/rossa/10_lago.jpg) Il lago sul passo |
+| ![La partenza sul passo, davanti al vecchio ospizio](immagini/rossa/11_passo.jpg) La partenza sul passo, davanti al vecchio ospizio | ![Hinterrhein, il piazzale dei camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, il piazzale dei camion |
+
+## Mesocco – San Bernardino: che cosa c'è
 
 - **Tre circuiti**, ognuno in salita (Uphill) e in discesa (Downhill), con semaforo di partenza e tre settori cronometrati.
 - **Auto parcheggiate** in 304 posti veri, sorteggiati a ogni partenza: un posteggio libero al primo giro può essere occupato al secondo.
@@ -95,6 +126,8 @@ pista/                              contenuto esatto dello zip
 dati/case_schede.csv                scheda di ogni edificio: tipo, piani, colori, fonte
 immagini/                           immagini di questa pagina
 strumenti/crea_zip.py               controlla la pista e crea lo zip
+strumenti/crea_zip_rossa.py         lo stesso per Rossa – Hinterrhein, che non sta nel repo (2,5 GB)
+strumenti/rossa.zip                 script che generano la pista Rossa – Hinterrhein
 strumenti/generatore.zip            script che generano la pista
 strumenti/pulizia.zip               script delle correzioni della versione 1.0.0
 strumenti/fase3.zip                 script della versione 1.1.0 e attrezzi (immagini, misure, prove nel gioco)

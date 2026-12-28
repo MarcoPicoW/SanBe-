@@ -459,6 +459,17 @@ La divisione è fatta da uno script alla fine del lavoro, così durante le corre
 
 Nomi, descrizioni e messaggi nel gioco sono in inglese, perché chi scarica la pista arriva da tutto il mondo. I cartelli stradali restano quelli veri, in italiano.
 
+## Una strada più lunga: Rossa – Hinterrhein
+
+La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. Quello che cambia con la lunghezza:
+
+- **Vista dalla strada.** Per ogni pezzo di terreno si calcola se e da quanto lontano si vede dalla strada: maglia fitta e foto a 10 cm vicino, maglia larga lontano. Senza questo passaggio 66 km non stanno in memoria.
+- **Percorsi corti dagli stessi modelli.** Le quattro piste corte hanno solo fisica, linee e partenze proprie; tutto il resto lo leggono dalla cartella della strada intera.
+- **Settori.** Il gioco mostra le sue notifiche solo per i primi tre. Con settori da 5 km servono tabelloni e tempi scritti in Lua.
+- **Fessure fra i triangoli della strada.** Se un raggio verticale vicino alla linea delle auto non trova asfalto, il gioco si blocca al caricamento. Una rete invisibile 6 cm sotto la strada lo evita (`rete.py`), e `assembla/sotto.py` controlla tutta la linea.
+- **Parti lontane.** Un oggetto con `lod_in` maggiore di 0 e `lod_out` uguale a 0 resta sempre disegnato: si vedono alberi doppi. Dare sempre un `lod_out`.
+- **Pubblicazione.** I modelli (2,5 GB) superano lo spazio gratuito di Git LFS insieme a quelli già presenti: nel repo stanno solo gli script, la pista si scarica dalla Release.
+
 ## Controlli prima di pubblicare
 
 - Strada senza buchi né ostacoli su tutta la lunghezza

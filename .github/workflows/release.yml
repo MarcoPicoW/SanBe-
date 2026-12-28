@@ -10,23 +10,50 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
-          lfs: true
+          fetch-depth: 2
 
-      - name: Controlla la pista e crea lo zip
-        run: python3 strumenti/crea_zip.py
+      # I modelli della pista Rossa - Hinterrhein non stanno nel repo (2,3 GB). Lo zip arriva diviso in pezzi
+      # sul ramo temporaneo consegna/<tag>, creato con: strumenti/crea_zip_rossa.py CARTELLA --pezzi ...
+      - name: Rimette insieme lo zip di Rossa - Hinterrhein
+        run: |
+          mkdir -p dist
+          if git ls-remote --exit-code --heads origin "consegna/$GITHUB_REF_NAME" >/dev/null; then
+            git fetch --depth 1 origin "consegna/$GITHUB_REF_NAME"
+            git worktree add --detach ../consegna FETCH_HEAD
+            cat ../consegna/rossa_hinterrhein.zip.[0-9][0-9][0-9] > dist/rossa_hinterrhein.zip
+            (cd dist && sha256sum -c ../../consegna/rossa_hinterrhein.zip.sha256)
+          fi
 
-      - name: Pubblica la Release con lo zip
-        env:
-          GH_TOKEN: ${{ github.token }}
+      # Se la cartella pista/ non e' cambiata dalla versione precedente si riusa il suo zip, senza scaricare Git LFS
+      - name: Zip di Mesocco - San Bernardino
+        run: |
+          PRIMA=$(gh release list --exclude-drafts --limit 10 --json tagName --jq "[.[].tagName | select(. != \"$GITHUB_REF_NAME\")][0]")
+          git fetch --depth 1 origin tag "$PRIMA"
+          if git diff --quiet "$PRIMA" HEAD -- pista; then
+            gh release download "$PRIMA" --pattern mesocco_san_bernardino.zip --dir dist
+          else
+            git lfs pull
+            python3 strumenti/crea_zip.py
+          fi
+
+      - name: Pubblica la Release con gli zip
         run: |
           # Note di versione: la sezione del CHANGELOG con lo stesso nome del tag
           awk -v v="$GITHUB_REF_NAME" '/^## /{ok=($2==v); next} ok' CHANGELOG.md > note.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/mesocco_san_bernardino.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/mesocco_san_bernardino.zip \
+            gh release create "$GITHUB_REF_NAME" dist/*.zip \
               --verify-tag --title "$GITHUB_REF_NAME" --notes-file note.md
+          fi
+
+      - name: Toglie il ramo temporaneo
+        run: |
+          if git ls-remote --exit-code --heads origin "consegna/$GITHUB_REF_NAME" >/dev/null; then
+            git push origin --delete "consegna/$GITHUB_REF_NAME"
           fi

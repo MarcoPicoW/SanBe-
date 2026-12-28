@@ -10,7 +10,38 @@ street lamps where they really are.
 
 > **[Custom Shaders Patch](https://acstuff.club/patch/) is required.** Without it the track does not load correctly. Tested with version 0.2.11.
 
-## What you get
+## Rossa – Hinterrhein, 66 km
+
+A new, separate track: from the village square at the top of Rossa, in Val Calanca, down to Grono, then the whole Mesolcina valley, Mesocco, San Bernardino, the pass (2066 m)
+and down to the lorry yard at Hinterrhein. All on the cantonal road, rebuilt from the same official surveys.
+
+**[Download Rossa – Hinterrhein](https://github.com/MarcoPicoW/SanBe-/releases/latest/download/rossa_hinterrhein.zip)**
+
+| Track | Length | Altitude | Folder |
+|---|---|---|---|
+| Rossa – Hinterrhein | 66.1 km | 320 – 2066 m | `rossa_hinterrhein` |
+| Grono – Rossa | 18.0 km | 336 – 1075 m | `grono_rossa` |
+| Grono – San Bernardino Pass | 40.2 km | 320 – 2066 m | `grono_passo_san_bernardino` |
+| Mesocco – Hinterrhein | 29.7 km | 766 – 2066 m | `mesocco_hinterrhein` |
+| San Bernardino – Hinterrhein | 15.6 km | 1608 – 2066 m | `san_bernardino_hinterrhein` |
+
+Every track can be driven both ways. Sectors are at most 5 km long, each with a line on the road, a timing tent and a lit board that shows your time.
+Along the road stand the signs of an invented race, the "San Bernardino 90", with hay bales where a side road is closed.
+It is a track for driving alone against the clock, in Hotlap or Practice: the road at the start is too narrow for a race with many cars.
+
+Install it like the other one, copying **all five** folders to `assettocorsa/content/tracks/`: the shorter tracks read their models from `rossa_hinterrhein`.
+It does not need the Mesocco – San Bernardino track, and the two do not interfere. About 2.5 GB on disk; 16 GB of memory recommended.
+
+| | |
+|---|---|
+| ![The start at Rossa](immagini/rossa/01_partenza.jpg) The start at Rossa | ![Arvigo](immagini/rossa/02_arvigo.jpg) Arvigo |
+| ![Buseno](immagini/rossa/03_buseno.jpg) Buseno | ![The hay bale chicane at Grono](immagini/rossa/04_chicane.jpg) The hay bale chicane at Grono |
+| ![A timed sector on the pass, seen from the cockpit](immagini/rossa/05_settore.jpg) A timed sector on the pass, seen from the cockpit | ![Lostallo, with the shrine of Venus](immagini/rossa/06_lostallo.jpg) Lostallo, with the shrine of Venus |
+| ![The viaduct of the old railway before Soazza](immagini/rossa/07_viadotto.jpg) The viaduct of the old railway before Soazza | ![Mesocco castle](immagini/rossa/08_castello.jpg) Mesocco castle |
+| ![The castle at night](immagini/rossa/09_castello_notte.jpg) The castle at night | ![The lake on the pass](immagini/rossa/10_lago.jpg) The lake on the pass |
+| ![The start on the pass, by the old hostel](immagini/rossa/11_passo.jpg) The start on the pass, by the old hostel | ![Hinterrhein, the lorry yard](immagini/rossa/12_arrivo.jpg) Hinterrhein, the lorry yard |
+
+## Mesocco – San Bernardino: what you get
 
 - **Three tracks**, each driven uphill and downhill, with start lights and three timed sectors.
 - **Parked cars** in 304 real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
@@ -96,6 +127,8 @@ pista/                              exact content of the zip
 dati/case_schede.csv                sheet of every building: type, floors, colours, source
 immagini/                           pictures of this page
 strumenti/crea_zip.py               checks the track and builds the zip
+strumenti/crea_zip_rossa.py         the same for Rossa – Hinterrhein, which is not in the repo (2.5 GB)
+strumenti/rossa.zip                 scripts that generate the Rossa – Hinterrhein track
 strumenti/generatore.zip            scripts that generate the track
 strumenti/pulizia.zip               scripts of the corrections in version 1.0.0
 strumenti/fase3.zip                 scripts of version 1.1.0 and tools (pictures, measurements, in-game tests)
