@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 1
 
       # I modelli della pista Rossa - Hinterrhein non stanno nel repo (2,3 GB). Lo zip arriva diviso in pezzi
       # sul ramo temporaneo consegna/<tag>, creato con: strumenti/crea_zip_rossa.py CARTELLA --pezzi ...
@@ -27,21 +27,11 @@ jobs:
             git worktree add --detach ../consegna FETCH_HEAD
             cat ../consegna/rossa_hinterrhein.zip.[0-9][0-9][0-9] > dist/rossa_hinterrhein.zip
             (cd dist && sha256sum -c ../../consegna/rossa_hinterrhein.zip.sha256)
-          fi
-
-      # Se la cartella pista/ non e' cambiata dalla versione precedente si riusa il suo zip, senza scaricare Git LFS
-      - name: Zip di Mesocco - San Bernardino
-        run: |
-          PRIMA=$(gh release list --exclude-drafts --limit 10 --json tagName --jq "[.[].tagName | select(. != \"$GITHUB_REF_NAME\")][0]")
-          git fetch --depth 1 origin tag "$PRIMA"
-          if git diff --quiet "$PRIMA" HEAD -- pista; then
-            gh release download "$PRIMA" --pattern mesocco_san_bernardino.zip --dir dist
           else
-            git lfs pull
-            python3 strumenti/crea_zip.py
+            echo "Manca il ramo consegna/$GITHUB_REF_NAME con i pezzi dello zip"; exit 1
           fi
 
-      - name: Pubblica la Release con gli zip
+      - name: Pubblica la Release con lo zip
         run: |
           # Note di versione: la sezione del CHANGELOG con lo stesso nome del tag
           awk -v v="$GITHUB_REF_NAME" '/^## /{ok=($2==v); next} ok' CHANGELOG.md > note.md

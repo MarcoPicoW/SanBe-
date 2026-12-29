@@ -1,6 +1,6 @@
 # Handover: costruire un altro circuito con lo stesso metodo
 
-Questo documento spiega come è stata fatta la pista Mesocco – San Bernardino, per chi vuole rifare un'altra
+Questo documento spiega come sono state fatte le strade del San Bernardino, partendo dal tratto Mesocco – San Bernardino, per chi vuole rifare un'altra
 strada vera in Assetto Corsa partendo da dati pubblici. Raccoglie fonti, programmi, metodo, errori già fatti e consigli.
 
 | Parte | Contenuto |
@@ -27,12 +27,11 @@ Per un'altra strada cambiano i dati e le schede fatte a mano, non il procediment
 
 | Nel repo | Non nel repo |
 |---|---|
-| Pista finita (`pista/`) | Dati geografici originali (si scaricano dalle fonti qui sotto) |
-| Script che generano la pista (`strumenti/generatore.zip`) | Programma per scaricare e convertire i dati |
+| Script che generano il tratto Mesocco – San Bernardino (`strumenti/generatore.zip`) e il resto della strada (`strumenti/rossa.zip`) | Pista finita: 2,5 GB, si scarica dalle [Release](https://github.com/MarcoPicoW/SanBe-/releases) |
+| Scheda di ogni edificio fra Mesocco e San Bernardino (`dati/case_schede.csv`) | Dati geografici originali (si scaricano dalle fonti qui sotto) e programma per scaricarli e convertirli |
 | Script che correggono la pista finita: versione 1.0.0 (`strumenti/pulizia.zip`) e 1.1.0 (`strumenti/fase3.zip`), con gli attrezzi per leggere e scrivere i `.kn5`, fare immagini e misure | Fotografie originali delle case |
-| Scheda di ogni edificio (`dati/case_schede.csv`) | Texture sorgente in PNG |
-| Divisione in circuiti, controllo e zip (`strumenti/crea_zip.py`) | Script del traffico, provato e tolto (in `strumenti/fase3.zip`, vedi parte 3) |
-| Pubblicazione automatica (`.github/workflows/release.yml`) | |
+| Controllo dei circuiti e zip (`strumenti/crea_zip_rossa.py`) | Script del traffico, provato e tolto (in `strumenti/fase3.zip`, vedi parte 3) |
+| Pubblicazione automatica (`.github/workflows/release.yml`) | Texture sorgente in PNG |
 
 Gli script sono quelli usati per questa pista, con coordinate e schede di Mesocco e San Bernardino. Per un'altra strada
 si parte da lì: si preparano i dati nel formato descritto nel `README.md` dentro lo zip e si rifanno le schede.
@@ -99,7 +98,6 @@ lisciata molto e la sensazione di guida peggiora.
 - Blender (modulo `bpy`) per disegnare foglie e rami.
 - Assetto Corsa, Content Manager e Custom Shaders Patch per provare la pista.
 - Un interprete Lua per provare gli script fuori dal gioco (qui `texlua`, che arriva con MiKTeX).
-- Git LFS per i file `.kn5` e `.ai`.
 
 Il generatore ha girato su Linux con 8 GB di memoria. Le correzioni e le prove su un portatile Windows con 16 GB, 8 core e grafica
 integrata: basta, se si lavora a riquadri e non si caricano tutti i modelli insieme.
@@ -445,16 +443,15 @@ esiste salta fuori subito, senza avviare niente.
 
 ## Più circuiti con gli stessi modelli
 
-Nel menu del gioco i percorsi di una pista stanno tutti sotto lo stesso nome. Qui sono diventati tre circuiti separati, ognuno con Uphill e Downhill:
+Nel menu del gioco i percorsi di una pista stanno tutti sotto lo stesso nome. Qui sono diventati cinque circuiti separati, ognuno con Uphill e Downhill:
 
-| Cartella | Percorsi |
+| Cartella | Contenuto |
 |---|---|
-| `mesocco_san_bernardino` | Uphill, Downhill e tutti i modelli grandi |
-| `mesocco_pian_san_giacomo` | Uphill, Downhill |
-| `pian_san_giacomo_san_bernardino` | Uphill, Downhill |
+| `rossa_hinterrhein` | Uphill, Downhill e tutti i modelli grandi |
+| `grono_rossa`, `grono_passo_san_bernardino`, `mesocco_hinterrhein`, `san_bernardino_hinterrhein` | Uphill, Downhill, con fisica, linee e partenze proprie |
 
-I modelli pesano oltre 1 GB e stanno una volta sola: nei `models*.ini` degli altri due circuiti il percorso è relativo, per esempio
-`FILE=../mesocco_san_bernardino/strada.kn5`. Il gioco lo accetta (provato in salita e in discesa). Conseguenza: le tre cartelle vanno installate insieme.
+I modelli pesano oltre 2 GB e stanno una volta sola: nei `models*.ini` degli altri quattro circuiti il percorso è relativo, per esempio
+`FILE=../rossa_hinterrhein/strada.kn5`. Il gioco lo accetta (provato in salita e in discesa). Conseguenza: le cinque cartelle vanno installate insieme.
 La divisione è fatta da uno script alla fine del lavoro, così durante le correzioni si ha una pista sola.
 
 Nomi, descrizioni e messaggi nel gioco sono in inglese, perché chi scarica la pista arriva da tutto il mondo. I cartelli stradali restano quelli veri, in italiano.
@@ -468,7 +465,7 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 - **Settori.** Il gioco mostra le sue notifiche solo per i primi tre. Con settori da 5 km servono tabelloni e tempi scritti in Lua.
 - **Fessure fra i triangoli della strada.** Se un raggio verticale vicino alla linea delle auto non trova asfalto, il gioco si blocca al caricamento. Una rete invisibile 6 cm sotto la strada lo evita (`rete.py`), e `assembla/sotto.py` controlla tutta la linea.
 - **Parti lontane.** Un oggetto con `lod_in` maggiore di 0 e `lod_out` uguale a 0 resta sempre disegnato: si vedono alberi doppi. Dare sempre un `lod_out`.
-- **Pubblicazione.** I modelli (2,5 GB) superano lo spazio gratuito di Git LFS insieme a quelli già presenti: nel repo stanno solo gli script, la pista si scarica dalla Release.
+- **Pubblicazione.** I modelli (2,5 GB) superano lo spazio gratuito di Git LFS: nel repo stanno solo gli script, la pista si scarica dalla Release.
 
 ## Controlli prima di pubblicare
 
@@ -483,12 +480,11 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 ## GitHub
 
 1. Copiare `strumenti/`, `.github/`, `.gitattributes` e `.gitignore`.
-2. Cambiare i nomi delle cartelle in `strumenti/crea_zip.py` e in `.github/workflows/release.yml`.
-3. Mettere la pista in `pista/`, con le istruzioni per chi scarica.
-4. Installare Git LFS prima del primo commit. Ogni versione dei `.kn5` occupa di nuovo tutto il suo spazio in LFS: qui circa 1,4 GB a volta. Meglio pochi
-   aggiornamenti completi che tanti piccoli, e controllare la quota dell'account.
-5. Provare con `python strumenti/crea_zip.py`.
-6. Aggiornare `CHANGELOG.md`, fare commit e push, poi creare il tag `v*`: GitHub pubblica lo zip. Un file allegato a una Release deve stare sotto 2 GB.
+2. Cambiare i nomi delle cartelle in `strumenti/crea_zip_rossa.py` e in `.github/workflows/release.yml`.
+3. Tenere la pista fuori dal repo, in una cartella con le istruzioni per chi scarica.
+4. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR`: lo controlla e lo divide in pezzi sotto i 100 MB.
+5. Inviare i pezzi sul ramo temporaneo `consegna/v...`, che ha solo quei file e nessuna storia in comune con `main`.
+6. Aggiornare `CHANGELOG.md`, fare commit e push, poi creare il tag `v*`: GitHub rimette insieme i pezzi, pubblica lo zip e toglie il ramo. Un file allegato a una Release deve stare sotto 2 GB.
 
 ## Licenze
 
@@ -554,6 +550,10 @@ Conviene partire con un tratto di 1–2 km fino al punto 4, provarlo nel gioco, 
 | Asfalto chiaro come il cemento | Valori di luce uguali per tutti i materiali | Tarare i materiali nel gioco, con le stesse viste |
 | L'asfalto sparisce nelle foto di prova | Telecamera libera che taglia i primi 5 m | `ac.overrideCameraClipPlanes(0.1, 20000)` |
 | Tempi migliori spariti dopo un aggiornamento | Script aggiunto prima degli altri in `ext_config.ini` | I nuovi script vanno in coda: i dati salvati seguono il numero dello script |
+| Tempi di settore troppo corti o azzerati | Il `dt` di uno script si ferma a 0,2 s quando il gioco rallenta, e l'auto fa un salto | Usare `sim.currentSessionTime` e riconoscere il ritorno ai box dalla distanza rispetto alla velocità |
+| Un riquadro disegnato dallo script non si vede o è scuro | `render.quad` con una `ui.ExtraCanvas` | `render.shaderedQuad`, colori alla potenza 2,2 per `sim.whiteReferencePoint` |
+| Fps bassi fra gli alberi | Foglie con trasparenza a due passi dalla strada, non il numero di triangoli | Semplificare la seconda fila di alberi; accorciare le distanze di visibilità da solo non basta |
+| `race.ini` resta sulla pista di prova | Prova nel gioco interrotta da un limite di tempo esterno | Il limite di tempo sta dentro lo script, che rimette i file prima di chiudere |
 | Nel gioco si vede la versione vecchia | Zip vecchio o cartella precedente rimasta | Cancellare la cartella della pista prima di installare |
 | Release senza note | Titolo del changelog diverso dal tag | Usare lo stesso nome, per esempio `## v0.9.99` |
 

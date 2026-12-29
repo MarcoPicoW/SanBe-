@@ -1,5 +1,36 @@
 # Versioni
 
+## v1.2.5
+
+**Un solo download: `rossa_hinterrhein.zip`, con dentro tutte e cinque le piste.** La vecchia pista Mesocco – San Bernardino non è più nel pacchetto: quel tratto fa già parte della strada intera e di tre delle piste corte. Chi ha la v1.2.0 cancelli prima le cinque cartelle. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+**Tempi e settori**
+- Il tempo compare sullo schermo dopo ogni settore, non più solo dopo i primi tre.
+- Colori: viola il più veloce di tutti, verde meglio del proprio tempo, giallo più lento, bianco senza confronto. Valgono anche per i tabelloni lungo la strada.
+- Pause e scatti del gioco non azzerano più i tempi e non li accorciano. I tempi migliori dei settori ripartono da zero.
+
+**Decorazioni della gara**
+- Si attraversano senza danni: cartelli, bandiere, transenne e striscioni volano via, le balle di fieno si disfano in pezzi e paglia.
+- Tre fotografi in ginocchio, col flash quando passa un'auto.
+- Cartelli "Road closed" nuovi, nei colori della gara.
+- Niente più oggetti sulla carreggiata nei tornanti dopo Mesocco. Frecce di curva ridotte da 112 a 24, tutte blu e gialle.
+
+**Strada**
+- Rossa: tolti il buco dopo la linea di partenza e la gobba, asfalto liscio in tutta la zona. Lisciata anche l'entrata del piazzale di Hinterrhein.
+- Asfalto più scuro e senza riflessi abbaglianti.
+- Galleria della Val Calanca buia, con le lampade accese.
+- Paracarri a distanza regolare secondo la curva, più fitti nei tornanti e più radi in rettilineo.
+
+**Paesi e case**
+- Distributori di Grono e Cama rifatti.
+- Lostallo: bordi della strada ripuliti.
+- Cartelli bianchi con il nome del paese in Val Calanca sostituiti con quelli blu.
+- Tetti sporgenti con i loro pilastri, piante che uscivano dai muri tolte.
+
+**Prestazioni**
+- Fra Mesocco e San Bernardino alberi più leggeri in seconda fila e meno erba doppia: da 23-31 a 31-38 fps in undici punti misurati su un portatile con grafica integrata.
+- Meno dettagli a bordo strada dove si passano i 130 km/h.
+
 ## v1.2.0
 
 **Pista nuova: Rossa – Hinterrhein, 66 km.** Si scarica a parte, come `rossa_hinterrhein.zip`. La pista Mesocco – San Bernardino (`mesocco_san_bernardino.zip`) è la stessa della v1.1.0: chi l'ha già non deve riscaricarla. Serve Custom Shaders Patch (provata con la 0.2.11).

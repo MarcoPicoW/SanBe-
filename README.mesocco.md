@@ -15,7 +15,6 @@ La strada cantonál da Rossa, in Calanca, sgiú a Gron, pò sú per la Mesolcina
 | Mesòcch – Hinterrhein | 29,7 km | in del midésim zip |
 | Gron – Rossa | 18,0 km | in del midésim zip |
 | San Bernardín – Hinterrhein | 15,6 km | in del midésim zip |
-| Mesòcch – San Bernardín | 14,8 km | [mesocco_san_bernardino.zip](https://github.com/MarcoPicoW/SanBe-/releases/latest/download/mesocco_san_bernardino.zip) |
 
 Tucc i straden i va in sú (Uphill) e in sgiú (Downhill). [Tucc i versión](https://github.com/MarcoPicoW/SanBe-/releases)
 
@@ -32,9 +31,10 @@ I file "Source code" e el bottón "Code > Download ZIP" i va miga bègn: la stra
 | ![El país de Mesòcch](immagini/02_mesocco.jpg) El país de Mesòcch | ![Mesòcch de nòcc](immagini/16_notte.jpg) Mesòcch de nòcc |
 | ![El pónt prima de Pian San Giacomo](immagini/05_ponte.jpg) El pónt prima de Pian San Giacomo | ![La strada a Pian San Giacomo](immagini/06_valle.jpg) La strada a Pian San Giacomo |
 | ![El Pizz Ucèll, rivand a San Bernardín](immagini/11_pizzo_uccello.jpg) El Pizz Ucèll, rivand a San Bernardín | ![El país de San Bernardín](immagini/12_san_bernardino.jpg) El país de San Bernardín |
-| ![L'ostèll de San Bernardín](immagini/13_ostello.jpg) L'ostèll de San Bernardín | ![El témp sul pass](immagini/rossa/05_settore.jpg) El témp sul pass |
+| ![L'ostèll de San Bernardín](immagini/13_ostello.jpg) L'ostèll de San Bernardín | ![El témp d'un setór](immagini/rossa/05_settore.jpg) El témp d'un setór |
 | ![El lagh sul pass](immagini/rossa/10_lago.jpg) El lagh sul pass | ![La partenza sul pass](immagini/rossa/11_passo.jpg) La partenza sul pass |
 | ![Hinterrhein, el piazzál di camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, el piazzál di camion | ![I màchin in posteg](immagini/17_posteggi.jpg) I màchin in posteg |
+| ![El fotògraf in di tornánt](immagini/rossa/13_fotografo.jpg) El fotògraf in di tornánt | ![El distribudór a Gron](immagini/rossa/14_distributore.jpg) El distribudór a Gron |
 
 Chésten fotografíen i è facc in del giégh.
 

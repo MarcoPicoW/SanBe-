@@ -19,16 +19,15 @@ con le case, i muri e i lampioni dove sono davvero.
 | Mesocco – Hinterrhein | 29,7 km | 766 – 2066 m | `mesocco_hinterrhein` | nello stesso zip |
 | Grono – Rossa | 18,0 km | 336 – 1075 m | `grono_rossa` | nello stesso zip |
 | San Bernardino – Hinterrhein | 15,6 km | 1608 – 2066 m | `san_bernardino_hinterrhein` | nello stesso zip |
-| Mesocco – San Bernardino, con due circuiti più corti | 14,8 km | 766 – 1632 m | `mesocco_san_bernardino` | [mesocco_san_bernardino.zip](https://github.com/MarcoPicoW/SanBe-/releases/latest/download/mesocco_san_bernardino.zip) |
 
 Ogni pista si guida nei due sensi, Uphill e Downhill. [Tutte le versioni](https://github.com/MarcoPicoW/SanBe-/releases)
 
-Nelle Release vanno scaricati gli zip della tabella. I file "Source code" aggiunti da GitHub e il pulsante "Code > Download ZIP" non contengono le piste giocabili.
+Lo zip è uno solo: le cinque piste si installano insieme. I file "Source code" aggiunti da GitHub e il pulsante "Code > Download ZIP" non contengono le piste giocabili.
 
 ## Che cosa c'è
 
-- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso con il tempo.
-- **Una gara inventata**, la "San Bernardino 90": portali, bandiere, cartelli lungo la strada, balle di fieno dove una laterale è chiusa e una chicane nel paese di Grono.
+- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso. Il tempo compare anche sullo schermo: viola il più veloce di tutti, verde meglio del proprio, giallo più lento.
+- **Una gara inventata**, la "San Bernardino 90": portali, bandiere, cartelli lungo la strada, balle di fieno dove una laterale è chiusa, una chicane nel paese di Grono e tre fotografi col flash. Chi tocca le decorazioni le fa volare via, senza danni all'auto.
 - **Auto parcheggiate** in posteggi veri, sorteggiate a ogni partenza: un posto libero al primo giro può essere occupato al secondo.
 - **Paracarri che si spaccano** e volano via senza rovinare la corsa, lampioni e castello di Mesocco illuminati di notte.
 - Case, muri, ponti e luoghi riconoscibili rifatti uno a uno: i ponti di Arvigo e Buseno, i viadotti della vecchia ferrovia, le chiese, l'ostello, le cave e il lago sul passo.
@@ -47,9 +46,10 @@ Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in parten
 | ![Mesocco](immagini/02_mesocco.jpg) Mesocco | ![Mesocco di notte, con i lampioni accesi](immagini/16_notte.jpg) Mesocco di notte, con i lampioni accesi |
 | ![Il ponte ad arco prima di Pian San Giacomo](immagini/05_ponte.jpg) Il ponte ad arco prima di Pian San Giacomo | ![La valle di Pian San Giacomo](immagini/06_valle.jpg) La valle di Pian San Giacomo |
 | ![Il Pizzo Uccello entrando a San Bernardino](immagini/11_pizzo_uccello.jpg) Il Pizzo Uccello entrando a San Bernardino | ![Il paese di San Bernardino](immagini/12_san_bernardino.jpg) Il paese di San Bernardino |
-| ![L'ostello di San Bernardino](immagini/13_ostello.jpg) L'ostello di San Bernardino | ![Un settore cronometrato sul passo, visto dall'abitacolo](immagini/rossa/05_settore.jpg) Un settore cronometrato sul passo, visto dall'abitacolo |
+| ![L'ostello di San Bernardino](immagini/13_ostello.jpg) L'ostello di San Bernardino | ![Il tempo appena chiuso di un settore, visto dall'abitacolo](immagini/rossa/05_settore.jpg) Il tempo appena chiuso di un settore, visto dall'abitacolo |
 | ![Il lago sul passo](immagini/rossa/10_lago.jpg) Il lago sul passo | ![La partenza sul passo, davanti al vecchio ospizio](immagini/rossa/11_passo.jpg) La partenza sul passo, davanti al vecchio ospizio |
 | ![Hinterrhein, il piazzale dei camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, il piazzale dei camion | ![Auto posteggiate, diverse a ogni partenza](immagini/17_posteggi.jpg) Auto posteggiate, diverse a ogni partenza |
+| ![Un fotografo nei tornanti sopra Pian San Giacomo](immagini/rossa/13_fotografo.jpg) Un fotografo nei tornanti sopra Pian San Giacomo | ![Il distributore di Grono](immagini/rossa/14_distributore.jpg) Il distributore di Grono |
 
 Le immagini sono schermate del gioco.
 
@@ -59,17 +59,17 @@ Le immagini sono schermate del gioco.
 |---|---|
 | Assetto Corsa (PC) | con [Content Manager](https://acstuff.club/app/), consigliato |
 | Custom Shaders Patch | obbligatoria: auto parcheggiate, lampioni, paracarri, erba 3D e tempi dei settori dipendono da lei |
-| Spazio su disco | circa 2,5 GB per `rossa_hinterrhein.zip`, 2,0 GB per `mesocco_san_bernardino.zip` |
+| Spazio su disco | circa 2,5 GB |
 | Memoria | 16 GB consigliati |
 
 ## Installazione
 
 1. Se c'è già una versione precedente, cancellare prima le sue cartelle in `assettocorsa/content/tracks/`.
 2. Trascinare lo zip in Content Manager, oppure copiare **tutte** le cartelle dello zip in `assettocorsa/content/tracks/`.
-   Le piste più corte leggono i modelli dalla cartella principale del loro zip: da sole non funzionano.
+   Le quattro piste più corte leggono i modelli da `rossa_hinterrhein`: da sole non funzionano.
 3. Scegliere la pista, poi Uphill o Downhill, e avviare in Hotlap o Practice (avviso "circuit": rispondere Yes).
 
-I due zip non dipendono l'uno dall'altro e non si disturbano. Altri dettagli nel file `LEGGIMI.txt` dentro ogni zip.
+Altri dettagli nel file `LEGGIMI.txt` dentro lo zip.
 
 ## Impostazioni nel gioco
 
@@ -88,31 +88,27 @@ Un urto forte contro un'auto posteggiata può annullare il giro. Se il gioco va 
 ```
 strumenti/rossa.zip           script che generano le piste di rossa_hinterrhein.zip
 strumenti/crea_zip_rossa.py   controlla quelle piste e crea lo zip: i modelli (2,5 GB) stanno solo nelle Release
-pista/                        contenuto esatto di mesocco_san_bernardino.zip
-strumenti/crea_zip.py         controlla la cartella pista/ e crea lo zip
-strumenti/generatore.zip      script che generano la cartella pista/
-strumenti/pulizia.zip         script delle correzioni della versione 1.0.0
-strumenti/fase3.zip           script della versione 1.1.0 e attrezzi (immagini, misure, prove nel gioco)
+strumenti/generatore.zip      script del tratto fra Mesocco e San Bernardino
+strumenti/pulizia.zip         correzioni dello stesso tratto
+strumenti/fase3.zip           altri script dello stesso tratto e attrezzi (immagini, misure, prove nel gioco)
 dati/case_schede.csv          scheda degli edifici fra Mesocco e San Bernardino: tipo, piani, colori, fonte
 immagini/                     immagini di questa pagina
 HANDOVER.md                   metodo per creare altri circuiti
-.github/workflows/release.yml pubblica gli zip a ogni nuova versione
+.github/workflows/release.yml pubblica lo zip a ogni nuova versione
 ```
-
-I file `.kn5` e `.ai` sono in [Git LFS](https://git-lfs.com): installarlo prima di clonare.
 
 ## Pubblicare una versione
 
 1. Aggiornare `CHANGELOG.md`, fare commit e push.
-2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.2.0`.
+2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.2.5`.
 3. Creare e inviare il tag:
 
    ```
-   git tag v1.2.0
-   git push origin v1.2.0
+   git tag v1.2.5
+   git push origin v1.2.5
    ```
 
-GitHub rimette insieme i pezzi, li controlla, allega gli zip alla nuova Release e toglie il ramo temporaneo.
+GitHub rimette insieme i pezzi, li controlla, allega lo zip alla nuova Release e toglie il ramo temporaneo.
 
 ## Fonti dei dati
 
