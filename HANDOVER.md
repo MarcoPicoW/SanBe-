@@ -27,7 +27,7 @@ Per un'altra strada cambiano i dati e le schede fatte a mano, non il procediment
 
 | Nel repo | Non nel repo |
 |---|---|
-| Script che generano il tratto Mesocco – San Bernardino (`strumenti/generatore.zip`) e il resto della strada (`strumenti/rossa.zip`) | Pista finita: 2,5 GB, si scarica dalle [Release](https://github.com/MarcoPicoW/SanBe-/releases) |
+| Script che generano il tratto Mesocco – San Bernardino (`strumenti/generatore.zip`) e il resto della strada (`strumenti/rossa.zip`) | Pista finita: circa 3 GB, si scarica dalle [Release](https://github.com/MarcoPicoW/SanBe-/releases) |
 | Scheda di ogni edificio fra Mesocco e San Bernardino (`dati/case_schede.csv`) | Dati geografici originali (si scaricano dalle fonti qui sotto) e programma per scaricarli e convertirli |
 | Script che correggono la pista finita: versione 1.0.0 (`strumenti/pulizia.zip`) e 1.1.0 (`strumenti/fase3.zip`), con gli attrezzi per leggere e scrivere i `.kn5`, fare immagini e misure | Fotografie originali delle case |
 | Controllo dei circuiti e zip (`strumenti/crea_zip_rossa.py`) | Script del traffico, provato e tolto (in `strumenti/fase3.zip`, vedi parte 3) |
@@ -465,7 +465,11 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 - **Settori.** Il gioco mostra le sue notifiche solo per i primi tre. Con settori da 5 km servono tabelloni e tempi scritti in Lua.
 - **Fessure fra i triangoli della strada.** Se un raggio verticale vicino alla linea delle auto non trova asfalto, il gioco si blocca al caricamento. Una rete invisibile 6 cm sotto la strada lo evita (`rete.py`), e `assembla/sotto.py` controlla tutta la linea.
 - **Parti lontane.** Un oggetto con `lod_in` maggiore di 0 e `lod_out` uguale a 0 resta sempre disegnato: si vedono alberi doppi. Dare sempre un `lod_out`.
-- **Pubblicazione.** I modelli (2,5 GB) superano lo spazio gratuito di Git LFS: nel repo stanno solo gli script, la pista si scarica dalla Release.
+- **Strade dritte.** I bordi misurati dalle foto aeree ondeggiano di qualche decimetro e guidando si vede. Non si usano così come sono: dall'asse si ricavano rettilinei, archi e raccordi, poi larghezze e quote lisce (cartella `righello/`). Qualche centimetro di differenza dalla realtà non si nota, un'onda sì.
+- **Misurare sempre sull'originale.** Se una quota si misura sulla strada già corretta dal giro prima, le onde restano e nascono gradini dove finisce la correzione.
+- **Foto e file.** Gli script di una pista non possono salvare file, e il gioco non dà errore. Serve un'app Lua a parte (`app/sb90_photos`), che riceve i segnali dalla pista.
+- **Mappa del gioco.** `map.png` viene disegnata a grandezza fissa: più è fine l'immagine (qui 4 m per punto), meno strada si vede e più è leggibile.
+- **Pubblicazione.** I modelli (circa 3 GB) superano lo spazio gratuito di Git LFS: nel repo stanno solo gli script, la pista si scarica dalla Release.
 
 ## Controlli prima di pubblicare
 
@@ -530,6 +534,8 @@ Conviene partire con un tratto di 1–2 km fino al punto 4, provarlo nel gioco, 
 |---|---|---|
 | Si passa attraverso muri e scale | Oggetto visibile senza collisione | Creare la collisione dalla stessa linea dell'oggetto |
 | Ci si ferma contro qualcosa che non si vede | Oggetto tolto o spostato, collisione rimasta | La collisione si muove sempre con l'oggetto |
+| L'auto saltella su un asfalto che sembra liscio | Due strati fisici sovrapposti nella stessa maglia: il gioco sceglie a caso | Una maglia per strato |
+| Una ruota resta incastrata lungo i muri | Riempimento costruito alla quota sbagliata, controllato solo il numero dei pezzi | Rileggere le quote nel file finale |
 | Buchi alla base dei muri | Muro appoggiato al terreno | Farlo scendere sotto il terreno |
 | Riga scura fra asfalto e prato | Strisce non cucite sugli stessi vertici | Condividere i vertici del bordo e copiarne le normali |
 | Il ponte è un muro pieno | Il modello del terreno riempie i ponti | Riconoscere i ponti e costruirli a parte |

@@ -2,9 +2,10 @@
 
 Uso: python strumenti/crea_zip_rossa.py CARTELLA [--solo-controllo] [--pezzi CARTELLA_PEZZI]
 
-CARTELLA contiene i cinque circuiti e i due file di istruzioni. I modelli grandi (2,3 GB) non stanno nel
+CARTELLA contiene i cinque circuiti e i due file di istruzioni. I modelli grandi (circa 3 GB) non stanno nel
 repo: lo zip si crea sul PC e si allega alla Release. Con --pezzi lo zip viene anche diviso in parti da
 90 MB con l'elenco SHA-256: servono per consegnarlo a GitHub con git (vedi .github/workflows/release.yml).
+Nello zip entra anche l'app delle foto ricordo (app/sb90_photos), sotto apps/lua/.
 """
 import configparser
 import hashlib
@@ -15,6 +16,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 CIRCUITI = ("rossa_hinterrhein", "grono_rossa", "grono_passo_san_bernardino", "mesocco_hinterrhein", "san_bernardino_hinterrhein")
+APP = RADICE / "app" / "sb90_photos"
 ZIP = RADICE / "dist" / "rossa_hinterrhein.zip"
 PEZZO = 90 * 1024**2
 LIMITE_GITHUB = 2 * 1024**3  # un file allegato a una Release deve restare sotto i 2 GB
@@ -76,15 +78,24 @@ def controlla(sorgente):
     return file
 
 
+def controlla_app(app):
+    manifesto = configparser.ConfigParser()
+    manifesto.read(app / "manifest.ini", encoding="utf-8")
+    if "ABOUT" not in manifesto or not (app / f"{app.name}.lua").is_file():
+        sys.exit(f"ERRORI:\n  app {app.name}: manca manifest.ini o {app.name}.lua")
+    return sorted(p for p in app.rglob("*") if p.is_file())
+
+
 def main():
     sorgente = Path(sys.argv[1]).resolve()
-    file = controlla(sorgente)
+    file = [(p, p.relative_to(sorgente).as_posix()) for p in controlla(sorgente)]
+    file += [(p, f"apps/lua/{APP.name}/{p.relative_to(APP).as_posix()}") for p in controlla_app(APP)]
     if "--solo-controllo" in sys.argv:
         return
     ZIP.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in file:
-            z.write(p, p.relative_to(sorgente).as_posix())
+        for p, nome in file:
+            z.write(p, nome)
     peso = ZIP.stat().st_size
     print(f"Creato {ZIP.name} ({peso / 1e6:.0f} MB)")
     if peso >= LIMITE_GITHUB:

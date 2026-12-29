@@ -29,8 +29,10 @@ There is only one zip: the five tracks are installed together. The "Source code"
 - **Timed sectors** of at most 5 km, each with a line on the road, a timing tent and a lit board. Your time also appears on screen: purple is the fastest of all, green beats your own best, yellow is slower.
 - **An invented race**, the "San Bernardino 90": start and finish arches, flags, signs along the road, hay bales where a side road is closed, a chicane in the village of Grono and three photographers with flashes. Hit the decorations and they fly off, with no damage to the car.
 - **Parked cars** in real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
+- **Souvenir photos**: with the [SB90 Photos app](#souvenir-photos-a-separate-app) the pictures taken by the photographers and at the finish are saved in a race frame with route and time.
 - **Marker posts that break** and fly off without ruining your run; street lamps and Mesocco castle lit at night.
 - Houses, walls, bridges and landmarks rebuilt one by one: the bridges of Arvigo and Buseno, the viaducts of the old railway, the churches, the hostel, the quarries and the lake on the pass.
+- Pavements, bus bays and zebra crossings in the villages, water in the rivers, a dark tunnel with its lamps on.
 - Mountains up to the real horizon, with snow on the high slopes.
 
 These are roads for driving alone against the clock, in Hotlap or Practice: at the start they are too narrow for a race with many cars.
@@ -50,6 +52,7 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![The lake on the pass](immagini/rossa/10_lago.jpg) The lake on the pass | ![The start on the pass, by the old hostel](immagini/rossa/11_passo.jpg) The start on the pass, by the old hostel |
 | ![Hinterrhein, the lorry yard](immagini/rossa/12_arrivo.jpg) Hinterrhein, the lorry yard | ![Parked cars, different at every start](immagini/17_posteggi.jpg) Parked cars, different at every start |
 | ![A photographer in the hairpins above Pian San Giacomo](immagini/rossa/13_fotografo.jpg) A photographer in the hairpins above Pian San Giacomo | ![The petrol station in Grono](immagini/rossa/14_distributore.jpg) The petrol station in Grono |
+| ![The main street of Grono in the evening](immagini/rossa/17_grono.jpg) The main street of Grono in the evening | ![The tunnel in Val Calanca](immagini/rossa/16_galleria.jpg) The tunnel in Val Calanca |
 
 The pictures are screenshots from the game.
 
@@ -59,15 +62,33 @@ The pictures are screenshots from the game.
 |---|---|
 | Assetto Corsa (PC) | with [Content Manager](https://acstuff.club/app/), recommended |
 | Custom Shaders Patch | required: parked cars, street lamps, marker posts, 3D grass and sector times depend on it |
-| Disk space | about 2.5 GB |
+| Disk space | about 3 GB |
 | Memory | 16 GB recommended |
 
 ## Installation
 
 1. If an earlier version is installed, first delete its folders in `assettocorsa/content/tracks/`.
-2. Drag the zip into Content Manager, or copy **all** the folders in the zip to `assettocorsa/content/tracks/`.
+2. Drag the zip into Content Manager, or copy the **five** track folders to `assettocorsa/content/tracks/`.
    The four shorter tracks read their models from `rossa_hinterrhein`: they do not work on their own.
 3. Choose the track, then Uphill or Downhill, and start a Hotlap or Practice session (answer Yes to the "circuit" warning).
+4. Optional: install the souvenir photo app, which goes into a different folder (see below).
+
+### Souvenir photos: a separate app
+
+<img src="immagini/rossa/15_foto_ricordo.jpg" alt="A souvenir photo in the San Bernardino 90 frame" width="260" align="right">
+
+When one of the three photographers fires the flash, and at the finish, the **SB90 Photos** app saves a picture of the car from outside. It is vertical (9:16) and shows route, time, date, weather, time of day and asphalt grip.
+
+**It has to be installed separately**: the game does not let the scripts of a track save files, but an app can. It is already in the same zip, in the `apps` folder.
+
+1. Open the zip and copy the `apps` folder into `assettocorsa/`, next to `content`. If Windows asks whether to merge the folders, answer Yes.
+2. Check that the file `assettocorsa/apps/lua/sb90_photos/sb90_photos.lua` exists. Check this also after dragging the zip into Content Manager, which may install only the tracks.
+3. Start the game: there is nothing to open or switch on.
+
+The pictures go to `Documents/Assetto Corsa/screens` and are named `SB90_date_time`, six per run at most. At the finish they are saved again with the final time.
+The tracks work without the app too, and on other tracks the app does nothing. To remove it, delete the `sb90_photos` folder.
+
+<br clear="both">
 
 More details in the file `README.txt` inside the zip.
 
@@ -86,8 +107,9 @@ A hard crash into a parked car may invalidate the lap. If the game stutters, low
 ## What is in the repo
 
 ```
+app/sb90_photos/              souvenir photo app, which goes into the zip under apps/lua/
 strumenti/rossa.zip           scripts that generate the tracks of rossa_hinterrhein.zip
-strumenti/crea_zip_rossa.py   checks those tracks and builds the zip: the models (2.5 GB) are only in the Releases
+strumenti/crea_zip_rossa.py   checks those tracks and builds the zip: the models (about 3 GB) are only in the Releases
 strumenti/generatore.zip      scripts of the stretch between Mesocco and San Bernardino
 strumenti/pulizia.zip         corrections to the same stretch
 strumenti/fase3.zip           more scripts of the same stretch and tools (pictures, measurements, in-game tests)
@@ -100,12 +122,12 @@ HANDOVER.md                   method for building other tracks (in Italian)
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.2.5`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.3.0`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.2.5
-   git push origin v1.2.5
+   git tag v1.3.0
+   git push origin v1.3.0
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.

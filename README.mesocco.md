@@ -35,6 +35,7 @@ I file "Source code" e el bottón "Code > Download ZIP" i va miga bègn: la stra
 | ![El lagh sul pass](immagini/rossa/10_lago.jpg) El lagh sul pass | ![La partenza sul pass](immagini/rossa/11_passo.jpg) La partenza sul pass |
 | ![Hinterrhein, el piazzál di camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, el piazzál di camion | ![I màchin in posteg](immagini/17_posteggi.jpg) I màchin in posteg |
 | ![El fotògraf in di tornánt](immagini/rossa/13_fotografo.jpg) El fotògraf in di tornánt | ![El distribudór a Gron](immagini/rossa/14_distributore.jpg) El distribudór a Gron |
+| ![Gron, de sira](immagini/rossa/17_grono.jpg) Gron, de sira | ![La gallería dela Calanca](immagini/rossa/16_galleria.jpg) La gallería dela Calanca |
 
 Chésten fotografíen i è facc in del giégh.
 
@@ -43,8 +44,9 @@ Chésten fotografíen i è facc in del giégh.
 Gh'è bisögn de [Custom Shaders Patch](https://acstuff.club/patch/): senza, la strada la va miga.
 
 1. Búta véa i cartèl vésgen in `assettocorsa/content/tracks/`, se i gh'è amò.
-2. Tira el zip dént in Content Manager, o cópia **tucc** i cartèl in `assettocorsa/content/tracks/`.
+2. Tira el zip dént in Content Manager, o cópia i **cinch** cartèl dela straden in `assettocorsa/content/tracks/`.
 3. Cata fòra la strada e fa partí Hotlap o Practice. Se l dis "circuit", rispónd Yes.
+4. Se tu vò anca la fotografíen dela corsa: cópia el cartèl `apps`, che l'è in del zip, dént in `assettocorsa/`. L'è una app a part.
 
 El rèst l'è scricc in italián in del file `LEGGIMI.txt`, dént in del zip.
 

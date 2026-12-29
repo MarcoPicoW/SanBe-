@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 1
 
-      # I modelli della pista Rossa - Hinterrhein non stanno nel repo (2,3 GB). Lo zip arriva diviso in pezzi
+      # I modelli della pista Rossa - Hinterrhein non stanno nel repo (circa 3 GB). Lo zip arriva diviso in pezzi
       # sul ramo temporaneo consegna/<tag>, creato con: strumenti/crea_zip_rossa.py CARTELLA --pezzi ...
       - name: Rimette insieme lo zip di Rossa - Hinterrhein
         run: |

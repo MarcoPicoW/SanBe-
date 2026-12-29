@@ -1,5 +1,39 @@
 # Versioni
 
+## v1.3.0
+
+**Strade dritte, marciapiedi nei paesi e foto ricordo.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+**L'app delle foto si installa a parte:** copiare la cartella `apps` dello zip in `assettocorsa/`, accanto a `content`. Le piste funzionano anche senza. Istruzioni nel [README](https://github.com/MarcoPicoW/SanBe-#foto-ricordo-app-a-parte).
+
+**Strada**
+- Tutta la strada è ridisegnata con rettilinei, archi e raccordi: niente più onde, né di lato né in altezza. Dritti anche righe, cordoli e passaggi pedonali; rotonde le righe nei tornanti.
+- Terreno e asfalto allo stesso livello: si possono tagliare le curve senza gradino.
+- Tornanti a nord di San Bernardino riportati sul tracciato vero, ultime due curve prima di Hinterrhein rifatte e lisce.
+- Lungo i muri non c'è più il fosso in cui una ruota restava incastrata.
+
+**Paesi**
+- Circa 8 km di marciapiedi, dove ci sono davvero, con golfi delle fermate su cui si può correre.
+- Piazze e cortili di Grono, Leggia, Cama e Sorte asfaltati fino ai muri; centro di Mesocco in selciato.
+- Facciate più vicine a quelle vere e case senza più buchi nei muri.
+
+**Gara**
+- Foto ricordo verticali con percorso, tempo, meteo, ora e tenuta dell'asfalto (app SB90 Photos).
+- Cartelli di curva grandi e illuminati al posto delle frecce piccole.
+- Striscione sopra la strada anche a Buseno, come negli altri paesi.
+
+**Luce e paesaggio**
+- Galleria della Val Calanca rifatta e buia, con le lampade accese. Coni di luce sotto i lampioni.
+- Acqua in Calancasca, Moesa e Reno.
+- Muri, guardrail e paracarri del passo rivisti; roccia a lato della strada sopra San Bernardino.
+- Chiusi più di 500 buchi nei muri di sostegno.
+
+**Nel gioco**
+- La mappa del gioco è più nitida e ravvicinata.
+
+**Da sapere**
+- All'entrata di Mesocco, salendo, resta una gobba leggera che si sente sopra i 110 km/h.
+
 ## v1.2.5
 
 **Un solo download: `rossa_hinterrhein.zip`, con dentro tutte e cinque le piste.** La vecchia pista Mesocco – San Bernardino non è più nel pacchetto: quel tratto fa già parte della strada intera e di tre delle piste corte. Chi ha la v1.2.0 cancelli prima le cinque cartelle. Serve Custom Shaders Patch (provata con la 0.2.11).
