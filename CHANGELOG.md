@@ -1,5 +1,27 @@
 # Versioni
 
+## v1.4.6
+
+**Tempo totale sullo schermo.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+Strada, paesi e decorazioni sono quelli della [v1.4.5](https://github.com/MarcoPicoW/SanBe-/releases/tag/v1.4.5): cambiano solo i tempi.
+
+**Pannello dei tempi**
+- Alla fine di ogni settore compaiono due righe, il settore e il totale dalla partenza, ognuna col suo distacco.
+- Sotto c'è una casella per ogni settore del percorso, colorata man mano che si passa.
+- Il totale si confronta col proprio giro migliore nello stesso punto.
+- Sfondo scuro pieno e pannello più grande: si legge anche contro il cielo.
+- Prima volta con un'auto: il distacco è in bianco, perché il confronto è con un'altra auto.
+
+**Corretto**
+- Le linee che fermano il tempo coincidono di nuovo con i traguardi. Nella v1.4.5 erano spostate fino a 3 metri.
+
+**Da sapere**
+- I tempi migliori già fatti restano. Il distacco dal totale lungo la strada compare solo dopo un primo giro completo con questa versione.
+- Il riquadro del distacco resta vuoto la prima volta che si percorre un settore.
+- I tabelloni sulla strada non sono cambiati: mostrano il tempo del settore.
+- Il pannello è stato provato nel gioco su un tratto corto. Un giro intero con questa versione non è stato fatto.
+
 ## v1.4.5
 
 **Righe, paesi e cartelli in ordine.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).

@@ -375,7 +375,7 @@ aggiunto alla seconda lista, altrimenti l'erba cresce dall'asfalto.
 ## Semaforo e settori
 
 - In gara il semaforo è quello del gioco. In Hotlap e Practice lo accende `partenza.lua` quando l'auto è ferma prima della linea.
-- Il gioco non mostra i tempi intermedi sulle piste da A a B: uno script (`cronografo.lua`, prima `settori.lua`) li calcola dalle porte dei settori e li confronta con i tempi migliori.
+- Il gioco non mostra i tempi intermedi sulle piste da A a B: uno script (`cronografo.lua`, prima `settori.lua`) li calcola dalle porte dei settori e li confronta con i tempi migliori. Il pannello sullo schermo mostra settore, totale e una casella per settore; per il totale salva anche i tempi del giro migliore a ogni linea.
 
 
 # 4. Correggere una pista finita
@@ -615,6 +615,8 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 |---|---|---|---|
 | Tempi migliori spariti dopo un aggiornamento | Script aggiunto prima degli altri in `ext_config.ini` | I nuovi script vanno in coda: i dati salvati seguono il numero dello script | Rimettere l'ordine di prima: i tempi tornano |
 | Tempi di settore troppo corti o azzerati | Il `dt` di uno script si ferma a 0,2 s quando il gioco rallenta, e l'auto fa un salto | Usare `sim.currentSessionTime`, mai la somma dei `dt` | Riconoscere il ritorno ai box dalla distanza rispetto alla velocità |
+| Le linee dei tempi non coincidono più con i traguardi | Le posizioni sono copiate nello script, che non era stato rifatto dopo aver spostato le porte | Rifare lo script a ogni rimontaggio: `gara/crono_metti.py` è in `finisci.sh` | `gara/crono_metti.py --solo-controllo`, anche in `controlli.sh`: scarto massimo 2 cm |
+| Un testo salvato dallo script può tornare tagliato | I dati finiscono in un file `.ini`, dove il punto e virgola può valere come commento | Salvare numeri singoli, non elenchi in un testo | Una chiave per valore, come i record |
 | La notifica dei settori sparisce dopo il terzo | Limite del gioco, che non si può nemmeno colorare | Con più di tre settori prevedere un pannello proprio | `gara/cronografo.lua` |
 | Un riquadro disegnato dallo script non si vede o è scuro | `render.quad` con una `ui.ExtraCanvas` | Usare subito `render.shaderedQuad` | Colori alla potenza 2,2 per `sim.whiteReferencePoint` |
 | Una foto salvata dallo script non esiste | Gli script di una pista non possono scrivere file, e il gioco non dà errore | Controllare sempre che il file ci sia davvero | App Lua a parte |

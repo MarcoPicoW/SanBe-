@@ -26,7 +26,7 @@ Lo zip è uno solo: le cinque piste si installano insieme. I file "Source code" 
 
 ## Che cosa c'è
 
-- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso. Il tempo compare anche sullo schermo: viola il più veloce di tutti, verde meglio del proprio, giallo più lento.
+- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso. Sullo schermo compaiono tempo e distacco del settore e del totale: viola il più veloce di tutti, verde meglio del proprio, giallo più lento.
 - **Una gara inventata**, la "San Bernardino 90": portali, bandiere, cartelli lungo la strada, balle di fieno dove una laterale è chiusa, una chicane nel paese di Grono e tre fotografi col flash. Chi tocca le decorazioni le fa volare via, senza danni all'auto.
 - **Auto parcheggiate** in posteggi veri, sorteggiate a ogni partenza: un posto libero al primo giro può essere occupato al secondo.
 - **Foto ricordo**: con l'[app SB90 Photos](#foto-ricordo-app-a-parte) gli scatti dei fotografi e dell'arrivo vengono salvati con la cornice della gara, il percorso e il tempo.
@@ -49,7 +49,7 @@ Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in parten
 | ![Mesocco](immagini/02_mesocco.jpg) Mesocco | ![Mesocco di notte, con i lampioni accesi](immagini/16_notte.jpg) Mesocco di notte, con i lampioni accesi |
 | ![Il ponte ad arco prima di Pian San Giacomo](immagini/05_ponte.jpg) Il ponte ad arco prima di Pian San Giacomo | ![La valle di Pian San Giacomo](immagini/06_valle.jpg) La valle di Pian San Giacomo |
 | ![Il Pizzo Uccello entrando a San Bernardino](immagini/11_pizzo_uccello.jpg) Il Pizzo Uccello entrando a San Bernardino | ![Il paese di San Bernardino](immagini/12_san_bernardino.jpg) Il paese di San Bernardino |
-| ![L'ostello di San Bernardino](immagini/13_ostello.jpg) L'ostello di San Bernardino | ![Il tempo appena chiuso di un settore, visto dall'abitacolo](immagini/rossa/05_settore.jpg) Il tempo appena chiuso di un settore, visto dall'abitacolo |
+| ![L'ostello di San Bernardino](immagini/13_ostello.jpg) L'ostello di San Bernardino | ![Settore e totale appena passata la linea, visti dall'abitacolo](immagini/rossa/05_settore.jpg) Settore e totale appena passata la linea, visti dall'abitacolo |
 | ![Il lago sul passo](immagini/rossa/10_lago.jpg) Il lago sul passo | ![La partenza sul passo, davanti al vecchio ospizio](immagini/rossa/11_passo.jpg) La partenza sul passo, davanti al vecchio ospizio |
 | ![Hinterrhein, il piazzale dei camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, il piazzale dei camion | ![Auto posteggiate, diverse a ogni partenza](immagini/17_posteggi.jpg) Auto posteggiate, diverse a ogni partenza |
 | ![Un fotografo nei tornanti sopra Pian San Giacomo](immagini/rossa/13_fotografo.jpg) Un fotografo nei tornanti sopra Pian San Giacomo | ![Il distributore di Grono](immagini/rossa/14_distributore.jpg) Il distributore di Grono |
@@ -126,12 +126,12 @@ HANDOVER.md                   metodo per creare altri circuiti
 ## Pubblicare una versione
 
 1. Aggiornare `CHANGELOG.md`, fare commit e push.
-2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.5`.
+2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.6`.
 3. Creare e inviare il tag:
 
    ```
-   git tag v1.4.5
-   git push origin v1.4.5
+   git tag v1.4.6
+   git push origin v1.4.6
    ```
 
 GitHub rimette insieme i pezzi, li controlla, allega lo zip alla nuova Release e toglie il ramo temporaneo.

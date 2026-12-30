@@ -26,7 +26,7 @@ There is only one zip: the five tracks are installed together. The "Source code"
 
 ## What you get
 
-- **Timed sectors** of at most 5 km, each with a line on the road, a timing tent and a lit board. Your time also appears on screen: purple is the fastest of all, green beats your own best, yellow is slower.
+- **Timed sectors** of at most 5 km, each with a line on the road, a timing tent and a lit board. The screen shows time and gap for the sector and for the total: purple is the fastest of all, green beats your own best, yellow is slower.
 - **An invented race**, the "San Bernardino 90": start and finish arches, flags, signs along the road, hay bales where a side road is closed, a chicane in the village of Grono and three photographers with flashes. Hit the decorations and they fly off, with no damage to the car.
 - **Parked cars** in real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
 - **Souvenir photos**: with the [SB90 Photos app](#souvenir-photos-a-separate-app) the pictures taken by the photographers and at the finish are saved in a race frame with route and time.
@@ -49,7 +49,7 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![The village of Mesocco](immagini/02_mesocco.jpg) The village of Mesocco | ![Mesocco at night, with the street lamps on](immagini/16_notte.jpg) Mesocco at night, with the street lamps on |
 | ![The arch bridge before Pian San Giacomo](immagini/05_ponte.jpg) The arch bridge before Pian San Giacomo | ![The valley at Pian San Giacomo](immagini/06_valle.jpg) The valley at Pian San Giacomo |
 | ![Pizzo Uccello on the way into San Bernardino](immagini/11_pizzo_uccello.jpg) Pizzo Uccello on the way into San Bernardino | ![The village of San Bernardino](immagini/12_san_bernardino.jpg) The village of San Bernardino |
-| ![The hostel at San Bernardino](immagini/13_ostello.jpg) The hostel at San Bernardino | ![The time of a sector just finished, seen from the cockpit](immagini/rossa/05_settore.jpg) The time of a sector just finished, seen from the cockpit |
+| ![The hostel at San Bernardino](immagini/13_ostello.jpg) The hostel at San Bernardino | ![Sector and total just after the line, seen from the cockpit](immagini/rossa/05_settore.jpg) Sector and total just after the line, seen from the cockpit |
 | ![The lake on the pass](immagini/rossa/10_lago.jpg) The lake on the pass | ![The start on the pass, by the old hostel](immagini/rossa/11_passo.jpg) The start on the pass, by the old hostel |
 | ![Hinterrhein, the lorry yard](immagini/rossa/12_arrivo.jpg) Hinterrhein, the lorry yard | ![Parked cars, different at every start](immagini/17_posteggi.jpg) Parked cars, different at every start |
 | ![A photographer in the hairpins above Pian San Giacomo](immagini/rossa/13_fotografo.jpg) A photographer in the hairpins above Pian San Giacomo | ![The petrol station in Grono](immagini/rossa/14_distributore.jpg) The petrol station in Grono |
@@ -126,12 +126,12 @@ HANDOVER.md                   method for building other tracks (in Italian)
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.5`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.6`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.4.5
-   git push origin v1.4.5
+   git tag v1.4.6
+   git push origin v1.4.6
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.
