@@ -11,7 +11,7 @@ strada vera in Assetto Corsa partendo da dati pubblici. Raccoglie fonti, program
 | [4. Correggere una pista finita](#4-correggere-una-pista-finita) | Moduli che modificano i file del gioco senza rigenerare tutto |
 | [5. Controllare](#5-controllare) | Immagini, misure, prove automatiche nel gioco |
 | [6. Pubblicare](#6-pubblicare) | Circuiti, zip, GitHub, licenze |
-| [7. Consigli ed errori](#7-consigli-ed-errori-da-non-ripetere) | Ordine di lavoro, errori da non ripetere, lavorare con più agenti |
+| [7. Consigli ed errori](#7-consigli-ed-errori-da-non-ripetere) | Ordine di lavoro, errori con causa, prevenzione e rimedio, lavorare con più agenti |
 
 # 1. Prima di cominciare
 
@@ -375,7 +375,7 @@ aggiunto alla seconda lista, altrimenti l'erba cresce dall'asfalto.
 ## Semaforo e settori
 
 - In gara il semaforo è quello del gioco. In Hotlap e Practice lo accende `partenza.lua` quando l'auto è ferma prima della linea.
-- Il gioco non mostra i tempi intermedi sulle piste da A a B: `settori.lua` li calcola dalle porte `AC_TIME_n` e li confronta con il migliore di quell'auto.
+- Il gioco non mostra i tempi intermedi sulle piste da A a B: uno script (`cronografo.lua`, prima `settori.lua`) li calcola dalle porte dei settori e li confronta con i tempi migliori.
 
 
 # 4. Correggere una pista finita
@@ -450,7 +450,7 @@ Nel menu del gioco i percorsi di una pista stanno tutti sotto lo stesso nome. Qu
 | `rossa_hinterrhein` | Uphill, Downhill e tutti i modelli grandi |
 | `grono_rossa`, `grono_passo_san_bernardino`, `mesocco_hinterrhein`, `san_bernardino_hinterrhein` | Uphill, Downhill, con fisica, linee e partenze proprie |
 
-I modelli pesano oltre 2 GB e stanno una volta sola: nei `models*.ini` degli altri quattro circuiti il percorso è relativo, per esempio
+I modelli pesano circa 3 GB e stanno una volta sola: nei `models*.ini` degli altri quattro circuiti il percorso è relativo, per esempio
 `FILE=../rossa_hinterrhein/strada.kn5`. Il gioco lo accetta (provato in salita e in discesa). Conseguenza: le cinque cartelle vanno installate insieme.
 La divisione è fatta da uno script alla fine del lavoro, così durante le correzioni si ha una pista sola.
 
@@ -481,6 +481,9 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 - Spazio attorno alle auto in griglia (qui almeno 2,2 m)
 - Tutti i modelli elencati nei `models*.ini` presenti, numerati senza salti e nessun modello dimenticato
 - Stesse collisioni di prima, tranne quelle corrette apposta
+- Nessun doppio strato fisico nella stessa maglia, nessun gradino su tutta la larghezza della strada
+- Nessun modello che copre l'asfalto, nessun nodo di paracarro sulla carreggiata
+- Nessun numero non valido nei modelli
 - Giro completo nel gioco, in salita e in discesa, di giorno e di notte, con i posteggi pieni e vuoti
 
 ## GitHub
@@ -532,38 +535,117 @@ Conviene partire con un tratto di 1–2 km fino al punto 4, provarlo nel gioco, 
 
 ## Errori da non ripetere
 
-| Problema | Causa | Soluzione |
-|---|---|---|
-| Si passa attraverso muri e scale | Oggetto visibile senza collisione | Creare la collisione dalla stessa linea dell'oggetto |
-| Ci si ferma contro qualcosa che non si vede | Oggetto tolto o spostato, collisione rimasta | La collisione si muove sempre con l'oggetto |
-| L'auto saltella su un asfalto che sembra liscio | Due strati fisici sovrapposti nella stessa maglia: il gioco sceglie a caso | Una maglia per strato |
-| Una ruota resta incastrata lungo i muri | Riempimento costruito alla quota sbagliata, controllato solo il numero dei pezzi | Rileggere le quote nel file finale |
-| Buchi alla base dei muri | Muro appoggiato al terreno | Farlo scendere sotto il terreno |
-| Riga scura fra asfalto e prato | Strisce non cucite sugli stessi vertici | Condividere i vertici del bordo e copiarne le normali |
-| Il ponte è un muro pieno | Il modello del terreno riempie i ponti | Riconoscere i ponti e costruirli a parte |
-| Ringhiera con un muretto sotto che non esiste | Tipo di bordo scelto da una regola | Guardare foto e ombre: decidere tratto per tratto |
-| Muri che sembrano di cartone | Tutti verticali | Inclinarli come quelli veri, 5:1 o 4:1 |
-| Verde chiaro e giallastro nel gioco | Foglie ed erba con la stessa luce dell'asfalto | Misurare foto e schermata: nelle foto il verde è chiaro circa metà dell'asfalto. Qui foglie × 0,65 e prati × 0,82 |
-| Pietre bianche accecanti | Texture chiara con la stessa luce delle altre | Mettere un tetto alla chiarezza: texture × (`ksAmbient` + `ksDiffuse`) |
-| Cespugli sulla corsia | Controllato il punto di appoggio, non la larghezza della chioma | Tenere conto del raggio della pianta |
-| Piazzali ondulati | Rumore del modello del terreno | Lisciarli come la strada, con la pendenza vera |
-| Muri e case tutti uguali | Poche texture piccole | Texture grandi, rilievo e una scheda per ogni edificio |
-| Ciottolato nei punti sbagliati | Posato a zone indicative | Ricavarlo dalla foto aerea |
-| Facciate sfocate da vicino | Foto usata come texture | Ridisegnare la skin con le misure della foto |
-| Doppie ombre sul terreno | Ombre stampate nella foto aerea | Togliere le ombre dalla foto prima di usarla |
-| Macchie nere sotto gli alberi e sui pendii | Bosco in ombra nella foto aerea | Portare i pixel più scuri al colore delle cime illuminate |
-| Pini tagliati dritti in basso | Carta piatta con le chiome fino al bordo della texture | Bordo irregolare nella trasparenza, solo il tronco fino a terra |
-| Segni di gomme e toppe sepolti o sospesi | Posati prima dell'ultima lisciatura dell'asfalto | Metterli per ultimi, sulla superficie finita |
-| Passaggi finti tra asfalti | Sfumatura ovunque | Taglio netto tra vecchio e nuovo, sfumatura solo dove c'è |
-| Asfalto chiaro come il cemento | Valori di luce uguali per tutti i materiali | Tarare i materiali nel gioco, con le stesse viste |
-| L'asfalto sparisce nelle foto di prova | Telecamera libera che taglia i primi 5 m | `ac.overrideCameraClipPlanes(0.1, 20000)` |
-| Tempi migliori spariti dopo un aggiornamento | Script aggiunto prima degli altri in `ext_config.ini` | I nuovi script vanno in coda: i dati salvati seguono il numero dello script |
-| Tempi di settore troppo corti o azzerati | Il `dt` di uno script si ferma a 0,2 s quando il gioco rallenta, e l'auto fa un salto | Usare `sim.currentSessionTime` e riconoscere il ritorno ai box dalla distanza rispetto alla velocità |
-| Un riquadro disegnato dallo script non si vede o è scuro | `render.quad` con una `ui.ExtraCanvas` | `render.shaderedQuad`, colori alla potenza 2,2 per `sim.whiteReferencePoint` |
-| Fps bassi fra gli alberi | Foglie con trasparenza a due passi dalla strada, non il numero di triangoli | Semplificare la seconda fila di alberi; accorciare le distanze di visibilità da solo non basta |
-| `race.ini` resta sulla pista di prova | Prova nel gioco interrotta da un limite di tempo esterno | Il limite di tempo sta dentro lo script, che rimette i file prima di chiudere |
-| Nel gioco si vede la versione vecchia | Zip vecchio o cartella precedente rimasta | Cancellare la cartella della pista prima di installare |
-| Release senza note | Titolo del changelog diverso dal tag | Usare lo stesso nome, per esempio `## v0.9.99` |
+Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati visti appena in tempo. Per ognuno: come non rifarlo e, se è già successo, come rimediare. Dove è indicato uno script, sta in `strumenti/rossa.zip`.
+
+### Strada e fisica
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| L'auto saltella su un asfalto che sembra liscio | Asfalto e rete di sicurezza, 6 cm più sotto, nella stessa maglia fisica: il gioco sceglie a caso fra i due strati, con colpi fino a 1,5 g | Una maglia per ogni strato, mai due sovrapposti insieme | `prove/stesso_pezzo.py` trova i tratti; `assembla/monta.py` divide le maglie per file di provenienza. Poi misurare i colpi nel gioco: devono restare sotto 0,2 g |
+| Rettilinei che ondeggiano, righe e cordoli storti | Bordi misurati dalla foto aerea usati così come sono | Dall'asse ricavare rettilinei, archi e raccordi, poi larghezze costanti | Rifare il tratto con `righello/`. Correggere i singoli punti non basta: l'onda si sposta soltanto |
+| Le onde restano anche dopo la correzione, e in fondo c'è un gradino | Quote misurate sulla strada già corretta dal giro prima | Tenere una base che nessuno modifica e misurare solo lì | Ripartire dalla base; `prove/piano_tot.py` segnala i salti nuovi |
+| Il gioco si blocca al caricamento | Accanto alla linea AI un raggio verso il basso cade in una fessura fra due triangoli | Rete invisibile 6 cm sotto tutta la carreggiata (`rete.py`), in una maglia sua | `assembla/sotto.py` elenca i punti: devono essere 0 |
+| Buchi e gradini appena fuori dalla linea ideale | I controlli guardavano solo 0,8 m a destra e a sinistra della linea | Controllare tutta la larghezza, soprattutto dove un pezzo rifatto tocca quello vecchio | `prove/gradini_tutti.py` li trova, `cuciture/fai.py` li chiude |
+| Una ruota resta incastrata lungo i muri | Strisce di riempimento con la quota relativa alla strada usata come assoluta: erano centinaia di metri più in alto. Era stato controllato solo il numero dei pezzi | Scrivere accanto a ogni quota se è relativa o assoluta | Rileggere le quote nel file finale (`prove/linee_cordoli.py`) e rifare il riempimento |
+| Gradino fra asfalto e prato quando si taglia una curva | Terreno abbassato sotto la strada e mai riportato su al bordo | Terreno alla stessa quota del bordo, abbassato solo sotto l'asfalto | `livello/`, controllo con `livello/gradino.py` |
+| Scalino all'ingresso di un piazzale | Quota del piazzale presa dal prato accanto | Prendere le quote solo da punti sull'asfalto | Rilisciare il piazzale con la pendenza vera, poi ricucirlo alla strada |
+| Piazzali ondulati | Rumore del modello del terreno | Trattarli come la strada | Lisciarli con la pendenza vera |
+| Si passa attraverso muri e scale | Oggetto visibile senza collisione | Creare la collisione dalla stessa linea dell'oggetto | Raggi orizzontali entro 6 m dalla strada: elencano gli oggetti senza collisione |
+| Ci si ferma contro qualcosa che non si vede, o un paracarro vola via in mezzo alla strada | Spostata solo la forma visibile: collisione o nodo sono rimasti dov'erano | Forma, collisione e nodo si muovono sempre insieme | `voli_dove.py` elenca i nodi sulla carreggiata |
+| Asfalto coperto da un pezzo di prato o di montagna | Modelli vecchi rimasti sopra il tracciato nuovo | Dopo un cambio di larghezza o di tracciato rifare tutta la catena, non solo la strada | `assembla/copertura.py` (raggi dall'alto), poi `assembla/taglia_montagne.py` |
+| Un cartello o una balla sulla corsia nei tornanti | Oggetti messi a distanza fissa dall'asse | Misurare dal bordo vero; se non c'è posto, lasciare via l'oggetto | Cercare tutto quello che sta dentro la carreggiata e toglierlo |
+
+### Terreno, muri e ponti
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| Buchi alla base dei muri | Muro appoggiato al terreno | Farlo scendere sotto il terreno | Allungare il fondo dei muri esistenti |
+| Buchi nei muri, visibili solo da certi punti | Pezzi tagliati e mai richiusi, muri a una faccia | Ogni muro è un volume chiuso | `buchi/chiudi.py` cerca i bordi liberi e li chiude |
+| Riga scura fra asfalto e prato | Strisce non cucite sugli stessi vertici | Condividere i vertici del bordo | Unire i vertici e copiarne le normali |
+| Il ponte è un muro pieno | Il modello del terreno riempie i ponti | Fare prima l'elenco dei ponti | Costruirli a parte e togliere il terreno sotto |
+| Muri che sembrano di cartone | Tutti verticali | Inclinarli come quelli veri, 5:1 o 4:1 | Arretrare la cima, e con lei terreno, piante e collisione |
+| Ringhiera con un muretto sotto, guardrail che nella realtà non esistono | Tipo di bordo scelto da una regola: 18 tratti falsi, 1,7 km | Decidere tratto per tratto con foto e ombre | Togliere quelli falsi e mettere i paracarri, con una barriera invisibile sul ciglio |
+| Ciottolato nei punti sbagliati | Posato a zone indicative | Ricavarlo dalla foto aerea | Ridisegnare il contorno sulla foto |
+| Doppie ombre e macchie nere sul terreno | Ombre stampate nella foto aerea | Toglierle prima di usare la foto | Portare i pixel più scuri al colore delle zone illuminate |
+
+### Case, piante e peso
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| La versione nuova è più brutta di quella vecchia | Dettagli tolti guardando solo i numeri | Alleggerire solo dove si va forte. Nei paesi e nei tornanti si va piano e si vede tutto | Stesse viste nel gioco, versione vecchia e nuova accanto, prima di consegnare |
+| Case col muro bucato o senza finestre sul retro | Tolte dall'alleggerimento automatico | Non togliere facce dalle case: si vedono da più lati | `case/unisci_muri.py`, oppure riprendere la casa dall'originale |
+| Alberi lontani doppi, cespugli sospesi | `lod_in` maggiore di 0 con `lod_out` a 0: la parte lontana resta sempre disegnata | Dare sempre un `lod_out` | `assembla/lod_fine.py CARTELLA` |
+| Fps bassi fra gli alberi | Foglie con trasparenza a due passi dalla strada, non il numero di triangoli | Misurare gli fps lungo tutta la strada prima di togliere qualcosa | Semplificare la seconda fila di alberi. Accorciare le distanze di visibilità da solo non basta |
+| Cespugli sulla corsia | Controllato il punto di appoggio, non la chioma | Tenere conto del raggio della pianta | Spostare o togliere quelli che superano il bordo |
+| Pini tagliati dritti in basso | Carta piatta con le chiome fino al bordo della texture | Lasciare un margine trasparente | Bordo irregolare nella trasparenza, solo il tronco fino a terra |
+| Muri e case tutti uguali | Poche texture piccole | Texture grandi, rilievo, una scheda per edificio | Cambiare il punto di partenza della texture per ogni muro |
+| Facciate sfocate da vicino | Foto usata come texture | Usare la foto solo per misurare | Ridisegnare la facciata con quelle misure |
+| Un luogo «come nella foto» che non lo è | Riconosciuto dalla sola foto aerea, o mai confrontato dalla stessa inquadratura | Rifare l'inquadratura della foto prima di dire che è uguale | Confrontare distanze, numero e oggetti attorno, poi correggere o togliere |
+| Pezzi che spariscono o lampeggiano | Coordinate o normali non valide (NaN, normali a zero) nel modello | Controllare ogni file prima di montarlo | `nonnumeri.py` dice file e maglia |
+| Segni di gomme e toppe sepolti o sospesi | Posati prima dell'ultima lisciatura | Metterli per ultimi | Riappoggiarli alla superficie finita |
+
+### Luce, colori e notte
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| Asfalto chiaro come il cemento, pietre bianche accecanti | Stessi valori di luce per tutti i materiali | Tarare i materiali nel gioco, con le stesse viste | Mettere un tetto alla chiarezza: texture × (`ksAmbient` + `ksDiffuse`) |
+| Verde chiaro e giallastro | Foglie ed erba con la stessa luce dell'asfalto | Misurare foto e schermata | Qui foglie × 0,65 e prati × 0,82 |
+| Passaggi finti tra asfalti | Sfumatura ovunque | Guardare dove il taglio c'è davvero | Taglio netto tra vecchio e nuovo, sfumatura solo dove c'è |
+| In galleria sembra giorno | La luce del cielo entra anche dove c'è il tetto | Prevedere il buio insieme alla galleria | Ombra per vertice in `models.vao-patch` (`galleria/ombra_auto.py`), da rifare dopo l'ultima modifica dei `.kn5`; poi le lampade |
+| Le righe non riflettono i fari, qualunque valore si metta | `extBounceBack` non ha effetto sui materiali `ksMultilayer` | Provare un effetto su un pezzo piccolo prima di farlo su tutta la strada | Strato sottile a parte con `ksPerPixel`, visibile solo di notte |
+| Di notte gli fps calano nei paesi | Troppe luci vere e troppi gruppi: 14 luci e 21 gruppi costavano da 1 a 6 ms per immagine | Pannelli luminosi per le finestre, luci vere solo per le più vicine | 7 luci e 12 gruppi: circa 1 ms |
+| Finestre accese dove non ce ne sono | Vetri cercati solo dal colore della texture | Mettere una misura minima e guardare un foglio con tutti i ritagli | Scartare quelle troppo piccole e rifare l'elenco |
+| Un oggetto tutto magenta | Texture che manca nel file | Contare le texture usate e quelle presenti | Aggiungerla o correggere il nome nel materiale |
+
+### Script, tempi e auto del computer
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| Tempi migliori spariti dopo un aggiornamento | Script aggiunto prima degli altri in `ext_config.ini` | I nuovi script vanno in coda: i dati salvati seguono il numero dello script | Rimettere l'ordine di prima: i tempi tornano |
+| Tempi di settore troppo corti o azzerati | Il `dt` di uno script si ferma a 0,2 s quando il gioco rallenta, e l'auto fa un salto | Usare `sim.currentSessionTime`, mai la somma dei `dt` | Riconoscere il ritorno ai box dalla distanza rispetto alla velocità |
+| La notifica dei settori sparisce dopo il terzo | Limite del gioco, che non si può nemmeno colorare | Con più di tre settori prevedere un pannello proprio | `gara/cronografo.lua` |
+| Un riquadro disegnato dallo script non si vede o è scuro | `render.quad` con una `ui.ExtraCanvas` | Usare subito `render.shaderedQuad` | Colori alla potenza 2,2 per `sim.whiteReferencePoint` |
+| Una foto salvata dallo script non esiste | Gli script di una pista non possono scrivere file, e il gioco non dà errore | Controllare sempre che il file ci sia davvero | App Lua a parte |
+| Le auto del computer arrivano troppo forte nei paesi | Il gioco ignora le velocità scritte in `fast_lane.ai` | Prevedere le frenate in `data/ai_hints.ini` | `[BRAKEHINT_n]` con valore sotto 1 (`assembla/aiuti.py`), da rifare ogni volta che cambia la linea |
+| Le auto del computer spariscono nei tornanti | Il gioco riporta ai box chi resta sotto i 15 km/h per una decina di secondi | Scegliere avversari agili, con molto sterzo | Cambiare auto. Il carburante non c'entra: provato |
+| Le auto del computer tornano indietro all'uscita dei box | Corsia box più corta di circa 140 m | Farla lunga almeno 140 m | Allungarla all'indietro |
+| Le auto del computer si incastrano nelle decorazioni | Pannelli leggeri con un muro fisico | Solo gli oggetti pesanti hanno una collisione | Togliere la collisione e farli volare via con lo script |
+| Detto «non si può», e invece si poteva | Provata una strada sola (`loadKN5`), non la configurazione | Prima di rinunciare provare script, configurazione e app | Vedi «Usare le auto del gioco nella pista» |
+
+### Prove e attrezzi
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| Dopo una prova il gioco resta sulla pista di prova, con altre impostazioni | Prova interrotta da un limite di tempo esterno prima di rimettere i file | Il limite di tempo sta dentro lo script. Mai `timeout` attorno a una prova | `gioco/confronta_utente.py CARTELLA/prima --rimetti`, poi togliere solo la copia di prova |
+| Lo script che rimette a posto cancella la pista installata | Cercava la cartella con il nome vero | Le prove usano sempre una copia con un altro nome; la pulizia tocca solo quel nome | Reinstallare dallo zip |
+| Difetti visti nel visore che nel gioco non ci sono | Il visore è approssimato: montagne strappate, tetti sospesi, galleria nera | Prima di correggere guardare lo stesso punto nel gioco | Annullare la correzione. Al contrario, case bucate e asfalto fuori posto erano veri |
+| I controlli dicono che va bene, ma guidando si salta | Il pilota automatico annotava una riga al secondo | Annotare ogni fotogramma l'accelerazione verticale | `gioco/guida_rh.py` con `FITTO=1`, poi `gioco/colpi.py` |
+| Il pilota automatico tocca ostacoli senza motivo | Altri calcoli pesanti sullo stesso computer: i comandi arrivano in ritardo | Durante un giro nel gioco non far girare altro | Rifare il giro a computer libero prima di cercare un difetto nella strada |
+| L'asfalto sparisce nelle foto di prova | Telecamera libera che taglia i primi 5 m | Impostarlo nello script delle foto | `ac.overrideCameraClipPlanes(0.1, 20000)` |
+| Nelle foto mancano mappa, tempi e app | `ac.makeScreenshot` non contiene l'interfaccia | Per l'interfaccia usare una schermata di Windows | Rifare la foto a schermo sbloccato |
+| Viene eseguito uno script vecchio al posto di quello nuovo | Due file con lo stesso nome in cartelle diverse | Nomi unici, o cartella indicata nell'importazione | Stampare `modulo.__file__` e rinominare |
+| Il file non è cambiato, ma non c'è stato errore | In Windows un file aperto da un altro programma non si può sostituire | Dopo la scrittura rileggere data e contenuto | Chiudere chi lo usa e riprovare qualche volta con una pausa |
+| Cambiano file che nessuno ha toccato | Copie fatte con collegamenti (hard link) | Scrivere un file nuovo, poi `os.replace` | `git status` li mostra; riprenderli da git |
+| La pista peggiora a ogni passaggio | Correzioni applicate due volte sugli stessi file | Partire sempre dagli originali e scrivere in un'altra cartella | Ripartire dagli originali e rifare tutta la catena |
+
+### Pubblicazione
+
+| Problema | Causa | Come evitarlo | Come risolverlo |
+|---|---|---|---|
+| Nel gioco si vede la versione vecchia | Zip vecchio o cartella precedente rimasta | Scriverlo in cima alle note di versione | Cancellare le cartelle della pista e installare di nuovo |
+| Release senza note | Titolo del changelog diverso dal tag | Usare lo stesso nome, per esempio `## v0.9.99` | Correggere le note a mano nella Release |
+| La Release parte e fallisce | Tag inviato prima dei pezzi dello zip | Ordine fisso: ramo `consegna/v...`, poi `main`, poi il tag | Inviare i pezzi e rilanciare l'Action dalla pagina Actions |
+| Chi scarica non trova l'app delle foto | L'app va in `apps/`, non in `content/tracks/` | Spiegarlo nel README e nelle istruzioni dentro lo zip | Copiare la cartella `apps` dello zip in `assettocorsa/` |
+| Informazioni private negli script | Percorsi del PC, nomi, case di persone | Lo zip degli script si crea con un filtro che si ferma se ne trova | Togliere il file, rifare lo zip e controllare anche la storia di git |
+
+### Dopo ogni modifica
+
+1. Partire dalla base intatta e rifare tutta la catena, in quest'ordine: `righello/tutto.sh`, `rifai.sh`, `dopo_rifai.sh`, `prova_fisica.sh`, `finisci.sh`.
+2. Lanciare tutti i controlli (`controlli.sh`, circa un minuto) e confrontare i numeri con la versione pubblicata: conta che cosa è cambiato, non solo se passano.
+3. Guardare nel gioco i punti modificati e quattro punti a caso, di giorno e di notte, accanto alla versione prima.
+4. Fare un giro con il pilota automatico e leggere i colpi.
+5. Controllare che i file di chi gioca (`race.ini`, `video.ini`, comandi) siano come prima.
+6. Scrivere nel changelog anche quello che non è stato provato.
 
 ## Lavorare con più agenti AI
 
@@ -576,3 +658,10 @@ Le correzioni sono state fatte da più agenti in parallelo, uno per argomento. C
 - Gli attrezzi prima del lavoro: con un server di immagini veloce e misure affidabili ogni agente si corregge da solo.
 - Chiedere sempre il numero di casi prima e dopo, le immagini di prova e l'elenco di quello che **non** è stato fatto.
 - Il computer è il limite: pochi processi pesanti alla volta, ognuno sotto il minuto, con una coda comune.
+
+Che cosa è andato storto:
+
+- **Agenti che non si fermano.** Finito il compito continuavano a cercare altri difetti, consumando tempo e risorse. Nel compito va scritto dove finisce, quante prove si possono fare e che cosa consegnare; chi ha consegnato si chiude subito.
+- **«Fatto» senza una prova.** Un agente riferisce quello che crede di aver fatto. Chi unisce i pezzi rilegge il file finale e guarda un'immagine prima di crederci.
+- **Immagini fatte sulla versione sbagliata.** Una tavola mostrava un muro già tolto, perché partiva dalla pista vecchia. Ogni immagine deve dire da quale versione viene.
+- **Richieste perse.** Con molte richieste in poche ore qualcuna si dimentica: tenere un elenco con le parole esatte e ricontrollarlo una voce alla volta prima di chiudere.

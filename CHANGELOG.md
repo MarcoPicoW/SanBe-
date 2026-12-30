@@ -14,6 +14,8 @@ L'app delle foto ricordo non è cambiata: chi l'ha già installata con la v1.3.0
 
 **Da sapere**
 - Nei paesi di notte il gioco lavora un po' di più: circa 1 millesimo di secondo per immagine sul portatile di prova (da 42 a 40 fps).
+- Le luci sono state provate nel gioco con foto di giorno, di sera e a notte fonda, su tre delle cinque piste. Un giro intero guidato di notte non è stato fatto.
+- `HANDOVER.md` ora spiega 66 errori: causa, come evitarli e come risolverli.
 - All'entrata di Mesocco, salendo, resta una gobba leggera che si sente sopra i 110 km/h.
 
 ## v1.3.0
