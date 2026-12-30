@@ -468,6 +468,8 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 - **Strade dritte.** I bordi misurati dalle foto aeree ondeggiano di qualche decimetro e guidando si vede. Non si usano così come sono: dall'asse si ricavano rettilinei, archi e raccordi, poi larghezze e quote lisce (cartella `righello/`). Qualche centimetro di differenza dalla realtà non si nota, un'onda sì.
 - **Misurare sempre sull'originale.** Se una quota si misura sulla strada già corretta dal giro prima, le onde restano e nascono gradini dove finisce la correzione.
 - **Foto e file.** Gli script di una pista non possono salvare file, e il gioco non dà errore. Serve un'app Lua a parte (`app/sb90_photos`), che riceve i segnali dalla pista.
+- **Finestre accese.** I vetri si trovano dal colore della texture delle facciate; davanti a ognuno va un pannello luminoso con l'immagine di una stanza, raggruppato per orario. Lo script accende e spegne i gruppi interi (12 in tutto) e sposta sette luci vere sui punti più vicini: di più costa fps e non si nota (cartella `finestre/`).
+- **Catarifrangenti e righe.** `extBounceBack` rimanda la luce dei fari verso chi guida, ma sui materiali `ksMultilayer` dell'asfalto non fa niente. Per le righe serve uno strato sottile a parte, `ksPerPixel`, visibile solo di notte.
 - **Mappa del gioco.** `map.png` viene disegnata a grandezza fissa: più è fine l'immagine (qui 4 m per punto), meno strada si vede e più è leggibile.
 - **Pubblicazione.** I modelli (circa 3 GB) superano lo spazio gratuito di Git LFS: nel repo stanno solo gli script, la pista si scarica dalla Release.
 

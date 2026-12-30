@@ -31,6 +31,7 @@ There is only one zip: the five tracks are installed together. The "Source code"
 - **Parked cars** in real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
 - **Souvenir photos**: with the [SB90 Photos app](#souvenir-photos-a-separate-app) the pictures taken by the photographers and at the finish are saved in a race frame with route and time.
 - **Marker posts that break** and fly off without ruining your run; street lamps and Mesocco castle lit at night.
+- **Villages alive at night**: windows light up at dusk and go dark at different times, bars and restaurants stay open until about two, barns have a lamp by the door, and the reflectors on the marker posts shine in your headlights.
 - Houses, walls, bridges and landmarks rebuilt one by one: the bridges of Arvigo and Buseno, the viaducts of the old railway, the churches, the hostel, the quarries and the lake on the pass.
 - Pavements, bus bays and zebra crossings in the villages, water in the rivers, a dark tunnel with its lamps on.
 - Mountains up to the real horizon, with snow on the high slopes.
@@ -53,6 +54,8 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![Hinterrhein, the lorry yard](immagini/rossa/12_arrivo.jpg) Hinterrhein, the lorry yard | ![Parked cars, different at every start](immagini/17_posteggi.jpg) Parked cars, different at every start |
 | ![A photographer in the hairpins above Pian San Giacomo](immagini/rossa/13_fotografo.jpg) A photographer in the hairpins above Pian San Giacomo | ![The petrol station in Grono](immagini/rossa/14_distributore.jpg) The petrol station in Grono |
 | ![The main street of Grono in the evening](immagini/rossa/17_grono.jpg) The main street of Grono in the evening | ![The tunnel in Val Calanca](immagini/rossa/16_galleria.jpg) The tunnel in Val Calanca |
+| ![A bar still open in San Bernardino](immagini/rossa/18_bar_notte.jpg) A bar still open in San Bernardino | ![Lostallo at night](immagini/rossa/19_lostallo_notte.jpg) Lostallo at night |
+| ![Leggia at night](immagini/rossa/20_leggia_notte.jpg) Leggia at night | ![Marker post reflectors in the headlights](immagini/rossa/21_catarifrangenti.jpg) Marker post reflectors in the headlights |
 
 The pictures are screenshots from the game.
 
@@ -61,7 +64,7 @@ The pictures are screenshots from the game.
 | | |
 |---|---|
 | Assetto Corsa (PC) | with [Content Manager](https://acstuff.club/app/), recommended |
-| Custom Shaders Patch | required: parked cars, street lamps, marker posts, 3D grass and sector times depend on it |
+| Custom Shaders Patch | required: parked cars, street lamps, lit windows, marker posts, 3D grass and sector times depend on it |
 | Disk space | about 3 GB |
 | Memory | 16 GB recommended |
 
@@ -122,12 +125,12 @@ HANDOVER.md                   method for building other tracks (in Italian)
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.3.0`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.0`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.3.0
-   git push origin v1.3.0
+   git tag v1.4.0
+   git push origin v1.4.0
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.

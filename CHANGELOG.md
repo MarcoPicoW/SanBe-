@@ -1,5 +1,21 @@
 # Versioni
 
+## v1.4.0
+
+**Luci accese di notte.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+L'app delle foto ricordo non è cambiata: chi l'ha già installata con la v1.3.0 non deve rifare niente. Per chi non ce l'ha, le istruzioni sono nel [README](https://github.com/MarcoPicoW/SanBe-#foto-ricordo-app-a-parte).
+
+**Di notte**
+- Circa 6400 finestre illuminate in 1800 case, con le stanze che si intravedono dietro i vetri. Si accendono poco alla volta al tramonto e si spengono a orari diversi, soprattutto fra le 22 e l'una. Qualcuna resta accesa tutta la notte.
+- Bar, ristoranti e alberghi illuminati fino a circa le due, con la luce che esce sulla strada.
+- Una lampada accesa alle cascine e alle stalle lungo la strada.
+- Catarifrangenti dei paracarri che brillano forte alla luce dei fari, davanti e dietro. Le righe della strada riflettono appena.
+
+**Da sapere**
+- Nei paesi di notte il gioco lavora un po' di più: circa 1 millesimo di secondo per immagine sul portatile di prova (da 42 a 40 fps).
+- All'entrata di Mesocco, salendo, resta una gobba leggera che si sente sopra i 110 km/h.
+
 ## v1.3.0
 
 **Strade dritte, marciapiedi nei paesi e foto ricordo.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
