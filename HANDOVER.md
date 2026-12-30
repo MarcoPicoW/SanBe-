@@ -470,6 +470,10 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 - **Foto e file.** Gli script di una pista non possono salvare file, e il gioco non dà errore. Serve un'app Lua a parte (`app/sb90_photos`), che riceve i segnali dalla pista.
 - **Finestre accese.** I vetri si trovano dal colore della texture delle facciate; davanti a ognuno va un pannello luminoso con l'immagine di una stanza, raggruppato per orario. Lo script accende e spegne i gruppi interi (12 in tutto) e sposta sette luci vere sui punti più vicini: di più costa fps e non si nota (cartella `finestre/`).
 - **Catarifrangenti e righe.** `extBounceBack` rimanda la luce dei fari verso chi guida, ma sui materiali `ksMultilayer` dell'asfalto non fa niente. Per le righe serve uno strato sottile a parte, `ksPerPixel`, visibile solo di notte.
+- **Righe della strada.** Si disegnano dalla mezzeria vera, cioè la media dei due bordi, non dall'asse usato per costruire la strada. Dove la foto non basta: dritte fino alla riga dopo, archi di cerchio con un raggio credibile, oppure una curva dolce fino al prossimo punto conosciuto.
+- **Foto aerea con un cantiere.** Le foto di swisstopo degli anni prima mostrano lo stesso posto senza lavori: controllare sempre l'anno e, se serve, tornare indietro.
+- **Asfalto intoccabile.** Quando la guida va bene, ogni correzione di grafica si chiude con `prove/asfalto_uguale.py`: confronta quasi un milione di punti della carreggiata con la versione prima.
+- **Cartelli e lampioni si guardano guidando.** Vanno provati nei due sensi e dall'altezza degli occhi: dall'alto non si vede che un cartello ne copre un altro.
 - **Mappa del gioco.** `map.png` viene disegnata a grandezza fissa: più è fine l'immagine (qui 4 m per punto), meno strada si vede e più è leggibile.
 - **Pubblicazione.** I modelli (circa 3 GB) superano lo spazio gratuito di Git LFS: nel repo stanno solo gli script, la pista si scarica dalla Release.
 
@@ -554,6 +558,7 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Ci si ferma contro qualcosa che non si vede, o un paracarro vola via in mezzo alla strada | Spostata solo la forma visibile: collisione o nodo sono rimasti dov'erano | Forma, collisione e nodo si muovono sempre insieme | `voli_dove.py` elenca i nodi sulla carreggiata |
 | Asfalto coperto da un pezzo di prato o di montagna | Modelli vecchi rimasti sopra il tracciato nuovo | Dopo un cambio di larghezza o di tracciato rifare tutta la catena, non solo la strada | `assembla/copertura.py` (raggi dall'alto), poi `assembla/taglia_montagne.py` |
 | Un cartello o una balla sulla corsia nei tornanti | Oggetti messi a distanza fissa dall'asse | Misurare dal bordo vero; se non c'è posto, lasciare via l'oggetto | Cercare tutto quello che sta dentro la carreggiata e toglierlo |
+| Righe storte e a pezzi vicino alle isole e nei tratti rifatti | Misurate dall'asse, che vicino agli slarghi si sposta di un metro, oppure posate prima di raddrizzare la strada | Misurare dalla mezzeria vera: la media dei due bordi | `piega/righe_vecchie.py` sposta solo il disegno della texture, `piega/righe_posate.py` e `piega/isole_linee.py` ridisegnano i segni; superficie e fisica restano uguali |
 
 ### Terreno, muri e ponti
 
@@ -567,6 +572,9 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Ringhiera con un muretto sotto, guardrail che nella realtà non esistono | Tipo di bordo scelto da una regola: 18 tratti falsi, 1,7 km | Decidere tratto per tratto con foto e ombre | Togliere quelli falsi e mettere i paracarri, con una barriera invisibile sul ciglio |
 | Ciottolato nei punti sbagliati | Posato a zone indicative | Ricavarlo dalla foto aerea | Ridisegnare il contorno sulla foto |
 | Doppie ombre e macchie nere sul terreno | Ombre stampate nella foto aerea | Toglierle prima di usare la foto | Portare i pixel più scuri al colore delle zone illuminate |
+| Tubo del corrimano sospeso senza montanti | Tubo e montanti costruiti da due funzioni, una mai chiamata | Un controllo che ogni tubo abbia un montante | `prove/corrimano.py` |
+| Staccionata o guardrail sospesi oltre il ciglio | Pali appoggiati al bordo della strada, non al terreno sotto di loro | Ogni palo prende la quota del suo punto | `prove/pali_volanti.py`; molti avvisi sono falsi, guardare la foto |
+| Due guardrail uno davanti all'altro | Quello nuovo aggiunto senza togliere il vecchio | Dopo ogni barriera nuova cercare quelle vicine e parallele | `prove/doppi_guardrail.py` |
 
 ### Case, piante e peso
 
@@ -583,6 +591,10 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Un luogo «come nella foto» che non lo è | Riconosciuto dalla sola foto aerea, o mai confrontato dalla stessa inquadratura | Rifare l'inquadratura della foto prima di dire che è uguale | Confrontare distanze, numero e oggetti attorno, poi correggere o togliere |
 | Pezzi che spariscono o lampeggiano | Coordinate o normali non valide (NaN, normali a zero) nel modello | Controllare ogni file prima di montarlo | `nonnumeri.py` dice file e maglia |
 | Segni di gomme e toppe sepolti o sospesi | Posati prima dell'ultima lisciatura | Metterli per ultimi | Riappoggiarli alla superficie finita |
+| Lampioni, panchine e cartelli in mezzo a golfi e marciapiedi | Marciapiedi e golfi aggiunti dopo gli arredi | Rimettere a posto gli arredi alla fine della catena | `arredo/via_dalla_strada.py`, `arredo/paracarri_via.py` |
+| Fili d'erba 3D che spuntano dall'asfalto | L'asfalto aggiunto dopo ha materiali nuovi, che non sono fra le superfici che fermano l'erba | Ogni materiale nuovo a terra va in `OCCLUDING_MATERIALS` | `assembla/estensione.py`, poi una foto nel gioco: nel visore l'erba non si vede |
+| Asfalto nero contro le case nel centro storico | Regola «asfalto fino al muro» usata in tutti i paesi | Scegliere il fondo paese per paese dalle foto | Zona a parte in `piega/fondi.py` |
+| Cartelli di curva al contrario, nascosti o visti tardi | Messi per una sola direzione e mai guardati da chi guida | Provare la vista da chi arriva, nei due sensi | `prove/frecce_coperte.py` |
 
 ### Luce, colori e notte
 
@@ -611,6 +623,13 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Le auto del computer tornano indietro all'uscita dei box | Corsia box più corta di circa 140 m | Farla lunga almeno 140 m | Allungarla all'indietro |
 | Le auto del computer si incastrano nelle decorazioni | Pannelli leggeri con un muro fisico | Solo gli oggetti pesanti hanno una collisione | Togliere la collisione e farli volare via con lo script |
 | Detto «non si può», e invece si poteva | Provata una strada sola (`loadKN5`), non la configurazione | Prima di rinunciare provare script, configurazione e app | Vedi «Usare le auto del gioco nella pista» |
+| Un oggetto tolto torna dopo il rimontaggio | Tolto a mano dalla pista finita, non nella catena | Ogni correzione è uno script agganciato a `rifai.sh` o `dopo_rifai.sh` | Aggiungere lo script e rimontare |
+| Due luci lampeggiano insieme, e di giorno non si vedono | Stesso materiale e una sola regola in `ext_config.ini`; la forza era tarata di notte | Un materiale per luce e uno script che le accende a turno, con una forza per il giorno e una per la notte | `gara/lampeggio.lua`. Da spenta la plastica va scurita, se no al sole sembra accesa |
+| Una luce che deve lampeggiare resta ferma | La regola di accensione stava nel blocco delle luci in galleria, che uno script riscrive a ogni montaggio | Ogni regola accanto alla luce che la usa | `prove/condizioni.py`: ogni CONDITION usata deve essere definita |
+| Zig-zag del bus doppio e trattini a metà sotto l'asfalto dei golfi | Due script disegnavano la stessa fermata; l'asfalto dei golfi è stato posato dopo le righe | Un solo script per ogni segno, e appoggiarlo sulla superficie più alta | `prove/sepolti.py` elenca i segni coperti |
+| Fermata di Grono con isola e golfi storti rispetto alla realtà | Ridisegnata sul vecchio disegno del gioco e su una foto col cantiere | Raddrizzare una foto aerea senza cantiere, leggere i punti in metri e disegnarli sopra la foto prima di costruire | Misure in `piega/bivio_punti.py`, controllo a griglia `prove/fermata_griglia.py` |
+| Pezzi di fisica vecchi che restano dopo aver rilanciato uno script (scalino invisibile di 10 cm) | I pezzi venivano riconosciuti dalla forma nuova, non da quella che avevano prima | Ogni script tiene la lista dei propri pezzi (`piega/fisica_mie_*.json`) e li toglie prima di rimetterli | Rilanciare due volte e confrontare |
+| L'asfalto a San Bernardino cambia di 1 cm senza volerlo | La toppa di giunzione si adatta a quello che c'è sotto | Quote della v1.4.0 tenute ferme in `cuciture/san_bernardino_v140.npy` | `prove/asfalto_uguale.py` dopo ogni montaggio |
 
 ### Prove e attrezzi
 

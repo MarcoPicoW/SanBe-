@@ -33,7 +33,7 @@ Lo zip è uno solo: le cinque piste si installano insieme. I file "Source code" 
 - **Paracarri che si spaccano** e volano via senza rovinare la corsa, lampioni e castello di Mesocco illuminati di notte.
 - **Paesi vivi di notte**: finestre che si accendono al tramonto e si spengono a orari diversi, bar e ristoranti aperti fino a circa le due, una lampada alle cascine, catarifrangenti che brillano alla luce dei fari.
 - Case, muri, ponti e luoghi riconoscibili rifatti uno a uno: i ponti di Arvigo e Buseno, i viadotti della vecchia ferrovia, le chiese, l'ostello, le cave e il lago sul passo.
-- Marciapiedi, golfi delle fermate e passaggi pedonali nei paesi, acqua nei fiumi, galleria buia con le lampade accese.
+- Marciapiedi, golfi delle fermate, pensiline di vetro, isole spartitraffico e passaggi pedonali nei paesi, acqua nei fiumi, galleria buia con le lampade accese.
 - Montagne fino all'orizzonte vero, con la neve in alto.
 
 Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in partenza sono troppo strette per una gara con tante auto.
@@ -56,6 +56,7 @@ Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in parten
 | ![La strada principale di Grono la sera](immagini/rossa/17_grono.jpg) La strada principale di Grono la sera | ![La galleria della Val Calanca](immagini/rossa/16_galleria.jpg) La galleria della Val Calanca |
 | ![Un bar ancora aperto a San Bernardino](immagini/rossa/18_bar_notte.jpg) Un bar ancora aperto a San Bernardino | ![Lostallo di notte](immagini/rossa/19_lostallo_notte.jpg) Lostallo di notte |
 | ![Leggia di notte](immagini/rossa/20_leggia_notte.jpg) Leggia di notte | ![I catarifrangenti alla luce dei fari](immagini/rossa/21_catarifrangenti.jpg) I catarifrangenti alla luce dei fari |
+| ![La fermata al bivio per la Calanca, a Grono](immagini/rossa/22_fermata_grono.jpg) La fermata al bivio per la Calanca, a Grono | ![Le due luci che si accendono a turno alla curva sopra il fiume](immagini/rossa/23_luci_curva.jpg) Le due luci che si accendono a turno alla curva sopra il fiume |
 
 Le immagini sono schermate del gioco.
 
@@ -125,12 +126,12 @@ HANDOVER.md                   metodo per creare altri circuiti
 ## Pubblicare una versione
 
 1. Aggiornare `CHANGELOG.md`, fare commit e push.
-2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.0`.
+2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.5`.
 3. Creare e inviare il tag:
 
    ```
-   git tag v1.4.0
-   git push origin v1.4.0
+   git tag v1.4.5
+   git push origin v1.4.5
    ```
 
 GitHub rimette insieme i pezzi, li controlla, allega lo zip alla nuova Release e toglie il ramo temporaneo.

@@ -1,5 +1,39 @@
 # Versioni
 
+## v1.4.5
+
+**Righe, paesi e cartelli in ordine.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+L'asfalto su cui si corre è quello della v1.4.0: cambiano solo il raccordo all'entrata di Mesocco, ora in un pezzo solo, e l'isola rialzata poco più avanti.
+
+**Righe e isole**
+- Da Mesocco in su le righe sono dritte e continue, rotonde nei tornanti, e seguono la mezzeria vera della strada anche ai bivi e sui ponti.
+- Sull'asfalto nuovo le righe riflettono i fari più che su quello vecchio.
+- Isole spartitraffico con le loro righe e i cartelli gialli.
+
+**Cartelli di gara**
+- Cartelli di curva rivolti verso chi arriva, nei due sensi: due cartelli vicini formano una V e non si coprono più.
+- Doppio cartello alla curva sopra il fiume in Calanca, con due luci arancioni che si accendono a turno, di giorno e di notte.
+- Via i pannelli bassi e gli striscioni nascosti dietro i guardrail.
+
+**Paesi**
+- Grono: casa coi portici, casa con l'arco, incrocio della Calanca con il ponte vecchio, muro dietro il marciapiede.
+- Grono, bivio per la Calanca: fermata del bus rifatta dalla foto aerea, con i golfi, l'isola a righe, gli zig-zag e le strisce pedonali veri.
+- Lostallo: golfo del bus, piazza, pensilina di vetro e fontana in gneiss. La stessa pensilina alle altre fermate della Mesolcina.
+- Mesocco: gradini di pietra con i sanpietrini contro le case del centro.
+- Niente più lampioni, panchine e cartelli in mezzo a marciapiedi e golfi.
+- Fra Lostallo e Soazza, vicino alla centrale elettrica, qualcuno guarda male chi passa.
+
+**Barriere**
+- Via i guardrail doppi, i tubi e le staccionate sospesi; pilastrini di granito più fini.
+- Via i paracarri dove c'è un muro subito a lato.
+
+**Da sapere**
+- `HANDOVER.md` ora spiega 81 errori: causa, come evitarli e come risolverli.
+- Frame al secondo quasi come nella v1.4.0: da 0 a 2 in meno in quasi tutti i 12 punti misurati sul portatile di prova, fino a 4 in meno a Lostallo di notte.
+- La fermata di Grono e le luci alla curva sono state guardate nel gioco con foto di giorno e di notte. Un giro intero con questa versione non è stato fatto.
+- All'entrata di Mesocco, salendo, resta una gobba leggera che si sente sopra i 110 km/h.
+
 ## v1.4.0
 
 **Luci accese di notte.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).

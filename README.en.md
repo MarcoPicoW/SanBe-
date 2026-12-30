@@ -33,7 +33,7 @@ There is only one zip: the five tracks are installed together. The "Source code"
 - **Marker posts that break** and fly off without ruining your run; street lamps and Mesocco castle lit at night.
 - **Villages alive at night**: windows light up at dusk and go dark at different times, bars and restaurants stay open until about two, barns have a lamp by the door, and the reflectors on the marker posts shine in your headlights.
 - Houses, walls, bridges and landmarks rebuilt one by one: the bridges of Arvigo and Buseno, the viaducts of the old railway, the churches, the hostel, the quarries and the lake on the pass.
-- Pavements, bus bays and zebra crossings in the villages, water in the rivers, a dark tunnel with its lamps on.
+- Pavements, bus bays, glass shelters, traffic islands and zebra crossings in the villages, water in the rivers, a dark tunnel with its lamps on.
 - Mountains up to the real horizon, with snow on the high slopes.
 
 These are roads for driving alone against the clock, in Hotlap or Practice: at the start they are too narrow for a race with many cars.
@@ -56,6 +56,7 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![The main street of Grono in the evening](immagini/rossa/17_grono.jpg) The main street of Grono in the evening | ![The tunnel in Val Calanca](immagini/rossa/16_galleria.jpg) The tunnel in Val Calanca |
 | ![A bar still open in San Bernardino](immagini/rossa/18_bar_notte.jpg) A bar still open in San Bernardino | ![Lostallo at night](immagini/rossa/19_lostallo_notte.jpg) Lostallo at night |
 | ![Leggia at night](immagini/rossa/20_leggia_notte.jpg) Leggia at night | ![Marker post reflectors in the headlights](immagini/rossa/21_catarifrangenti.jpg) Marker post reflectors in the headlights |
+| ![The bus stop at the Val Calanca turn-off in Grono](immagini/rossa/22_fermata_grono.jpg) The bus stop at the Val Calanca turn-off in Grono | ![Two lamps flashing in turn on the bend above the river](immagini/rossa/23_luci_curva.jpg) Two lamps flashing in turn on the bend above the river |
 
 The pictures are screenshots from the game.
 
@@ -125,12 +126,12 @@ HANDOVER.md                   method for building other tracks (in Italian)
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.0`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.5`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.4.0
-   git push origin v1.4.0
+   git tag v1.4.5
+   git push origin v1.4.5
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.
