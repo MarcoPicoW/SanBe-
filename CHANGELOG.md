@@ -1,5 +1,24 @@
 # Versioni
 
+## v1.4.7
+
+**Via i fotografi, tempi più in alto.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+Strada, paesi e cartelli sono quelli della [v1.4.5](https://github.com/MarcoPicoW/SanBe-/releases/tag/v1.4.5).
+
+**Tolto**
+- I tre fotografi a bordo strada e i loro flash, in tutte e cinque le piste: a ogni scatto il gioco si bloccava un attimo, anche con schede video potenti.
+
+**Pannello dei tempi**
+- Sta in alto al centro, sopra la strada.
+- Lo sfondo è mezzo trasparente. Scritte e colori restano pieni, con un bordo scuro sottile per leggerli anche contro il cielo.
+
+**Da sapere**
+- La causa probabile dei blocchi è l'app delle foto ricordo, che a ogni flash ridisegnava tutta la scena. Non è stata misurata guidando.
+- L'app salva ancora una foto al traguardo, e lì il gioco può fermarsi un attimo. Per evitarlo basta cancellare `assettocorsa/apps/lua/sb90_photos`: le piste funzionano anche senza.
+- I tempi migliori già fatti restano.
+- Il pannello e la pista senza fotografi sono stati provati nel gioco ad auto ferma. Un giro intero con questa versione non è stato fatto.
+
 ## v1.4.6
 
 **Tempo totale sullo schermo.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).

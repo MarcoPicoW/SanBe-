@@ -34,7 +34,7 @@ I file "Source code" e el bottón "Code > Download ZIP" i va miga bègn: la stra
 | ![L'ostèll de San Bernardín](immagini/13_ostello.jpg) L'ostèll de San Bernardín | ![El témp d'un setór](immagini/rossa/05_settore.jpg) El témp d'un setór |
 | ![El lagh sul pass](immagini/rossa/10_lago.jpg) El lagh sul pass | ![La partenza sul pass](immagini/rossa/11_passo.jpg) La partenza sul pass |
 | ![Hinterrhein, el piazzál di camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, el piazzál di camion | ![I màchin in posteg](immagini/17_posteggi.jpg) I màchin in posteg |
-| ![El fotògraf in di tornánt](immagini/rossa/13_fotografo.jpg) El fotògraf in di tornánt | ![El distribudór a Gron](immagini/rossa/14_distributore.jpg) El distribudór a Gron |
+| ![El témp, vist de dré](immagini/rossa/13_tempi_dietro.jpg) El témp, vist de dré | ![El distribudór a Gron](immagini/rossa/14_distributore.jpg) El distribudór a Gron |
 | ![Gron, de sira](immagini/rossa/17_grono.jpg) Gron, de sira | ![La gallería dela Calanca](immagini/rossa/16_galleria.jpg) La gallería dela Calanca |
 | ![San Bernardín de nòcc](immagini/rossa/18_bar_notte.jpg) San Bernardín de nòcc | ![Lostall de nòcc](immagini/rossa/19_lostallo_notte.jpg) Lostall de nòcc |
 | ![Leggia de nòcc](immagini/rossa/20_leggia_notte.jpg) Leggia de nòcc | ![La strada de nòcc](immagini/rossa/21_catarifrangenti.jpg) La strada de nòcc |

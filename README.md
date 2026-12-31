@@ -26,10 +26,10 @@ Lo zip è uno solo: le cinque piste si installano insieme. I file "Source code" 
 
 ## Che cosa c'è
 
-- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso. Sullo schermo compaiono tempo e distacco del settore e del totale: viola il più veloce di tutti, verde meglio del proprio, giallo più lento.
-- **Una gara inventata**, la "San Bernardino 90": portali, bandiere, cartelli lungo la strada, balle di fieno dove una laterale è chiusa, una chicane nel paese di Grono e tre fotografi col flash. Chi tocca le decorazioni le fa volare via, senza danni all'auto.
+- **Settori cronometrati** lunghi al massimo 5 km, ognuno con la linea a terra, la tenda dei cronometristi e un tabellone luminoso. In alto sullo schermo, su uno sfondo mezzo trasparente, compaiono tempo e distacco del settore e del totale: viola il più veloce di tutti, verde meglio del proprio, giallo più lento.
+- **Una gara inventata**, la "San Bernardino 90": portali, bandiere, cartelli lungo la strada, balle di fieno dove una laterale è chiusa, una chicane nel paese di Grono. Chi tocca le decorazioni le fa volare via, senza danni all'auto.
 - **Auto parcheggiate** in posteggi veri, sorteggiate a ogni partenza: un posto libero al primo giro può essere occupato al secondo.
-- **Foto ricordo**: con l'[app SB90 Photos](#foto-ricordo-app-a-parte) gli scatti dei fotografi e dell'arrivo vengono salvati con la cornice della gara, il percorso e il tempo.
+- **Foto ricordo**: con l'[app SB90 Photos](#foto-ricordo-app-a-parte) una foto dell'arrivo viene salvata con la cornice della gara, il percorso e il tempo.
 - **Paracarri che si spaccano** e volano via senza rovinare la corsa, lampioni e castello di Mesocco illuminati di notte.
 - **Paesi vivi di notte**: finestre che si accendono al tramonto e si spengono a orari diversi, bar e ristoranti aperti fino a circa le due, una lampada alle cascine, catarifrangenti che brillano alla luce dei fari.
 - Case, muri, ponti e luoghi riconoscibili rifatti uno a uno: i ponti di Arvigo e Buseno, i viadotti della vecchia ferrovia, le chiese, l'ostello, le cave e il lago sul passo.
@@ -52,7 +52,7 @@ Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in parten
 | ![L'ostello di San Bernardino](immagini/13_ostello.jpg) L'ostello di San Bernardino | ![Settore e totale appena passata la linea, visti dall'abitacolo](immagini/rossa/05_settore.jpg) Settore e totale appena passata la linea, visti dall'abitacolo |
 | ![Il lago sul passo](immagini/rossa/10_lago.jpg) Il lago sul passo | ![La partenza sul passo, davanti al vecchio ospizio](immagini/rossa/11_passo.jpg) La partenza sul passo, davanti al vecchio ospizio |
 | ![Hinterrhein, il piazzale dei camion](immagini/rossa/12_arrivo.jpg) Hinterrhein, il piazzale dei camion | ![Auto posteggiate, diverse a ogni partenza](immagini/17_posteggi.jpg) Auto posteggiate, diverse a ogni partenza |
-| ![Un fotografo nei tornanti sopra Pian San Giacomo](immagini/rossa/13_fotografo.jpg) Un fotografo nei tornanti sopra Pian San Giacomo | ![Il distributore di Grono](immagini/rossa/14_distributore.jpg) Il distributore di Grono |
+| ![I tempi nella visuale da dietro](immagini/rossa/13_tempi_dietro.jpg) I tempi nella visuale da dietro | ![Il distributore di Grono](immagini/rossa/14_distributore.jpg) Il distributore di Grono |
 | ![La strada principale di Grono la sera](immagini/rossa/17_grono.jpg) La strada principale di Grono la sera | ![La galleria della Val Calanca](immagini/rossa/16_galleria.jpg) La galleria della Val Calanca |
 | ![Un bar ancora aperto a San Bernardino](immagini/rossa/18_bar_notte.jpg) Un bar ancora aperto a San Bernardino | ![Lostallo di notte](immagini/rossa/19_lostallo_notte.jpg) Lostallo di notte |
 | ![Leggia di notte](immagini/rossa/20_leggia_notte.jpg) Leggia di notte | ![I catarifrangenti alla luce dei fari](immagini/rossa/21_catarifrangenti.jpg) I catarifrangenti alla luce dei fari |
@@ -81,7 +81,7 @@ Le immagini sono schermate del gioco.
 
 <img src="immagini/rossa/15_foto_ricordo.jpg" alt="Una foto ricordo con la cornice della San Bernardino 90" width="260" align="right">
 
-Quando uno dei tre fotografi scatta, e al traguardo, l'app **SB90 Photos** salva una foto dell'auto vista da fuori, verticale (9:16), con percorso, tempo, data, meteo, ora e tenuta dell'asfalto.
+Al traguardo l'app **SB90 Photos** salva una foto dell'auto vista da fuori, verticale (9:16), con percorso, tempo finale, data, meteo, ora e tenuta dell'asfalto.
 
 **Va installata a parte**: il gioco non lascia salvare file agli script di una pista, un'app invece può farlo. È già dentro lo stesso zip, nella cartella `apps`.
 
@@ -89,7 +89,7 @@ Quando uno dei tre fotografi scatta, e al traguardo, l'app **SB90 Photos** salva
 2. Controllare che esista il file `assettocorsa/apps/lua/sb90_photos/sb90_photos.lua`. Conviene guardare anche dopo aver trascinato lo zip in Content Manager, che potrebbe installare solo le piste.
 3. Avviare il gioco: non c'è niente da aprire o da accendere.
 
-Le foto finiscono in `Documenti/Assetto Corsa/screens`, con nome `SB90_data_ora`, al massimo sei per corsa. All'arrivo vengono salvate di nuovo con il tempo finale.
+Le foto finiscono in `Documenti/Assetto Corsa/screens`, con nome `SB90_data_ora`. Mentre salva, il gioco può fermarsi un attimo.
 Senza l'app le piste funzionano lo stesso; sulle altre piste l'app non fa niente. Per toglierla basta cancellare la cartella `sb90_photos`.
 
 <br clear="both">
@@ -126,12 +126,12 @@ HANDOVER.md                   metodo per creare altri circuiti
 ## Pubblicare una versione
 
 1. Aggiornare `CHANGELOG.md`, fare commit e push.
-2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.6`.
+2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.7`.
 3. Creare e inviare il tag:
 
    ```
-   git tag v1.4.6
-   git push origin v1.4.6
+   git tag v1.4.7
+   git push origin v1.4.7
    ```
 
 GitHub rimette insieme i pezzi, li controlla, allega lo zip alla nuova Release e toglie il ramo temporaneo.

@@ -26,10 +26,10 @@ There is only one zip: the five tracks are installed together. The "Source code"
 
 ## What you get
 
-- **Timed sectors** of at most 5 km, each with a line on the road, a timing tent and a lit board. The screen shows time and gap for the sector and for the total: purple is the fastest of all, green beats your own best, yellow is slower.
-- **An invented race**, the "San Bernardino 90": start and finish arches, flags, signs along the road, hay bales where a side road is closed, a chicane in the village of Grono and three photographers with flashes. Hit the decorations and they fly off, with no damage to the car.
+- **Timed sectors** of at most 5 km, each with a line on the road, a timing tent and a lit board. A half-transparent panel at the top of the screen shows time and gap for the sector and for the total: purple is the fastest of all, green beats your own best, yellow is slower.
+- **An invented race**, the "San Bernardino 90": start and finish arches, flags, signs along the road, hay bales where a side road is closed, and a chicane in the village of Grono. Hit the decorations and they fly off, with no damage to the car.
 - **Parked cars** in real parking spaces, drawn again at every start: a space that is free on one run may be taken on the next.
-- **Souvenir photos**: with the [SB90 Photos app](#souvenir-photos-a-separate-app) the pictures taken by the photographers and at the finish are saved in a race frame with route and time.
+- **Souvenir photos**: with the [SB90 Photos app](#souvenir-photos-a-separate-app) a picture of the finish is saved in a race frame with route and time.
 - **Marker posts that break** and fly off without ruining your run; street lamps and Mesocco castle lit at night.
 - **Villages alive at night**: windows light up at dusk and go dark at different times, bars and restaurants stay open until about two, barns have a lamp by the door, and the reflectors on the marker posts shine in your headlights.
 - Houses, walls, bridges and landmarks rebuilt one by one: the bridges of Arvigo and Buseno, the viaducts of the old railway, the churches, the hostel, the quarries and the lake on the pass.
@@ -52,7 +52,7 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![The hostel at San Bernardino](immagini/13_ostello.jpg) The hostel at San Bernardino | ![Sector and total just after the line, seen from the cockpit](immagini/rossa/05_settore.jpg) Sector and total just after the line, seen from the cockpit |
 | ![The lake on the pass](immagini/rossa/10_lago.jpg) The lake on the pass | ![The start on the pass, by the old hostel](immagini/rossa/11_passo.jpg) The start on the pass, by the old hostel |
 | ![Hinterrhein, the lorry yard](immagini/rossa/12_arrivo.jpg) Hinterrhein, the lorry yard | ![Parked cars, different at every start](immagini/17_posteggi.jpg) Parked cars, different at every start |
-| ![A photographer in the hairpins above Pian San Giacomo](immagini/rossa/13_fotografo.jpg) A photographer in the hairpins above Pian San Giacomo | ![The petrol station in Grono](immagini/rossa/14_distributore.jpg) The petrol station in Grono |
+| ![The times in the chase view](immagini/rossa/13_tempi_dietro.jpg) The times in the chase view | ![The petrol station in Grono](immagini/rossa/14_distributore.jpg) The petrol station in Grono |
 | ![The main street of Grono in the evening](immagini/rossa/17_grono.jpg) The main street of Grono in the evening | ![The tunnel in Val Calanca](immagini/rossa/16_galleria.jpg) The tunnel in Val Calanca |
 | ![A bar still open in San Bernardino](immagini/rossa/18_bar_notte.jpg) A bar still open in San Bernardino | ![Lostallo at night](immagini/rossa/19_lostallo_notte.jpg) Lostallo at night |
 | ![Leggia at night](immagini/rossa/20_leggia_notte.jpg) Leggia at night | ![Marker post reflectors in the headlights](immagini/rossa/21_catarifrangenti.jpg) Marker post reflectors in the headlights |
@@ -81,7 +81,7 @@ The pictures are screenshots from the game.
 
 <img src="immagini/rossa/15_foto_ricordo.jpg" alt="A souvenir photo in the San Bernardino 90 frame" width="260" align="right">
 
-When one of the three photographers fires the flash, and at the finish, the **SB90 Photos** app saves a picture of the car from outside. It is vertical (9:16) and shows route, time, date, weather, time of day and asphalt grip.
+At the finish the **SB90 Photos** app saves a picture of the car from outside. It is vertical (9:16) and shows route, final time, date, weather, time of day and asphalt grip.
 
 **It has to be installed separately**: the game does not let the scripts of a track save files, but an app can. It is already in the same zip, in the `apps` folder.
 
@@ -89,7 +89,7 @@ When one of the three photographers fires the flash, and at the finish, the **SB
 2. Check that the file `assettocorsa/apps/lua/sb90_photos/sb90_photos.lua` exists. Check this also after dragging the zip into Content Manager, which may install only the tracks.
 3. Start the game: there is nothing to open or switch on.
 
-The pictures go to `Documents/Assetto Corsa/screens` and are named `SB90_date_time`, six per run at most. At the finish they are saved again with the final time.
+The pictures go to `Documents/Assetto Corsa/screens` and are named `SB90_date_time`. The game may pause for a moment while it saves.
 The tracks work without the app too, and on other tracks the app does nothing. To remove it, delete the `sb90_photos` folder.
 
 <br clear="both">
@@ -126,12 +126,12 @@ HANDOVER.md                   method for building other tracks (in Italian)
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.6`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.7`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.4.6
-   git push origin v1.4.6
+   git tag v1.4.7
+   git push origin v1.4.7
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.
