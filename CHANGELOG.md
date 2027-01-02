@@ -1,5 +1,26 @@
 # Versioni
 
+## v1.4.8
+
+**Cartelli stradali rifatti.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).
+
+L'asfalto è identico a quello della [v1.4.7](https://github.com/MarcoPicoW/SanBe-/releases/tag/v1.4.7).
+
+**Cartelli**
+- Tolti molti cartelli ufficiali che sulla strada vera non esistono, e messi 149 cartelli nuovi: nomi dei paesi, limiti, strisce pedonali, preavvisi di incrocio, indicatori di direzione, gallerie, stato del passo e strade laterali.
+- I limiti di velocità seguono i dati di OpenStreetMap. Il limite sta sotto il nome del paese, sullo stesso palo.
+- I preavvisi mostrano la mappa dell'incrocio.
+- Misure e disegni seguono le norme svizzere. I colori restano pieni anche al sole e di notte i cartelli rispondono ai fari.
+
+**Regole comuni**
+- Nel repo c'è [STANDARD.md](https://github.com/MarcoPicoW/SanBe-/blob/main/STANDARD.md): le regole per cartelli, righe, barriere, case e controlli, uguali per tutte le tratte.
+
+**Da sapere**
+- I pali dei cartelli sono solidi: chi taglia una curva può toccarli. Stanno ad almeno 55 cm dal bordo della strada.
+- Provata nel gioco sui tratti con i cartelli, in salita e in discesa. Un giro intero con questa versione non è stato fatto.
+- Due tetti hanno ancora un difetto: a Grono (km 18,5) e a Mesocco (km 36,4).
+- I tempi migliori già fatti restano.
+
 ## v1.4.7
 
 **Via i fotografi, tempi più in alto.** Un solo download, `rossa_hinterrhein.zip`, con le cinque piste e l'app delle foto. Cancellare prima le cinque cartelle della versione vecchia. Serve Custom Shaders Patch (provata con la 0.2.11).

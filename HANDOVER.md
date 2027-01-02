@@ -514,6 +514,8 @@ La seconda pista (66 km, script in `strumenti/rossa.zip`) usa lo stesso metodo. 
 
 ## Ordine di lavoro consigliato
 
+[STANDARD.md](STANDARD.md) raccoglie le regole comuni a tutte le tratte (cartelli, righe, barriere, case, gallerie, controlli): chi comincia una strada nuova parte da lì.
+
 1. Strada con collisioni, terreno grezzo e linea AI: provarla nel gioco.
 2. Piazzali, posteggi e stradine, lisci come la strada.
 3. Muri, ringhiere, guardrail e ponti, con la loro collisione.
@@ -594,6 +596,9 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Lampioni, panchine e cartelli in mezzo a golfi e marciapiedi | Marciapiedi e golfi aggiunti dopo gli arredi | Rimettere a posto gli arredi alla fine della catena | `arredo/via_dalla_strada.py`, `arredo/paracarri_via.py` |
 | Fili d'erba 3D che spuntano dall'asfalto | L'asfalto aggiunto dopo ha materiali nuovi, che non sono fra le superfici che fermano l'erba | Ogni materiale nuovo a terra va in `OCCLUDING_MATERIALS` | `assembla/estensione.py`, poi una foto nel gioco: nel visore l'erba non si vede |
 | Asfalto nero contro le case nel centro storico | Regola «asfalto fino al muro» usata in tutti i paesi | Scegliere il fondo paese per paese dalle foto | Zona a parte in `piega/fondi.py` |
+| Molti cartelli stradali non esistono sulla strada vera (337 facce tolte, 149 cartelli rimessi) | Posati con una regola: «prima di ogni curva», «a ogni discesa» | Un cartello ufficiale solo dove c'è davvero: limiti e confini da OpenStreetMap, poi uno sguardo alla strada | `segnali/metti.py` toglie i vecchi, `segnali/fai.py` mette quelli veri; regole in [STANDARD.md](STANDARD.md) |
+| Cartello nascosto dietro un lampione | Il controllo della vista guardava solo ostacoli larghi | Provare la linea di vista da 50, 40 e 25 m, con i pali sottili compresi | `segnali/fai.py`, voce «coperti» nel resoconto |
+| Cartello nuovo che si attraversa con l'auto | Tolti i corpi solidi dei pali vecchi, mai creati i nuovi | Ogni palo scrive anche la sua collisione | `fisica_segnali.pkl`, montata da `assembla/monta.py` |
 | Cartelli di curva al contrario, nascosti o visti tardi | Messi per una sola direzione e mai guardati da chi guida | Provare la vista da chi arriva, nei due sensi | `prove/frecce_coperte.py` |
 
 ### Luce, colori e notte
@@ -601,6 +606,8 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Problema | Causa | Come evitarlo | Come risolverlo |
 |---|---|---|---|
 | Asfalto chiaro come il cemento, pietre bianche accecanti | Stessi valori di luce per tutti i materiali | Tarare i materiali nel gioco, con le stesse viste | Mettere un tetto alla chiarezza: texture × (`ksAmbient` + `ksDiffuse`) |
+| Cartelli azzurri o quasi bianchi al sole | Toni scelti nel visore, che non ha la stessa esposizione del gioco | Una foto nel gioco al sole prima di dire che un colore è giusto | Facce a 0,30 / 0,14 / 0,03 in `segnali/fai.py`; più valori si confrontano in una sola prova con `setMaterialProperty` |
+| Striscia di tetto che prosegue nel vuoto oltre lo spigolo | Difetto nei dati swissBUILDINGS3D: 395 case su 3607, dalla strada quasi non si nota | Cercare nella pianta del tetto le strisce larghe meno di 60 cm che se ne allontanano più di 70 cm | **Ancora da fare**: km 18,51 (Grono) e km 36,39 (Mesocco, anche un buco nel tetto). Il rimedio esiste nel repo `Julier-`: `lingue()` in `strumenti/case_fai.py` |
 | Verde chiaro e giallastro | Foglie ed erba con la stessa luce dell'asfalto | Misurare foto e schermata | Qui foglie × 0,65 e prati × 0,82 |
 | Passaggi finti tra asfalti | Sfumatura ovunque | Guardare dove il taglio c'è davvero | Taglio netto tra vecchio e nuovo, sfumatura solo dove c'è |
 | In galleria sembra giorno | La luce del cielo entra anche dove c'è il tetto | Prevedere il buio insieme alla galleria | Ombra per vertice in `models.vao-patch` (`galleria/ombra_auto.py`), da rifare dopo l'ultima modifica dei `.kn5`; poi le lampade |
@@ -651,6 +658,7 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 | Viene eseguito uno script vecchio al posto di quello nuovo | Due file con lo stesso nome in cartelle diverse | Nomi unici, o cartella indicata nell'importazione | Stampare `modulo.__file__` e rinominare |
 | Il file non è cambiato, ma non c'è stato errore | In Windows un file aperto da un altro programma non si può sostituire | Dopo la scrittura rileggere data e contenuto | Chiudere chi lo usa e riprovare qualche volta con una pausa |
 | Cambiano file che nessuno ha toccato | Copie fatte con collegamenti (hard link) | Scrivere un file nuovo, poi `os.replace` | `git status` li mostra; riprenderli da git |
+| L'asse della strada cambia da solo: 7 punti in meno, cartelli spostati fino a 6 m | Uno script di prova importava `linea_tot.py`, che riscrive `tot.npz` appena viene importato | Uno script che scrive file lavora solo se lanciato, mai se importato (`if __name__=='__main__'`) | Riprendere `tot.npz` da `prove/base127`, confrontarlo con l'asfalto e rifare quello che è stato costruito nel frattempo |
 | La pista peggiora a ogni passaggio | Correzioni applicate due volte sugli stessi file | Partire sempre dagli originali e scrivere in un'altra cartella | Ripartire dagli originali e rifare tutta la catena |
 
 ### Pubblicazione
@@ -665,7 +673,7 @@ Quasi tutti sono errori fatti davvero su questa strada, gli altri sono stati vis
 
 ### Dopo ogni modifica
 
-1. Partire dalla base intatta e rifare tutta la catena, in quest'ordine: `righello/tutto.sh`, `rifai.sh`, `dopo_rifai.sh`, `prova_fisica.sh`, `finisci.sh`.
+1. Partire dalla base intatta e rifare tutta la catena, in quest'ordine: `righello/tutto.sh`, `rifai.sh`, `dopo_rifai.sh`, `prova_fisica.sh`, `finisci.sh`. Dalla v1.4.8 `finisci.sh` monta anche i cartelli (`segnali/`): i singoli passi sono stati provati, la catena intera con i cartelli non ancora. Alla prima volta confrontare il risultato con la v1.4.8 pubblicata.
 2. Lanciare tutti i controlli (`controlli.sh`, circa un minuto) e confrontare i numeri con la versione pubblicata: conta che cosa è cambiato, non solo se passano.
 3. Guardare nel gioco i punti modificati e quattro punti a caso, di giorno e di notte, accanto alla versione prima.
 4. Fare un giro con il pilota automatico e leggere i colpi.

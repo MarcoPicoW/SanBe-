@@ -57,6 +57,7 @@ These are roads for driving alone against the clock, in Hotlap or Practice: at t
 | ![A bar still open in San Bernardino](immagini/rossa/18_bar_notte.jpg) A bar still open in San Bernardino | ![Lostallo at night](immagini/rossa/19_lostallo_notte.jpg) Lostallo at night |
 | ![Leggia at night](immagini/rossa/20_leggia_notte.jpg) Leggia at night | ![Marker post reflectors in the headlights](immagini/rossa/21_catarifrangenti.jpg) Marker post reflectors in the headlights |
 | ![The bus stop at the Val Calanca turn-off in Grono](immagini/rossa/22_fermata_grono.jpg) The bus stop at the Val Calanca turn-off in Grono | ![Two lamps flashing in turn on the bend above the river](immagini/rossa/23_luci_curva.jpg) Two lamps flashing in turn on the bend above the river |
+| ![The junction map sign south of Mesocco](immagini/rossa/24_cartelli.jpg) The junction map sign south of Mesocco | ![Road signs at night in Lostallo](immagini/rossa/25_cartelli_notte.jpg) Road signs at night in Lostallo |
 
 The pictures are screenshots from the game.
 
@@ -120,18 +121,19 @@ strumenti/fase3.zip           more scripts of the same stretch and tools (pictur
 dati/case_schede.csv          sheet of the buildings between Mesocco and San Bernardino: type, floors, colours, source
 immagini/                     pictures of this page
 HANDOVER.md                   method for building other tracks (in Italian)
+STANDARD.md                   rules shared by all road sections, in Italian (signs, lines, barriers, houses...)
 .github/workflows/release.yml publishes the zip for every new version
 ```
 
 ## Publishing a version
 
 1. Update `CHANGELOG.md`, commit and push.
-2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.7`.
+2. Build the zip with `python strumenti/crea_zip_rossa.py FOLDER --pezzi DIR` and push the pieces to the temporary branch `consegna/v1.4.8`.
 3. Create the tag and push it:
 
    ```
-   git tag v1.4.7
-   git push origin v1.4.7
+   git tag v1.4.8
+   git push origin v1.4.8
    ```
 
 GitHub puts the pieces back together, checks them, attaches the zip to the new Release and removes the temporary branch.

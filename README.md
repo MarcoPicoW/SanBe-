@@ -57,6 +57,7 @@ Sono strade per correre da soli contro il tempo, in Hotlap o Practice: in parten
 | ![Un bar ancora aperto a San Bernardino](immagini/rossa/18_bar_notte.jpg) Un bar ancora aperto a San Bernardino | ![Lostallo di notte](immagini/rossa/19_lostallo_notte.jpg) Lostallo di notte |
 | ![Leggia di notte](immagini/rossa/20_leggia_notte.jpg) Leggia di notte | ![I catarifrangenti alla luce dei fari](immagini/rossa/21_catarifrangenti.jpg) I catarifrangenti alla luce dei fari |
 | ![La fermata al bivio per la Calanca, a Grono](immagini/rossa/22_fermata_grono.jpg) La fermata al bivio per la Calanca, a Grono | ![Le due luci che si accendono a turno alla curva sopra il fiume](immagini/rossa/23_luci_curva.jpg) Le due luci che si accendono a turno alla curva sopra il fiume |
+| ![Il preavviso con la mappa dell'incrocio, a sud di Mesocco](immagini/rossa/24_cartelli.jpg) Il preavviso con la mappa dell'incrocio, a sud di Mesocco | ![I cartelli di notte, a Lostallo](immagini/rossa/25_cartelli_notte.jpg) I cartelli di notte, a Lostallo |
 
 Le immagini sono schermate del gioco.
 
@@ -120,18 +121,19 @@ strumenti/fase3.zip           altri script dello stesso tratto e attrezzi (immag
 dati/case_schede.csv          scheda degli edifici fra Mesocco e San Bernardino: tipo, piani, colori, fonte
 immagini/                     immagini di questa pagina
 HANDOVER.md                   metodo per creare altri circuiti
+STANDARD.md                   regole comuni a tutte le tratte (cartelli, righe, barriere, case...)
 .github/workflows/release.yml pubblica lo zip a ogni nuova versione
 ```
 
 ## Pubblicare una versione
 
 1. Aggiornare `CHANGELOG.md`, fare commit e push.
-2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.7`.
+2. Creare lo zip con `python strumenti/crea_zip_rossa.py CARTELLA --pezzi DIR` e inviare i pezzi sul ramo temporaneo `consegna/v1.4.8`.
 3. Creare e inviare il tag:
 
    ```
-   git tag v1.4.7
-   git push origin v1.4.7
+   git tag v1.4.8
+   git push origin v1.4.8
    ```
 
 GitHub rimette insieme i pezzi, li controlla, allega lo zip alla nuova Release e toglie il ramo temporaneo.
